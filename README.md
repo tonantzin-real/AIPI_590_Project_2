@@ -15,9 +15,9 @@ The project has four parts:
 
 ## 🎬 Demo
 
-Choosing an applicant and a persona in the app: each chatbot's advice next to the DiCE plan, with the credit model's verdict.
+A tour of the app: pick an applicant and who is asking, compare each chatbot's advice with SHAP and DiCE and the credit model's verdict, then check the red-team answers and the results and fairness charts.
 
-⟨TBD: docs/demo.gif⟩
+![Demo of the Streamlit app](docs/demo.gif)
 
 📄 **Poster:** [poster/poster.pdf](poster/poster.pdf)
 
