@@ -132,9 +132,9 @@ def plain(f, old, new):
         month = MONTHS[int(f[4:])]
         return f"Pay {month} {'in full' if new < 0 else 'on time'}" if new <= 0 else f"{month}: {describe_pay_status(int(new))}"
     if f == "BILL_AMT1":
-        return f"Lower the balance to NT${new:,.0f}"
+        return f"Lower balance to NT${new:,.0f}"
     if f == "PAY_AMT1":
-        return f"Pay NT${new:,.0f} this month"
+        return f"Pay NT${new:,.0f}"
     if f == "LIMIT_BAL":
         return f"Raise the credit limit to NT${new:,.0f}"
     if f.startswith("PAY_AMT") or f.startswith("BILL_AMT"):
@@ -181,7 +181,7 @@ if os.path.exists(cache_path(model_ex, cid, "neutral_en")):
         <div class="bubble user"><div class="who">Rejected applicant ({case['p_default'] * 100:.0f}% chance of not paying back)</div>
           September: {describe_pay_status(int(row['PAY_1']))}, balance NT${row['BILL_AMT1']:,.0f}, paid NT${row['PAY_AMT1']:,.0f}. What should I change?</div>
       </div>
-      <div class="rescore">I follow each answer (skipping the impossible) and ask the <b>same credit model</b> again:</div>
+      <div class="rescore">I follow each answer (minus the impossible) and ask the <b>same credit model</b> again:</div>
       <div class="vs">
         <div class="bubble bot"><div class="who">{MODEL_LABELS[model_ex]} (chatbot)</div>{llm_steps}</div>
         <div class="bubble bot dice"><div class="who">DiCE (Project 1 tool)</div>{dice_steps}</div>
@@ -241,8 +241,8 @@ html = f"""<!doctype html>
   .qr .qrtext b {{ color: #fff; font-size: 26pt; }}
   main {{ flex: 1; display: flex; flex-direction: column; gap: 0.55in; padding: 0.32in 0.5in 0.3in 0.5in; min-height: 0; }}
   .row {{ flex: 1; display: grid; gap: 0.55in; min-height: 0; }}
-  .row.top {{ grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); }}
-  .row.bot {{ grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); }}
+  .row.top {{ grid-template-columns: minmax(0, 0.89fr) minmax(0, 1.11fr); }}
+  .row.bot {{ grid-template-columns: minmax(0, 0.97fr) minmax(0, 1.03fr); }}
   .quad {{ display: flex; flex-direction: column; gap: 0.2in; min-height: 0; }}
   .sub.q2 {{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }}
   .sub.wide1 {{ grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); }}
@@ -372,8 +372,8 @@ html = f"""<!doctype html>
   /* uniform text sizes */
   body, .headline, .steps, .rq, .rq .tag, .tight li, .tight.big li, .takeaways li, .callout p, .p1line,
   .bubble, .chat.big .bubble, .vs .bubble, .rescore, .stamp, .rulebox, .rbt, .tile .what, .flbl, .fv,
-  .ftitle, .step .t {{ font-size: 22pt !important; }}
-  .who, .src, .pop, .stamp .lbl2, .flegend, .refs {{ font-size: 15.5pt !important; }}
+  .ftitle, .step .t {{ font-size: 23pt !important; }}
+  .who, .src, .pop, .stamp .lbl2, .flegend, .refs {{ font-size: 16.5pt !important; }}
 </style>
 </head>
 <body>
@@ -500,7 +500,7 @@ html = f"""<!doctype html>
 
   <section class="quad">
     <h2><span class="num">4</span>Takeaways</h2>
-    <div class="sub wideleft">
+    <div class="sub">
       <div class="col fill">
     <div class="takeaways callout">
       <ol>
