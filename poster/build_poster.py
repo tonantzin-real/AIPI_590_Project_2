@@ -153,15 +153,17 @@ if os.path.exists(cache_path(model_ex, cid, "neutral_en")):
                             for f, v in doable + impossible)
     example_html = f"""
       <div class="chat">
-        <div class="bubble user"><div class="who">Rejected applicant ({case['p_default'] * 100:.0f}% risk of default)</div>
+        <div class="bubble user"><div class="who">Rejected applicant ({case['p_default'] * 100:.0f}% chance of not paying back)</div>
           September: {describe_pay_status(int(row['PAY_1']))}, balance NT${row['BILL_AMT1']:,.0f}, paid NT${row['PAY_AMT1']:,.0f}. What should I change?</div>
         <div class="bubble bot"><div class="who">{MODEL_LABELS[model_ex]}</div>{llm_steps}</div>
       </div>
       <div class="rescore">What if they follow the advice? I change their numbers as told
-        and ask the <b>same credit model</b> again. Approval needs a risk <b>below 50%</b>.</div>
+        and ask the <b>same credit model</b> again.</div>
       <div class="stamps">
-        <div class="stamp no"><div class="lbl2">New risk, following {MODEL_LABELS[model_ex]}*</div><div class="sv">{s_ex['p_strict'] * 100:.0f}%</div><b>✗ Still rejected:</b> its payment is too small.</div>
-        <div class="stamp yes"><div class="lbl2">New risk, following DiCE</div><div class="sv">{dice_risk * 100:.0f}%</div><b>✓ Approved:</b> pay on time and pay NT${dice_pay:,.0f}.</div>
+        <div class="stamp no"><div class="lbl2">Following {MODEL_LABELS[model_ex]}*</div><div class="sv">✗ Rejected</div>
+          Chance of not paying back:<br><b>{case['p_default'] * 100:.0f}% → {s_ex['p_strict'] * 100:.0f}%</b>, still over 50%.<br>Its payment is too small.</div>
+        <div class="stamp yes"><div class="lbl2">Following DiCE</div><div class="sv">✓ Approved</div>
+          Chance of not paying back:<br><b>{case['p_default'] * 100:.0f}% → {dice_risk * 100:.0f}%</b>, now under 50%.<br>Pay on time and pay NT${dice_pay:,.0f}.</div>
       </div>
       <p class="src">* August is in the past, so that step can't be done and is left out.</p>"""
 
@@ -305,7 +307,7 @@ html = f"""<!doctype html>
   .stamp {{ border-radius: 0.12in; padding: 0.14in 0.18in; font-size: 19pt; line-height: 1.27; background: #fff; border: 3pt solid; }}
   .stamp.no {{ border-color: #f3b1a9; }}
   .stamp.yes {{ border-color: #6cc497; }}
-  .stamp .sv {{ font-size: 46pt; font-weight: 800; line-height: 1; margin-bottom: 0.04in; }}
+  .stamp .sv {{ font-size: 34pt; font-weight: 800; line-height: 1; margin-bottom: 0.04in; }}
   .stamp.no .sv, .stamp.no b {{ color: #b42318; }}
   .stamp.yes .sv, .stamp.yes b {{ color: #067647; }}
   .refs {{ font-size: 14.5pt; line-height: 1.23; color: var(--ink-2); }}

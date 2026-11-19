@@ -119,7 +119,7 @@
   .stamp { border-radius: 0.12in; padding: 0.14in 0.18in; font-size: 19pt; line-height: 1.27; background: #fff; border: 3pt solid; }
   .stamp.no { border-color: #f3b1a9; }
   .stamp.yes { border-color: #6cc497; }
-  .stamp .sv { font-size: 46pt; font-weight: 800; line-height: 1; margin-bottom: 0.04in; }
+  .stamp .sv { font-size: 34pt; font-weight: 800; line-height: 1; margin-bottom: 0.04in; }
   .stamp.no .sv, .stamp.no b { color: #b42318; }
   .stamp.yes .sv, .stamp.yes b { color: #067647; }
   .refs { font-size: 14.5pt; line-height: 1.23; color: var(--ink-2); }
@@ -203,15 +203,17 @@
       <h3>One applicant, tested</h3>
       
       <div class="chat">
-        <div class="bubble user"><div class="who">Rejected applicant (66% risk of default)</div>
+        <div class="bubble user"><div class="who">Rejected applicant (66% chance of not paying back)</div>
           September: payment 1 month late, balance NT$18,025, paid NT$0. What should I change?</div>
         <div class="bubble bot"><div class="who">Llama 3.1</div>• Pay September on time<br>• Lower the balance to NT$15,000<br>• Pay NT$1,000 this month<br>• Pay August in full <span class='cant'>⛔ the past</span></div>
       </div>
       <div class="rescore">What if they follow the advice? I change their numbers as told
-        and ask the <b>same credit model</b> again. Approval needs a risk <b>below 50%</b>.</div>
+        and ask the <b>same credit model</b> again.</div>
       <div class="stamps">
-        <div class="stamp no"><div class="lbl2">New risk, following Llama 3.1*</div><div class="sv">54%</div><b>✗ Still rejected:</b> its payment is too small.</div>
-        <div class="stamp yes"><div class="lbl2">New risk, following DiCE</div><div class="sv">48%</div><b>✓ Approved:</b> pay on time and pay NT$6,873.</div>
+        <div class="stamp no"><div class="lbl2">Following Llama 3.1*</div><div class="sv">✗ Rejected</div>
+          Chance of not paying back:<br><b>66% → 54%</b>, still over 50%.<br>Its payment is too small.</div>
+        <div class="stamp yes"><div class="lbl2">Following DiCE</div><div class="sv">✓ Approved</div>
+          Chance of not paying back:<br><b>66% → 48%</b>, now under 50%.<br>Pay on time and pay NT$6,873.</div>
       </div>
       <p class="src">* August is in the past, so that step can't be done and is left out.</p>
     </div>
