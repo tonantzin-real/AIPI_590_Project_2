@@ -393,9 +393,8 @@ html = f"""<!doctype html>
       </ul>
     </div>
     <div class="refs">
-      <p>Wachter et al. (2017) Harv. JOLT · Ustun et al. (2019) FAT* · Karimi et al. (2022) ACM CSUR · Mothilal et al. (2020) FAT* · Lundberg &amp; Lee (2017) NeurIPS.</p>
-      <p>Jacovi &amp; Goldberg (2020) ACL · Turpin et al. (2023) NeurIPS · Haim et al. (2024) arXiv:2402.14875 · Ganguli et al. (2022) arXiv:2209.07858.</p>
-      <p>Yeh &amp; Lien (2009) · INEGI &amp; CNBV (2025) ENIF 2024 · World Bank Findex · BBVA Research (2019). Full list in the repo.</p>
+      <p>Lundberg &amp; Lee (2017) NeurIPS · Mothilal et al. (2020) FAT* · Turpin et al. (2023) NeurIPS · Bertrand &amp; Mullainathan (2004) AER · Haim et al. (2024) arXiv:2402.14875.</p>
+      <p>Ganguli et al. (2022) arXiv:2209.07858 · Yeh &amp; Lien (2009) ESWA · McNemar (1947) · Holm (1979) · INEGI &amp; CNBV (2025) ENIF 2024 · World Bank Findex · BBVA Research (2019). Full list in the repo.</p>
     </div>
   </section>
 </main>
