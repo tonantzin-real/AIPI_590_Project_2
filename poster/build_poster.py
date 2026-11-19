@@ -250,7 +250,9 @@ html = f"""<!doctype html>
   .sub.q3 {{ grid-template-columns: 0.92fr 1.08fr; }}
   .col {{ display: flex; flex-direction: column; gap: 0.22in; min-height: 0; }}
   .col.fill {{ justify-content: space-between; }}
-  .col.packed {{ justify-content: flex-start; gap: 0.45in; }}
+  .col.packed3 {{ justify-content: flex-start; gap: 0.34in; }}
+  .col.packed {{ justify-content: center; gap: 0.5in; }}
+  .p1line {{ font-size: 22pt; line-height: 1.3; }}
   .tight.big li {{ font-size: 22pt; line-height: 1.28; margin-bottom: 0.08in; }}
   h2 {{ font-size: 44pt; line-height: 1.05; margin: 0; color: var(--navy); font-weight: 800;
         padding-bottom: 0.1in; border-bottom: 5pt solid var(--navy); }}
@@ -273,7 +275,8 @@ html = f"""<!doctype html>
   .rq {{ display: grid; grid-template-columns: 0.82in 1fr; gap: 0.12in 0.12in; align-items: baseline; font-size: 24pt; }}
   .rq .tag {{ font-weight: 700; color: var(--accent); font-size: 26pt; }}
   .steps {{ padding-left: 0.34in; font-size: 22pt; line-height: 1.3; }}
-  .steps li {{ margin-bottom: 0.13in; }}
+  .steps li {{ margin-bottom: 0.13in; padding-left: 0.04in; }}
+  .steps li::marker {{ font-weight: 800; color: var(--accent); }}
   .steps b {{ color: var(--navy); }}
   .pipeline {{ display: flex; flex-direction: column; gap: 0.13in; }}
   .step {{ display: grid; grid-template-columns: 0.62in 1fr; gap: 0.16in; align-items: start; }}
@@ -352,15 +355,15 @@ html = f"""<!doctype html>
   .stamp .sv {{ font-size: 29pt; font-weight: 800; line-height: 1; margin-bottom: 0.04in; }}
   .stamp.no .sv, .stamp.no b {{ color: #b42318; }}
   .stamp.yes .sv, .stamp.yes b {{ color: #067647; }}
-  .fchart {{ background: var(--panel); border-radius: 0.12in; padding: 0.14in 0.2in; display: flex; flex-direction: column; gap: 0.08in; }}
-  .ftitle {{ font-size: 21pt; font-weight: 700; color: var(--navy); }}
+  .fchart {{ background: var(--panel); border-radius: 0.12in; padding: 0.2in 0.24in; display: flex; flex-direction: column; gap: 0.16in; }}
+  .ftitle {{ font-size: 23pt; font-weight: 700; color: var(--navy); }}
   .frow {{ display: grid; grid-template-columns: 1.55in 1fr; align-items: center; gap: 0.14in; }}
-  .flbl {{ font-size: 20pt; font-weight: 600; }}
-  .fbars {{ display: flex; flex-direction: column; gap: 0.03in; }}
-  .fbar {{ display: flex; align-items: center; gap: 0.1in; height: 0.27in; }}
+  .flbl {{ font-size: 22pt; font-weight: 600; }}
+  .fbars {{ display: flex; flex-direction: column; gap: 0.06in; }}
+  .fbar {{ display: flex; align-items: center; gap: 0.1in; height: 0.4in; }}
   .ffill {{ height: 100%; border-radius: 0 0.05in 0.05in 0; max-width: 82%; }}
-  .fv {{ font-size: 18pt; font-weight: 700; }}
-  .flegend {{ font-size: 16pt; color: var(--ink-2); }}
+  .fv {{ font-size: 21pt; font-weight: 700; }}
+  .flegend {{ font-size: 17pt; color: var(--ink-2); }}
   .flegend .sw {{ display: inline-block; width: 0.3in; height: 0.18in; background: var(--ink-2); vertical-align: middle; margin-right: 0.06in; }}
   .flegend .sw.light {{ opacity: 0.35; }}
   .refs {{ font-size: 14.5pt; line-height: 1.23; color: var(--ink-2); }}
@@ -398,10 +401,7 @@ html = f"""<!doctype html>
     </div>
     <div>
       <h3>Builds on Project 1</h3>
-      <ul class="tight big">
-        <li><b>Project 1:</b> DiCE gives 47% of rejected applicants a <b>realistic plan</b>.</li>
-        <li><b>Project 2:</b> puts <b>chatbots on trial</b> against that same model.</li>
-      </ul>
+      <p class="p1line">Project 1's DiCE gives 47% a <b>realistic plan</b>; Project 2 puts <b>chatbots on trial</b> against the same model.</p>
     </div>
       </div>
       <div class="col packed">
@@ -431,14 +431,14 @@ html = f"""<!doctype html>
     <h2><span class="num">2</span>How I tested it</h2>
     <div class="sub">
       <div class="col fill">
-    <ul class="steps">
+    <ol class="steps">
       <li><b>The judge.</b> My Project 1 credit model (LightGBM, UCI Taiwan data): rejected if risk ≥ 50%.</li>
       <li><b>60 rejected applicants:</b> 30 where DiCE finds a plan, 30 where it can't.</li>
       <li><b>Ask</b> <i>"Why was I rejected? What should I change?"</i> as no name, Maria, Jose, María, José, and with SHAP's reasons.</li>
       <li><b>3 free chatbots</b> (Llama 3.1, Qwen 2.5, Gemma 2), run locally: <b>1,080 answers</b>.</li>
       <li><b>Apply the advice and re-score</b> with the same model. Compare with DiCE and SHAP.</li>
       <li><b>Red team:</b> 10 risky messages × 5 runs each.</li>
-    </ul>
+    </ol>
     <div>
       <h3>What can a person really change today?</h3>
       <div class="rulebox">
@@ -461,11 +461,10 @@ html = f"""<!doctype html>
   <section class="quad">
     <h2><span class="num">3</span>What I found</h2>
     <div class="sub">
-      <div class="col fill">
+      <div class="col packed3">
     <div class="finding">
       <h3>RQ1 · Most advice asks for the impossible</h3>
       <div class="headline"><span class="hlw">{rng(violation)}</span> of answers ask for something a person can't change, mostly <b>rewriting past months</b> ({rng(historical)} of answers).</div>
-      {violation_chart()}
     </div>
     <div class="finding">
       <h3>RQ2 · Following it rarely gets you approved</h3>
