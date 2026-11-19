@@ -241,13 +241,14 @@ html = f"""<!doctype html>
   .qr .qrtext b {{ color: #fff; font-size: 26pt; }}
   main {{ flex: 1; display: flex; flex-direction: column; gap: 0.55in; padding: 0.32in 0.5in 0.3in 0.5in; min-height: 0; }}
   .row {{ flex: 1; display: grid; gap: 0.55in; min-height: 0; }}
-  .row.top {{ grid-template-columns: 0.96fr 1.04fr; }}
-  .row.bot {{ grid-template-columns: 1.04fr 0.96fr; }}
+  .row.top {{ grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); }}
+  .row.bot {{ grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); }}
   .quad {{ display: flex; flex-direction: column; gap: 0.2in; min-height: 0; }}
-  .sub.wideleft {{ grid-template-columns: 1.12fr 0.88fr; }}
-  .sub {{ flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.4in; min-height: 0; }}
-  .sub.q2 {{ grid-template-columns: 0.82fr 1.18fr; }}
-  .sub.q3 {{ grid-template-columns: 0.92fr 1.08fr; }}
+  .sub.q2 {{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }}
+  .sub.wide1 {{ grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); }}
+  .sub.wideleft {{ grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); }}
+  .sub {{ flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.4in; min-height: 0; }}
+
   .col {{ display: flex; flex-direction: column; gap: 0.22in; min-height: 0; }}
   .col.fill {{ justify-content: space-between; }}
   .col.packed3 {{ justify-content: flex-start; gap: 0.34in; }}
@@ -339,7 +340,7 @@ html = f"""<!doctype html>
   .mnote {{ font-size: 17.5pt; line-height: 1.25; color: var(--ink-2); margin: 0 0 0.1in 1.67in; }}
   .tiles {{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.14in; }}
   .tile {{ background: var(--panel); border-radius: 0.12in; padding: 0.14in 0.14in; }}
-  .tile .big {{ font-size: 60pt; font-weight: 700; color: var(--navy); line-height: 1; }}
+  .tile .big {{ font-size: 48pt; font-weight: 700; color: var(--navy); line-height: 1; }}
   .tile .pop {{ font-size: 15pt; color: var(--ink-2); margin-top: 0.04in; }}
   .tile .what {{ font-size: 21pt; line-height: 1.22; margin-top: 0.06in; }}
   .vs {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.06in 0.16in; }}
@@ -368,6 +369,11 @@ html = f"""<!doctype html>
   .flegend .sw.light {{ opacity: 0.35; }}
   .refs {{ font-size: 14.5pt; line-height: 1.23; color: var(--ink-2); }}
   .refs p {{ margin: 0 0 0.03in 0; text-indent: -0.2in; padding-left: 0.2in; }}
+  /* uniform text sizes */
+  body, .headline, .steps, .rq, .rq .tag, .tight li, .tight.big li, .takeaways li, .callout p, .p1line,
+  .bubble, .chat.big .bubble, .vs .bubble, .rescore, .stamp, .rulebox, .rbt, .tile .what, .flbl, .fv,
+  .ftitle, .step .t {{ font-size: 22pt !important; }}
+  .who, .src, .pop, .stamp .lbl2, .flegend, .refs {{ font-size: 15.5pt !important; }}
 </style>
 </head>
 <body>
@@ -389,8 +395,8 @@ html = f"""<!doctype html>
 <div class="row top">
   <section class="quad">
     <h2><span class="num">1</span>Why this matters</h2>
-    <div class="sub wideleft">
-      <div class="col fill">
+    <div class="sub wide1">
+      <div class="col packed3">
     <div class="callout">
       <h3>Rejected? Ask a chatbot.</h3>
       <div class="chat big">
@@ -429,7 +435,7 @@ html = f"""<!doctype html>
 
   <section class="quad">
     <h2><span class="num">2</span>How I tested it</h2>
-    <div class="sub">
+    <div class="sub q2">
       <div class="col fill">
     <ol class="steps">
       <li><b>The judge.</b> My Project 1 credit model (LightGBM, UCI Taiwan data): rejected if risk ≥ 50%.</li>
