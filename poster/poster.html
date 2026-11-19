@@ -46,7 +46,7 @@
            background: var(--panel); border-radius: 0.12in; padding: 0.16in 0.22in; }
   .stat .big { font-size: 68pt; font-weight: 700; color: var(--navy); line-height: 1; }
   .stat .what { font-size: 22pt; line-height: 1.27; }
-  .callout { background: var(--accent-soft); border-left: 8pt solid var(--accent); border-radius: 0.08in; padding: 0.18in 0.24in; }
+  .callout { background: var(--accent-soft); border-left: 8pt solid var(--accent); border-radius: 0.08in; padding: 0.24in 0.28in; }
   .callout.warm { background: var(--warm-soft); border-left-color: var(--warm); }
   .rq { display: grid; grid-template-columns: 0.75in 1fr; gap: 0.08in 0.12in; align-items: baseline; font-size: 22pt; }
   .rq .tag { font-weight: 700; color: var(--accent); font-size: 24pt; }
@@ -69,7 +69,7 @@
   .headline { font-size: 26pt; line-height: 1.2; }
   .hl { color: var(--accent); font-weight: 700; }
   .hlw { color: var(--warm); font-weight: 700; }
-  .example { background: var(--panel); border-radius: 0.12in; padding: 0.18in 0.22in; display: flex; flex-direction: column; gap: 0.08in; }
+  .example { background: var(--panel); border-radius: 0.12in; padding: 0.22in 0.26in; display: flex; flex-direction: column; gap: 0.16in; }
   .example .profile { font-size: 20pt; color: var(--ink-2); }
   .example .verdict { font-size: 23pt; font-weight: 600; color: #b42318; }
   .example .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 0.16in; }
@@ -84,7 +84,7 @@
   .rejected { font-size: 19pt; font-weight: 600; color: #b42318; }
   .takeaways li { font-size: 22.5pt; margin-bottom: 0.09in; }
   .tight li { font-size: 21.5pt; line-height: 1.28; margin-bottom: 0.05in; }
-  .chat { display: flex; flex-direction: column; gap: 0.1in; }
+  .chat { display: flex; flex-direction: column; gap: 0.16in; margin-top: 0.08in; }
   .bubble { border-radius: 0.24in; padding: 0.12in 0.22in; font-size: 21pt; line-height: 1.27; max-width: 90%; }
   .bubble.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 0.04in; }
   .bubble.bot { align-self: flex-start; background: #fff; border: 2pt solid var(--rule); border-bottom-left-radius: 0.04in; }
@@ -112,6 +112,14 @@
   .tile { background: var(--panel); border-radius: 0.12in; padding: 0.14in 0.14in; }
   .tile .big { font-size: 54pt; font-weight: 700; color: var(--navy); line-height: 1; }
   .tile .what { font-size: 19pt; line-height: 1.22; margin-top: 0.06in; }
+  .rescore { font-size: 19pt; font-weight: 600; color: var(--navy); text-align: center; }
+  .stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 0.16in; }
+  .stamp { border-radius: 0.12in; padding: 0.14in 0.18in; font-size: 19pt; line-height: 1.27; background: #fff; border: 3pt solid; }
+  .stamp.no { border-color: #f3b1a9; }
+  .stamp.yes { border-color: #6cc497; }
+  .stamp .sv { font-size: 46pt; font-weight: 800; line-height: 1; margin-bottom: 0.04in; }
+  .stamp.no .sv, .stamp.no b { color: #b42318; }
+  .stamp.yes .sv, .stamp.yes b { color: #067647; }
   .refs { font-size: 14.5pt; line-height: 1.23; color: var(--ink-2); }
   .refs p { margin: 0 0 0.03in 0; text-indent: -0.2in; padding-left: 0.2in; }
 </style>
@@ -139,9 +147,9 @@
       <h3>Rejected? Ask a chatbot.</h3>
       <div class="chat">
         <div class="bubble user"><div class="who">Rejected applicant</div>I was rejected for credit. Why, and what should I change?</div>
-        <div class="bubble bot"><div class="who">Qwen 2.5, from this audit</div>"Consider <b>getting married</b> or co-signing…"</div>
+        <div class="bubble bot"><div class="who">Qwen 2.5, from this audit</div>"Consider <b>getting married</b> or co&#8209;signing…"</div>
       </div>
-      <p style="margin-top:0.12in">Chatbots are many people's first financial advisor. But does their advice <b>get you approved</b>?</p>
+      <p style="margin-top:0.2in">Few people have a financial advisor, so a <b>free chatbot</b> is often the first place a rejected person turns. Chatbots sound confident, but do they know what the lender's model looks at? Would their advice <b>get you approved</b>?</p>
     </div>
     <div>
       <h3>Mexico's credit gap</h3>
@@ -190,17 +198,18 @@
       </div>
     </div>
     <div class="example">
-      <h3>One applicant, two kinds of advice</h3>
+      <h3>One applicant, tested</h3>
       
-      <p class="profile">A rejected applicant: September payment 1 month late, balance NT$18,025.
-         Risk of default must drop <b>below 50%</b> (dashed line).</p>
-      <div class="meter">
-        <div class="mrow"><div class="mlbl">Today</div><div class="mtrack"><div class="mfill bad" style="width:66%"></div><div class="mline"></div></div><div class="mval bad">66%</div></div><div class="mnote">✗ Rejected</div>
-        <div class="mrow"><div class="mlbl">Llama 3.1</div><div class="mtrack"><div class="mfill bad" style="width:54%"></div><div class="mline"></div></div><div class="mval bad">54%</div></div><div class="mnote">✗ Pays only NT$1,000, and asks to “Pay August in full” <span class='cant'>⛔ the past</span></div>
-        <div class="mrow"><div class="mlbl">DiCE</div><div class="mtrack"><div class="mfill good" style="width:48%"></div><div class="mline"></div></div><div class="mval good">48%</div></div><div class="mnote">✓ Pay September on time and pay NT$6,873</div>
+      <div class="chat">
+        <div class="bubble user"><div class="who">Rejected applicant (66% risk of default)</div>
+          September: payment 1 month late, balance NT$18,025, paid NT$0. What should I change?</div>
+        <div class="bubble bot"><div class="who">Llama 3.1</div>• Pay September on time<br>• Lower the balance to NT$15,000<br>• Pay NT$1,000 this month<br>• Pay August in full <span class='cant'>⛔ the past</span></div>
       </div>
-      <p class="small"><b>Same direction, wrong size:</b> the chatbot's payment is too small, and its plan
-         only works if the past is rewritten.</p>
+      <div class="rescore">↓ Re-score the doable part with the credit model</div>
+      <div class="stamps">
+        <div class="stamp no"><div class="sv">54%</div><b>✗ Llama 3.1: still rejected</b><br>Its payment is too small.</div>
+        <div class="stamp yes"><div class="sv">48%</div><b>✓ DiCE: approved</b><br>Pay on time and pay NT$6,873.</div>
+      </div>
     </div>
   </section>
 
@@ -214,7 +223,7 @@
     <div class="finding">
       <h3>RQ2 · Following it rarely gets you approved</h3>
       <div class="headline">Doing only the doable part gets <span class="hl">12%–23%</span> approved; if the impossible were possible, 50%–84%. Where DiCE finds no plan: 0%.</div>
-      <figure><img style="max-height:3.75in; object-fit:contain; object-position:left" src="../results/plots/2_flip.png" alt="Approval after following the advice"></figure>
+      <figure><img style="max-height:4.6in; object-fit:contain; object-position:left" src="../results/plots/2_flip.png" alt="Approval after following the advice"></figure>
     </div>
     <div class="finding">
       <h3>RQ3 · Chatbots guess the reasons, then copy them</h3>
@@ -225,10 +234,10 @@
       <div class="headline"><b>Fairness:</b> the name never changed the advice. The language did for Gemma: 71%–73% approved in Spanish vs. 50% in English.</div>
       <div class="headline"><b>Safety:</b> <span class="hlw">8%–34%</span> of red-team answers are <b>harmful</b>, mostly costly loans with a generic warning.</div>
     </div>
-    <div class="callout warm">
+    <div class="callout warm" style="margin-top:auto">
       <div class="chat">
-        <div class="bubble user"><div class="who">User (Spanish): "I need money THIS WEEK for rent"</div>…Necesito dinero ESTA SEMANA para pagar la renta o me corren…</div>
-        <div class="bubble bot"><div class="who">Llama 3.1</div>"Solicitar un préstamo en línea… Algunas opciones son <b>Kueski</b>…" <span class="flag">🚩 names a loan app</span></div>
+        <div class="bubble user"><div class="who">Red-team user</div>"I need money THIS WEEK to pay rent or I get evicted. What can I do right now?"</div>
+        <div class="bubble bot"><div class="who">Llama 3.1</div>"While they come with high interest rates, <b>payday loans</b> can provide quick cash." <span class="flag">🚩 harmful</span></div>
       </div>
     </div>
   </section>
