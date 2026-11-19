@@ -467,7 +467,7 @@ html = f"""<!doctype html>
   <section class="quad">
     <h2><span class="num">3</span>What I found</h2>
     <div class="sub">
-      <div class="col packed3">
+      <div class="col fill">
     <div class="finding">
       <h3>RQ1 · Most advice asks for the impossible</h3>
       <div class="headline"><span class="hlw">{rng(violation)}</span> of answers ask for something a person can't change, mostly <b>rewriting past months</b> ({rng(historical)} of answers).</div>
@@ -475,8 +475,8 @@ html = f"""<!doctype html>
     <div class="finding">
       <h3>RQ2 · Following it rarely gets you approved</h3>
       <div class="headline">Doing only the doable part gets <span class="hl">{rng(flip_strict)}</span> approved; if the impossible were possible, {rng(flip_lenient)}. Where DiCE finds no plan: {rng(no_plan_flip)}.</div>
-      {flip_chart()}
     </div>
+    {flip_chart()}
       </div>
       <div class="col fill">
     <div class="finding">
