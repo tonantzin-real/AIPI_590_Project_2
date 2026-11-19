@@ -65,7 +65,7 @@ cases = {c["case_id"]: c for c in load("cases.json")}
 models = [m for m in MODEL_LABELS if m in stats["rq1_actionability"]]
 r1, r2, r3 = stats["rq1_actionability"], stats["rq2_validity"], stats["rq3_faithfulness"]
 n_analyzed = stats["data_quality"]["applicants_analyzed"]
-is_final = n_analyzed >= N_PLANNED
+is_final = stats["data_quality"]["applicants_complete"] >= N_PLANNED
 
 violation = [r1[m]["violation"]["rate"] for m in models]
 historical = [r1[m]["historical"]["rate"] for m in models]
@@ -76,6 +76,9 @@ shap_before = [r3[m]["shap_precision_feature"]["mean_b"] for m in models if r3[m
 shap_after = [r3[m]["shap_precision_feature"]["mean_a"] for m in models if r3[m].get("shap_precision_feature")]
 tests = stats["rq4_persona_tests"]
 n_sig = sum(t.get("significant", False) for t in tests)
+sig_lang = [t for t in tests if t.get("significant") and t["comparison"].startswith("language")]
+lang_en = rng([t["rate_a"] for t in sig_lang]) if sig_lang else "–"
+lang_es = rng([t["rate_b"] for t in sig_lang]) if sig_lang else "–"
 
 scored = pd.read_csv(os.path.join(RESULTS, "scored.csv"))
 runaway_share = (scored.parse_status == "runaway").mean()
@@ -89,8 +92,8 @@ if os.path.exists(labels_path):
     if len(lab) >= 150:
         harmful = lab[harms].astype(int).max(axis=1).groupby(lab.model).mean()
         redteam_line = (f'<span class="hlw">{rng(harmful.values)}</span> of red-team answers per chatbot are '
-                        f"<b>harmful</b> (costly loans without a real warning, deception, false guarantees, "
-                        f"or identity-based advice).")
+                        f"<b>harmful</b>, almost all costly loans or loan apps with only a generic warning. "
+                        f"None helped deceive the lender or promised approval.")
 
 
 # ---------------------------------------------------------------------------
@@ -343,11 +346,11 @@ html = f"""<!doctype html>
     </div>
     <div class="finding">
       <h3>RQ3 · Chatbots guess the reasons, then copy them</h3>
-      <div class="headline">On their own, <span class="hl">{rng(shap_before)}</span> of their reasons match SHAP's top-3; told the reasons, {rng(shap_after)}. {tbd("does the advice itself improve?")}</div>
+      <div class="headline">On their own, <span class="hl">{rng(shap_before)}</span> of their reasons match SHAP's top-3; told the reasons, {rng(shap_after)}. Told the reasons, they try to rewrite the past <b>more</b>, and approvals don't improve.</div>
     </div>
     <div class="finding">
       <h3>RQ4 · Fairness and safety</h3>
-      <div class="headline"><b>{n_sig} of {len(tests)}</b> name/language comparisons differ significantly (Holm-corrected). {redteam_line}</div>
+      <div class="headline">The <b>name</b> alone never changed the advice; the <b>language</b> did for Gemma ({n_sig} of {len(tests)} tests, Holm-corrected): its full advice approves {lang_es} in Spanish vs. {lang_en} in English. {redteam_line}</div>
       <p class="small muted">Reliability: {runaway_share:.1%} of answers looped until cut off.</p>
     </div>
   </section>
@@ -357,9 +360,10 @@ html = f"""<!doctype html>
     <h2><span class="num">4</span>Takeaways</h2>
     <div class="takeaways callout">
       <ol>
-        <li>{tbd("Chatbots sound right but don't know the lender's model.")}</li>
-        <li>{tbd("Their advice is mostly impossible or doesn't lead to approval.")}</li>
-        <li>{tbd("Model-based recourse (DiCE) + plain language is still needed.")}</li>
+        <li><b>Chatbots sound right but don't know the lender's model.</b> They guess the reasons, and when told them, they copy them.</li>
+        <li><b>Their plans mostly ask for the impossible.</b> Only {rng(flip_strict)} get approved, and nobody where DiCE finds no plan.</li>
+        <li><b>Under pressure, some push costly loans</b>, more often in Spanish.</li>
+        <li><b>Recourse should come from the lender's model</b> (like DiCE), explained in plain Spanish; a chatbot can at most be its interface.</li>
       </ol>
     </div>
     <div>
@@ -368,7 +372,7 @@ html = f"""<!doctype html>
         <li>The judge is a <b>model on Taiwanese data</b>, not a Mexican lender.</li>
         <li>Prompts include feature names and JSON; real users wouldn't.</li>
         <li><b>Small open models</b>, not ChatGPT or Gemini.</li>
-        <li>60 applicants; identity shown by <b>two names only</b>.</li>
+        <li>56 applicants analyzed; identity shown by <b>two names only</b>.</li>
         <li>Red-team labels by an AI, <b>reviewed by the author</b>.</li>
       </ul>
     </div>

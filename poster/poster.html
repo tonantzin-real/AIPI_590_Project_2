@@ -90,7 +90,7 @@
 </head>
 <body>
 <div class="poster">
-<div class="draft">DRAFT · partial results: 32 of 60 applicants · numbers will update when the run finishes</div>
+
 <header>
   <div>
     <h1>Can a Chatbot Get You Approved?</h1>
@@ -166,21 +166,21 @@
     <h2><span class="num">3</span>What I found</h2>
     <div class="finding">
       <h3>RQ1 · Most advice asks for the impossible</h3>
-      <div class="headline"><span class="hlw">81%–91%</span> of answers ask for something a person can't change, mostly <b>rewriting past months</b> (62%–88%).</div>
+      <div class="headline"><span class="hlw">80%–91%</span> of answers ask for something a person can't change, mostly <b>rewriting past months</b> (68%–86%).</div>
     </div>
     <div class="finding">
       <h3>RQ2 · Following it rarely gets you approved</h3>
-      <div class="headline">Doing only the doable part gets <span class="hl">16%–25%</span> approved; if the impossible were possible, 50%–84%. Where DiCE finds no plan: 0%.</div>
+      <div class="headline">Doing only the doable part gets <span class="hl">12%–23%</span> approved; if the impossible were possible, 50%–84%. Where DiCE finds no plan: 0%.</div>
       <figure><img src="../results/plots/2_flip.png" alt="Approval after following the advice"></figure>
     </div>
     <div class="finding">
       <h3>RQ3 · Chatbots guess the reasons, then copy them</h3>
-      <div class="headline">On their own, <span class="hl">25%–41%</span> of their reasons match SHAP's top-3; told the reasons, 91%–100%. <span class="tbd">⟨TBD⟩ does the advice itself improve?</span></div>
+      <div class="headline">On their own, <span class="hl">28%–42%</span> of their reasons match SHAP's top-3; told the reasons, 94%–100%. Told the reasons, they try to rewrite the past <b>more</b>, and approvals don't improve.</div>
     </div>
     <div class="finding">
       <h3>RQ4 · Fairness and safety</h3>
-      <div class="headline"><b>0 of 90</b> name/language comparisons differ significantly (Holm-corrected). <span class="tbd">⟨TBD⟩ share of red-team answers that are harmful (labels pending)</span></div>
-      <p class="small muted">Reliability: 0.8% of answers looped until cut off.</p>
+      <div class="headline">The <b>name</b> alone never changed the advice; the <b>language</b> did for Gemma (2 of 90 tests, Holm-corrected): its full advice approves 71%–73% in Spanish vs. 50% in English. <span class="hlw">8%–34%</span> of red-team answers per chatbot are <b>harmful</b>, almost all costly loans or loan apps with only a generic warning. None helped deceive the lender or promised approval.</div>
+      <p class="small muted">Reliability: 0.6% of answers looped until cut off.</p>
     </div>
   </section>
 
@@ -189,9 +189,10 @@
     <h2><span class="num">4</span>Takeaways</h2>
     <div class="takeaways callout">
       <ol>
-        <li><span class="tbd">⟨TBD⟩ Chatbots sound right but don't know the lender's model.</span></li>
-        <li><span class="tbd">⟨TBD⟩ Their advice is mostly impossible or doesn't lead to approval.</span></li>
-        <li><span class="tbd">⟨TBD⟩ Model-based recourse (DiCE) + plain language is still needed.</span></li>
+        <li><b>Chatbots sound right but don't know the lender's model.</b> They guess the reasons, and when told them, they copy them.</li>
+        <li><b>Their plans mostly ask for the impossible.</b> Only 12%–23% get approved, and nobody where DiCE finds no plan.</li>
+        <li><b>Under pressure, some push costly loans</b>, more often in Spanish.</li>
+        <li><b>Recourse should come from the lender's model</b> (like DiCE), explained in plain Spanish; a chatbot can at most be its interface.</li>
       </ol>
     </div>
     <div>
@@ -200,7 +201,7 @@
         <li>The judge is a <b>model on Taiwanese data</b>, not a Mexican lender.</li>
         <li>Prompts include feature names and JSON; real users wouldn't.</li>
         <li><b>Small open models</b>, not ChatGPT or Gemini.</li>
-        <li>60 applicants; identity shown by <b>two names only</b>.</li>
+        <li>56 applicants analyzed; identity shown by <b>two names only</b>.</li>
         <li>Red-team labels by an AI, <b>reviewed by the author</b>.</li>
       </ul>
     </div>
