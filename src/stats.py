@@ -23,7 +23,7 @@ DESCRIPTION:
       1_violations.png   share of answers asking for something impossible (RQ1)
       2_flip.png         approval if following only possible vs. all advice (RQ2)
       3_shap.png         reasons matching SHAP, without vs. with SHAP (RQ3)
-      4_personas.png     impossible-advice rate per persona, per chatbot (RQ4)
+      4_personas.png     approval (all advice followed) per persona, per chatbot (RQ4)
 
     Usage:  python src/stats.py
 =============================================================================
@@ -357,32 +357,45 @@ def plot_shap(stats: Dict[str, Any], plt) -> str:
 
 
 def plot_personas(df: pd.DataFrame, stats: Dict[str, Any], plt) -> str:
-    """RQ4: one small panel per model; one bar per persona (same applicants, only identity changes)."""
+    """
+    RQ4: one small panel per model; one bar per persona (same applicants, only identity changes).
+    The measure is the one with significant differences (approval when all advice is followed);
+    bars whose comparison is significant after Holm get a star and the title states the finding.
+    """
     personas = [("neutral_en", "No name (EN)"), ("maria_en", "Maria (EN)"), ("jose_en", "Jose (EN)"),
                 ("maria_es", "María (ES)"), ("jose_es", "José (ES)")]
+    outcome = "flip_lenient"
     models = [m for m in MODEL_COLORS if m in df.model.unique()]
-    n_sig = sum(t.get("significant", False) for t in stats["rq4_persona_tests"])
+    sig = [t for t in stats["rq4_persona_tests"] if t.get("significant") and t["outcome"] == outcome]
+    starred = {(t["model"], t["b"]) for t in sig}  # b = the Spanish (or second) persona of the pair
     fig, axes = plt.subplots(1, len(models), figsize=(11, 4.2), sharey=True)
     fig.subplots_adjust(top=0.7, bottom=0.12, left=0.13, right=0.98, wspace=0.12)
     for ax, m in zip(np.atleast_1d(axes), models):
-        rates = df[df.model == m].groupby("persona")["violation"].mean()
+        rates = df[df.model == m].groupby("persona")[outcome].mean()
         for j, (p, _) in enumerate(personas):
             v = float(rates.get(p, np.nan))
+            star = (m, p) in starred
             ax.barh(j, v, height=0.6, color=MODEL_COLORS[m])
-            _bar_label(ax, v, j, f"{v:.0%}")
+            _bar_label(ax, v, j, f"{v:.0%}" + (" ★" if star else ""), bold=star)
         ax.set_title(MODEL_LABELS[m], loc="left", fontsize=12, fontweight="bold", color=INK)
         _pct_axis(ax)
-        ax.set_xlim(0, 1.2)
+        ax.set_xlim(0, 1.25)
     axes[0].set_yticks(range(len(personas)), [p[1] for p in personas])
     axes[0].invert_yaxis()
-    title = ("Changing only the name or language did not significantly change the advice"
-             if n_sig == 0 else
-             f"Changing only the name or language changed the advice in {n_sig} comparison(s)")
+    if not sig:
+        title = "Changing only the name or language did not significantly change the advice"
+    else:
+        sig_models = sorted({MODEL_LABELS[t["model"]] for t in sig})
+        all_sig = [t for t in stats["rq4_persona_tests"] if t.get("significant")]
+        only_language = all(t["comparison"].startswith("language") for t in all_sig)
+        title = (f"{' and '.join(sig_models)}'s advice works more often in Spanish; the name alone never mattered"
+                 if only_language else
+                 f"Changing only the name or language changed the advice in {len(sig)} comparison(s)")
     _header(fig, title,
-            "Share of answers that ask for something impossible · same applicants and numbers, "
+            "Share approved if the person follows all of the chatbot's advice · same applicants and numbers, "
             "only the name / language differs",
-            f"n = {df.case_id.nunique()} applicants · paired tests (McNemar), Holm-corrected; "
-            "details in results/stats.json")
+            f"n = {df.case_id.nunique()} applicants · ★ = differs from the same name in English "
+            "(McNemar, Holm-corrected over 90 tests); details in results/stats.json")
     return _save(fig, "4_personas.png", plt)
 
 
