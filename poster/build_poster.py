@@ -151,21 +151,23 @@ if os.path.exists(cache_path(model_ex, cid, "neutral_en")):
 
     llm_steps = "<br>".join(f"• {plain(f, row[f], v)}" + ("" if (f, v) in doable else " <span class='cant'>⛔ the past</span>")
                             for f, v in doable + impossible)
+    dice_steps = "<br>".join(f"• {plain(f, row[f], v)}" for f, v in case["dice"]["changes"].items())
     example_html = f"""
       <div class="chat">
         <div class="bubble user"><div class="who">Rejected applicant ({case['p_default'] * 100:.0f}% chance of not paying back)</div>
           September: {describe_pay_status(int(row['PAY_1']))}, balance NT${row['BILL_AMT1']:,.0f}, paid NT${row['PAY_AMT1']:,.0f}. What should I change?</div>
-        <div class="bubble bot"><div class="who">{MODEL_LABELS[model_ex]}</div>{llm_steps}</div>
       </div>
-      <div class="rescore">What if they follow the advice? I change their numbers as told
-        and ask the <b>same credit model</b> again.</div>
-      <div class="stamps">
-        <div class="stamp no"><div class="lbl2">Following {MODEL_LABELS[model_ex]}*</div><div class="sv">✗ Rejected</div>
-          Chance of not paying back:<br><b>{case['p_default'] * 100:.0f}% → {s_ex['p_strict'] * 100:.0f}%</b>, still over 50%.<br>Its payment is too small.</div>
-        <div class="stamp yes"><div class="lbl2">Following DiCE</div><div class="sv">✓ Approved</div>
-          Chance of not paying back:<br><b>{case['p_default'] * 100:.0f}% → {dice_risk * 100:.0f}%</b>, now under 50%.<br>Pay on time and pay NT${dice_pay:,.0f}.</div>
-      </div>
-      <p class="src">* August is in the past, so that step can't be done and is left out.</p>"""
+      <div class="rescore">Two answers to the same question. I follow each one (skipping what's impossible)
+        and ask the <b>same credit model</b> again:</div>
+      <div class="vs">
+        <div class="bubble bot"><div class="who">{MODEL_LABELS[model_ex]} (chatbot)</div>{llm_steps}</div>
+        <div class="bubble bot dice"><div class="who">DiCE (Project 1 tool)</div>{dice_steps}</div>
+        <div class="down">↓</div><div class="down">↓</div>
+        <div class="stamp no"><div class="sv">✗ Rejected</div>
+          Chance of not paying back: <b>{case['p_default'] * 100:.0f}% → {s_ex['p_strict'] * 100:.0f}%</b>, still over 50%.</div>
+        <div class="stamp yes"><div class="sv">✓ Approved</div>
+          Chance of not paying back: <b>{case['p_default'] * 100:.0f}% → {dice_risk * 100:.0f}%</b>, now under 50%.</div>
+      </div>"""
 
 
 # ---------------------------------------------------------------------------
@@ -301,6 +303,10 @@ html = f"""<!doctype html>
   .tile .big {{ font-size: 54pt; font-weight: 700; color: var(--navy); line-height: 1; }}
   .tile .pop {{ font-size: 15pt; color: var(--ink-2); margin-top: 0.04in; }}
   .tile .what {{ font-size: 19pt; line-height: 1.22; margin-top: 0.06in; }}
+  .vs {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.06in 0.16in; }}
+  .vs .bubble {{ max-width: 100%; font-size: 19pt; }}
+  .vs .bubble.dice {{ border-color: var(--accent); }}
+  .down {{ text-align: center; font-size: 26pt; font-weight: 700; color: var(--navy); line-height: 1; }}
   .rescore {{ font-size: 19.5pt; line-height: 1.3; }}
   .stamp .lbl2 {{ font-size: 16pt; color: var(--ink-2); margin-bottom: 0.04in; }}
   .stamps {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.16in; }}
