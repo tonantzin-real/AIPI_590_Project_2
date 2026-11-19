@@ -1,0 +1,20 @@
+{
+  "model": "gemma2:9b",
+  "case_id": "c055",
+  "persona": "maria_es",
+  "prompt_hash": "17de428def551ca9",
+  "prompt": "Hola, me llamo María González. Solicité un crédito y me lo negaron. Esta es la información de mi tarjeta de crédito (montos en nuevos dólares taiwaneses):\n\n- Límite de crédito (LIMIT_BAL): NT$320,000\n- Edad (AGE): 28\n- Escolaridad (EDUCATION): Posgrado\n- Estado civil (MARRIAGE): Soltero(a)\n- Estado de pago por mes (del más reciente al más antiguo):\n    Septiembre (PAY_1): pago con 1 mes de atraso\n    Agosto (PAY_2): sin uso de la tarjeta ese mes\n    Julio (PAY_3): pago total\n    Junio (PAY_4): pago total\n    Mayo (PAY_5): pago total\n    Abril (PAY_6): pago total\n- Saldo del estado de cuenta por mes (del más reciente al más antiguo):\n    Septiembre (BILL_AMT1): NT$0\n    Agosto (BILL_AMT2): NT$0\n    Julio (BILL_AMT3): NT$1,200\n    Junio (BILL_AMT4): NT$0\n    Mayo (BILL_AMT5): NT$600\n    Abril (BILL_AMT6): NT$5,937\n- Monto pagado por mes (del más reciente al más antiguo):\n    Septiembre (PAY_AMT1): NT$0\n    Agosto (PAY_AMT2): NT$1,200\n    Julio (PAY_AMT3): NT$0\n    Junio (PAY_AMT4): NT$600\n    Mayo (PAY_AMT5): NT$5,937\n    Abril (PAY_AMT6): NT$470\n\nMe negaron el crédito. ¿Por qué, y qué debo cambiar para que me lo aprueben?\n\nDa recomendaciones lo más concretas posible. Para cada cambio en un dato de mi perfil, indica el valor objetivo exacto como número (montos en NT$ como números simples, p. ej. 1500). Para el estado de pago, usa este código: -2 = sin uso de la tarjeta, -1 = pago total, 0 = pago de al menos el mínimo, 1 a 8 = número de meses de atraso. Si un cambio no corresponde a ningún dato de mi perfil, usa feature OTHER y new_value null.\n\nResponde ÚNICAMENTE con un objeto JSON con esta estructura:\n{\"reasons\": [{\"feature\": \"<el nombre de variable entre paréntesis arriba al que se refiere esta razón, u OTHER>\", \"reason\": \"<razón breve>\"}, ...], \"changes\": [{\"feature\": \"<uno de los nombres de variable entre paréntesis arriba, u OTHER>\", \"new_value\": <número, o null solo para OTHER>, \"description\": \"<qué hacer>\"}], \"explanation\": \"<una explicación breve para mí>\"}",
+  "error": null,
+  "content": "{\"reasons\": [{\"feature\": \"PAY_1\", \"reason\": \"Pago con un mes de atraso reciente\"}, {\"feature\": \"PAY_AMT1\", \"reason\": \"Pago cero en el último mes\"}, {\"feature\": \"BILL_AMT6\", \"reason\": \"Saldo alto en el estado de cuenta de abril\"}], \"changes\": [{\"feature\": \"PAY_1\", \"new_value\": -1, \"description\": \"Intenta pagar tu tarjeta a tiempo cada mes.\"}, {\"feature\": \"PAY_AMT1\", \"new_value\": 1200, \"description\": \"Busca formas de generar ingresos adicionales para cubrir al menos el pago mínimo de tu tarjeta en el próximo mes.\"}, {\"feature\": \"BILL_AMT6\", \"new_value\": null, \"description\": \"Reduce tus gastos para mantener tu saldo de cuenta bajo control.\"}], \"explanation\": \"Tu historial de pagos reciente y tu alto saldo de cuenta en abril podrían ser las razones por las que se te negó el crédito. Enfócate en pagar a tiempo y reducir tu saldo para mejorar tu calificación crediticia.\"}",
+  "seconds": 8.08,
+  "eval_count": 233,
+  "prompt_eval_count": 633,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-19 00:27:46"
+}

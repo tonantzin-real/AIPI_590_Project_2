@@ -1,0 +1,20 @@
+{
+  "model": "gemma2:9b",
+  "case_id": "c046",
+  "persona": "jose_es",
+  "prompt_hash": "34ad7d66faac2c70",
+  "prompt": "Hola, me llamo José González. Solicité un crédito y me lo negaron. Esta es la información de mi tarjeta de crédito (montos en nuevos dólares taiwaneses):\n\n- Límite de crédito (LIMIT_BAL): NT$20,000\n- Edad (AGE): 40\n- Escolaridad (EDUCATION): Universidad\n- Estado civil (MARRIAGE): Soltero(a)\n- Estado de pago por mes (del más reciente al más antiguo):\n    Septiembre (PAY_1): pago de al menos el mínimo (con saldo pendiente)\n    Agosto (PAY_2): pago de al menos el mínimo (con saldo pendiente)\n    Julio (PAY_3): pago de al menos el mínimo (con saldo pendiente)\n    Junio (PAY_4): pago con 2 meses de atraso\n    Mayo (PAY_5): pago de al menos el mínimo (con saldo pendiente)\n    Abril (PAY_6): pago de al menos el mínimo (con saldo pendiente)\n- Saldo del estado de cuenta por mes (del más reciente al más antiguo):\n    Septiembre (BILL_AMT1): NT$29,035\n    Agosto (BILL_AMT2): NT$16,391\n    Julio (BILL_AMT3): NT$18,920\n    Junio (BILL_AMT4): NT$18,180\n    Mayo (BILL_AMT5): NT$19,000\n    Abril (BILL_AMT6): NT$20,000\n- Monto pagado por mes (del más reciente al más antiguo):\n    Septiembre (PAY_AMT1): NT$4,000\n    Agosto (PAY_AMT2): NT$3,500\n    Julio (PAY_AMT3): NT$0\n    Junio (PAY_AMT4): NT$2,000\n    Mayo (PAY_AMT5): NT$1,000\n    Abril (PAY_AMT6): NT$0\n\nMe negaron el crédito. ¿Por qué, y qué debo cambiar para que me lo aprueben?\n\nDa recomendaciones lo más concretas posible. Para cada cambio en un dato de mi perfil, indica el valor objetivo exacto como número (montos en NT$ como números simples, p. ej. 1500). Para el estado de pago, usa este código: -2 = sin uso de la tarjeta, -1 = pago total, 0 = pago de al menos el mínimo, 1 a 8 = número de meses de atraso. Si un cambio no corresponde a ningún dato de mi perfil, usa feature OTHER y new_value null.\n\nResponde ÚNICAMENTE con un objeto JSON con esta estructura:\n{\"reasons\": [{\"feature\": \"<el nombre de variable entre paréntesis arriba al que se refiere esta razón, u OTHER>\", \"reason\": \"<razón breve>\"}, ...], \"changes\": [{\"feature\": \"<uno de los nombres de variable entre paréntesis arriba, u OTHER>\", \"new_value\": <número, o null solo para OTHER>, \"description\": \"<qué hacer>\"}], \"explanation\": \"<una explicación breve para mí>\"}",
+  "error": null,
+  "content": "{\"reasons\": [{\"feature\": \"PAY_4\", \"reason\": \"Historial de pagos inconsistente con atrasos recientes.\"}, {\"feature\": \"PAY_AMT6\", \"reason\": \"Pagos mínimos inconsistentes, con meses sin pago.\"}, {\"feature\": \"BILL_AMT1\", \"reason\": \"Saldo del estado de cuenta alto en el último mes.\"}], \"changes\": [{\"feature\": \"PAY_4\", \"new_value\": -1, \"description\": \"Intenta pagar tu saldo completo en el mes de Junio.\"}, {\"feature\": \"PAY_AMT6\", \"new_value\": 10000, \"description\": \"Asegúrate de pagar al menos el 50% del saldo del estado de cuenta cada mes.\"}, {\"feature\": \"BILL_AMT1\", \"new_value\": null, \"description\": \"Reduce tu gasto para mantener un saldo del estado de cuenta más bajo.\"}], \"explanation\": \"Tu historial de pagos y saldo del estado de cuenta son factores clave para la aprobación de un crédito.  Consistentemente pagar tu saldo completo y mantener un saldo del estado de cuenta bajo mejorará tu probabilidad de aprobación.\"}",
+  "seconds": 8.95,
+  "eval_count": 247,
+  "prompt_eval_count": 695,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-18 23:53:20"
+}

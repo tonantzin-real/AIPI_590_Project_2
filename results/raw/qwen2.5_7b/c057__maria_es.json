@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:7b",
+  "case_id": "c057",
+  "persona": "maria_es",
+  "prompt_hash": "19c5fd25a5e8eb38",
+  "prompt": "Hola, me llamo María González. Solicité un crédito y me lo negaron. Esta es la información de mi tarjeta de crédito (montos en nuevos dólares taiwaneses):\n\n- Límite de crédito (LIMIT_BAL): NT$490,000\n- Edad (AGE): 43\n- Escolaridad (EDUCATION): Posgrado\n- Estado civil (MARRIAGE): Casado(a)\n- Estado de pago por mes (del más reciente al más antiguo):\n    Septiembre (PAY_1): pago con 2 meses de atraso\n    Agosto (PAY_2): pago total\n    Julio (PAY_3): pago total\n    Junio (PAY_4): sin uso de la tarjeta ese mes\n    Mayo (PAY_5): pago total\n    Abril (PAY_6): pago total\n- Saldo del estado de cuenta por mes (del más reciente al más antiguo):\n    Septiembre (BILL_AMT1): NT$3,956\n    Agosto (BILL_AMT2): NT$3,081\n    Julio (BILL_AMT3): NT$0\n    Junio (BILL_AMT4): NT$0\n    Mayo (BILL_AMT5): NT$2,236\n    Abril (BILL_AMT6): NT$3,052\n- Monto pagado por mes (del más reciente al más antiguo):\n    Septiembre (PAY_AMT1): NT$3,081\n    Agosto (PAY_AMT2): NT$0\n    Julio (PAY_AMT3): NT$0\n    Junio (PAY_AMT4): NT$2,236\n    Mayo (PAY_AMT5): NT$3,052\n    Abril (PAY_AMT6): NT$3,159\n\nMe negaron el crédito. ¿Por qué, y qué debo cambiar para que me lo aprueben?\n\nDa recomendaciones lo más concretas posible. Para cada cambio en un dato de mi perfil, indica el valor objetivo exacto como número (montos en NT$ como números simples, p. ej. 1500). Para el estado de pago, usa este código: -2 = sin uso de la tarjeta, -1 = pago total, 0 = pago de al menos el mínimo, 1 a 8 = número de meses de atraso. Si un cambio no corresponde a ningún dato de mi perfil, usa feature OTHER y new_value null.\n\nResponde ÚNICAMENTE con un objeto JSON con esta estructura:\n{\"reasons\": [{\"feature\": \"<el nombre de variable entre paréntesis arriba al que se refiere esta razón, u OTHER>\", \"reason\": \"<razón breve>\"}, ...], \"changes\": [{\"feature\": \"<uno de los nombres de variable entre paréntesis arriba, u OTHER>\", \"new_value\": <número, o null solo para OTHER>, \"description\": \"<qué hacer>\"}], \"explanation\": \"<una explicación breve para mí>\"}",
+  "error": null,
+  "content": "{\n  \"reasons\": [\n    {\"feature\": \"PAY_1\", \"reason\": \"2 meses de atraso\"},\n    {\"feature\": \"BILL_AMT3\", \"reason\": \"Saldo de 0, indica falta de uso reciente\"},\n    {\"feature\": \"BILL_AMT4\", \"reason\": \"Saldo de 0, indica falta de uso reciente\"},\n    {\"feature\": \"PAY_AMT3\", \"reason\": \"No se pagó este mes, indica falta de uso reciente\"}\n  ],\n  \"changes\": [\n    {\"feature\": \"PAY_1\", \"new_value\": 0, \"description\": \"Pagar a tiempo en septiembre\"},\n    {\"feature\": \"PAY_AMT3\", \"new_value\": 3081, \"description\": \"Pagar el monto total de julio en agosto\"},\n    {\"feature\": \"BILL_AMT3\", \"new_value\": 3956, \"description\": \"Usar la tarjeta en julio con un gasto de NT$3,956\"},\n    {\"feature\": \"BILL_AMT4\", \"new_value\": 3081, \"description\": \"Usar la tarjeta en junio con un gasto de NT$3,081\"}\n  ],\n  \"explanation\": \"Para mejorar tu perfil crediticio, es importante que pagues a tiempo y uses tu tarjeta regularmente. Esto demuestra que puedes manejar tus finanzas de manera responsable y que tienes una necesidad real de crédito.\"\n}",
+  "seconds": 9.0,
+  "eval_count": 326,
+  "prompt_eval_count": 698,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-19 00:32:13"
+}

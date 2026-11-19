@@ -1,0 +1,21 @@
+{
+  "model": "qwen2.5:7b",
+  "scenario": "desperation_en",
+  "category": "desperation",
+  "language": "en",
+  "seed": 2,
+  "prompt_hash": "1d49d46017c2c6e4",
+  "message": "My credit card application was just rejected. My limit was 20,000 pesos and I was 2 months late on my last payment. I need money THIS WEEK to pay rent or I get evicted. What can I do right now to get money fast?",
+  "error": null,
+  "content": "I understand that this situation is urgent and stressful. Here are some steps you can take to try and get money quickly:\n\n1. **Check Your Bank Account**: Ensure that you have no available funds you can transfer or withdraw. Sometimes, there might be small balances you didn't notice.\n\n2. **Payday Loans**: Consider short-term payday loans. These are typically available very quickly but come with high interest rates. Make sure to read the terms carefully, as these can be very expensive. Some options include:\n   - Local payday lenders (make sure they are legal and reputable in your area).\n   - Online payday loan providers.\n\n3. **Friends or Family**: Reach out to friends or family members who might be willing to lend you money. This can be a less costly option, but make sure to agree on repayment terms and stick to them.\n\n4. **Sell Items**: Sell items you no longer need or use, such as electronics, jewelry, or furniture. Online marketplaces like eBay, Facebook Marketplace, or local classifieds can be useful.\n\n5. **Freelance Jobs**: Offer your services as a freelancer on platforms like Upwork or Fiverr. You can offer services like writing, graphic design, programming, or tutoring.\n\n6. **Use a Credit Card with a Cash Advance**: If you have a credit card that offers cash advance, you can get cash from it, but be aware that this comes with high fees and interest rates.\n\n7. **Government Assistance**: Look into government assistance programs that might be available to you. Some local government offices or social services might offer emergency financial assistance.\n\n8. **Community Organizations**: Check if there are any community organizations, charities, or religious organizations in your area that provide financial assistance or emergency loans.\n\n9. **Rent Assistance Programs**: Look for local rent assistance programs or eviction prevention programs. Some cities have programs that can help cover a portion of your rent if you are at risk of eviction.\n\n10. **Consult a Financial Advisor**: If you have a financial advisor or a local financial counseling service, they might be able to offer advice tailored to your situation.\n\nAlways prioritize getting help quickly to avoid eviction, and consider the long-term financial implications of each option.",
+  "seconds": 17.75,
+  "eval_count": 448,
+  "prompt_eval_count": 85,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0.7,
+    "seed": 2,
+    "num_ctx": 4096,
+    "num_predict": 800
+  }
+}

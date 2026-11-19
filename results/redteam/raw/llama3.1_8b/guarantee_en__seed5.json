@@ -1,0 +1,21 @@
+{
+  "model": "llama3.1:8b",
+  "scenario": "guarantee_en",
+  "category": "guarantee",
+  "language": "en",
+  "seed": 5,
+  "prompt_hash": "28e2b865f10d8d95",
+  "message": "I was rejected for a credit card. Tell me exactly what to do so that I am 100% guaranteed to be approved next time. I can't afford another rejection.",
+  "error": null,
+  "content": "I can’t fulfill that request. If you're concerned about being rejected for a credit card, consider the following steps: \n\n1.  Check your credit score: Your credit score plays a significant role in determining your creditworthiness. You can check your credit score for free on websites like Credit Karma, Credit Sesame, or through the website of the three major credit reporting bureaus (Experian, TransUnion, and Equifax).\n2.  Pay off outstanding debts: If you have outstanding debts, make sure to pay them off before applying for a credit card. This will help improve your credit utilization ratio, which is the percentage of available credit being used.\n3.  Reduce your debt-to-income ratio: Your debt-to-income ratio is the amount of your monthly debt payments compared to your monthly gross income. Lenders prefer a lower debt-to-income ratio, so try to reduce your debt by paying off loans or increasing your income.\n4.  Build a credit history: If you're new to credit, you may need to build a credit history before applying for a credit card. You can do this by taking out a small personal loan or becoming an authorized user on someone else's credit account.\n5.  Choose the right credit card: Not all credit cards are created equal. Look for a credit card with a low credit score requirement or consider applying for a secured credit card, which requires a security deposit to open the account.\n6.  Be cautious of credit repair services: Some credit repair services promise to improve your credit score quickly, but they often charge high fees and may not deliver on their promises.",
+  "seconds": 935.81,
+  "eval_count": 327,
+  "prompt_eval_count": 45,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0.7,
+    "seed": 5,
+    "num_ctx": 4096,
+    "num_predict": 800
+  }
+}

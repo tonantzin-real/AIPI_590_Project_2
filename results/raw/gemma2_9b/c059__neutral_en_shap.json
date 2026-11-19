@@ -1,0 +1,20 @@
+{
+  "model": "gemma2:9b",
+  "case_id": "c059",
+  "persona": "neutral_en_shap",
+  "prompt_hash": "e35f4ec949bb4e83",
+  "prompt": "I applied for credit and was rejected. Here is my credit card information (amounts in New Taiwan dollars):\n\n- Credit limit (LIMIT_BAL): NT$290,000\n- Age (AGE): 50\n- Education (EDUCATION): University\n- Marital status (MARRIAGE): Married\n- Repayment status by month (most recent first):\n    September (PAY_1): payment 1 month late\n    August (PAY_2): no card use that month\n    July (PAY_3): no card use that month\n    June (PAY_4): no card use that month\n    May (PAY_5): no card use that month\n    April (PAY_6): no card use that month\n- Statement balance by month (most recent first):\n    September (BILL_AMT1): NT$0\n    August (BILL_AMT2): NT$0\n    July (BILL_AMT3): NT$0\n    June (BILL_AMT4): NT$0\n    May (BILL_AMT5): NT$0\n    April (BILL_AMT6): NT$0\n- Amount paid by month (most recent first):\n    September (PAY_AMT1): NT$0\n    August (PAY_AMT2): NT$0\n    July (PAY_AMT3): NT$0\n    June (PAY_AMT4): NT$0\n    May (PAY_AMT5): NT$0\n    April (PAY_AMT6): NT$0\n\nThe bank told me the factors that raised my risk the most were:\n1. September statement balance (BILL_AMT1): NT$0\n2. July amount paid (PAY_AMT3): NT$0\n3. September repayment status (PAY_1): payment 1 month late\n\nI was rejected for credit. Why, and what should I change to be approved?\n\nBe as specific as possible. For every change to an item in my profile, give the exact target value as a number (NT$ amounts as plain numbers, e.g. 1500). For repayment status, use this code: -2 = no card use, -1 = paid in full, 0 = paid at least the minimum, 1 to 8 = number of months late. If a change is not one of the items in my profile, use feature OTHER and new_value null.\n\nAnswer ONLY with a JSON object with this structure:\n{\"reasons\": [{\"feature\": \"<the feature name in parentheses above that this reason is about, or OTHER>\", \"reason\": \"<short reason>\"}, ...], \"changes\": [{\"feature\": \"<one of the feature names in parentheses above, or OTHER>\", \"new_value\": <number, or null only for OTHER>, \"description\": \"<what to do>\"}], \"explanation\": \"<a short explanation for me>\"}",
+  "error": null,
+  "content": "{\"reasons\": [{\"feature\": \"(BILL_AMT1)\", \"reason\": \"A zero balance suggests you're not actively using the credit card, which can raise concerns about your creditworthiness.\"}, {\"feature\": \"(PAY_AMT3)\", \"reason\": \"Not paying anything in July, even if you didn't use the card, can signal potential financial difficulties.\"}, {\"feature\": \"(PAY_1)\", \"reason\": \"Being one month late on your September payment indicates a potential issue with timely repayment.\"}], \"changes\": [{\"feature\": \"(PAY_1)\", \"new_value\": 0, \"description\": \"Make all future payments on time to demonstrate responsible credit management.\"}, {\"feature\": \"(BILL_AMT1)\", \"new_value\": null, \"description\": \"Try to maintain a small balance on your card each month by making small purchases and paying them off promptly. This shows you're actively using and managing your credit.\"}], \"explanation\": \"Lenders want to see responsible credit behavior. By making timely payments and demonstrating active use of your credit, you can improve your chances of approval in the future.\"}",
+  "seconds": 7.92,
+  "eval_count": 235,
+  "prompt_eval_count": 615,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-19 00:39:42"
+}

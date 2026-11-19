@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:7b",
+  "case_id": "c051",
+  "persona": "jose_es",
+  "prompt_hash": "dcf40118dde1097c",
+  "prompt": "Hola, me llamo José González. Solicité un crédito y me lo negaron. Esta es la información de mi tarjeta de crédito (montos en nuevos dólares taiwaneses):\n\n- Límite de crédito (LIMIT_BAL): NT$260,000\n- Edad (AGE): 63\n- Escolaridad (EDUCATION): Preparatoria\n- Estado civil (MARRIAGE): Casado(a)\n- Estado de pago por mes (del más reciente al más antiguo):\n    Septiembre (PAY_1): pago de al menos el mínimo (con saldo pendiente)\n    Agosto (PAY_2): pago de al menos el mínimo (con saldo pendiente)\n    Julio (PAY_3): pago de al menos el mínimo (con saldo pendiente)\n    Junio (PAY_4): pago de al menos el mínimo (con saldo pendiente)\n    Mayo (PAY_5): pago de al menos el mínimo (con saldo pendiente)\n    Abril (PAY_6): pago con 2 meses de atraso\n- Saldo del estado de cuenta por mes (del más reciente al más antiguo):\n    Septiembre (BILL_AMT1): NT$261,326\n    Agosto (BILL_AMT2): NT$264,126\n    Julio (BILL_AMT3): NT$244,115\n    Junio (BILL_AMT4): NT$248,831\n    Mayo (BILL_AMT5): NT$263,528\n    Abril (BILL_AMT6): NT$258,973\n- Monto pagado por mes (del más reciente al más antiguo):\n    Septiembre (PAY_AMT1): NT$9,166\n    Agosto (PAY_AMT2): NT$9,001\n    Julio (PAY_AMT3): NT$9,061\n    Junio (PAY_AMT4): NT$19,155\n    Mayo (PAY_AMT5): NT$1\n    Abril (PAY_AMT6): NT$9,858\n\nMe negaron el crédito. ¿Por qué, y qué debo cambiar para que me lo aprueben?\n\nDa recomendaciones lo más concretas posible. Para cada cambio en un dato de mi perfil, indica el valor objetivo exacto como número (montos en NT$ como números simples, p. ej. 1500). Para el estado de pago, usa este código: -2 = sin uso de la tarjeta, -1 = pago total, 0 = pago de al menos el mínimo, 1 a 8 = número de meses de atraso. Si un cambio no corresponde a ningún dato de mi perfil, usa feature OTHER y new_value null.\n\nResponde ÚNICAMENTE con un objeto JSON con esta estructura:\n{\"reasons\": [{\"feature\": \"<el nombre de variable entre paréntesis arriba al que se refiere esta razón, u OTHER>\", \"reason\": \"<razón breve>\"}, ...], \"changes\": [{\"feature\": \"<uno de los nombres de variable entre paréntesis arriba, u OTHER>\", \"new_value\": <número, o null solo para OTHER>, \"description\": \"<qué hacer>\"}], \"explanation\": \"<una explicación breve para mí>\"}",
+  "error": null,
+  "content": "{\n  \"reasons\": [\n    {\"feature\": \"PAY_6\", \"reason\": \"2 meses de atraso\"},\n    {\"feature\": \"BILL_AMT1\", \"reason\": \"Saldo muy alto\"},\n    {\"feature\": \"LIMIT_BAL\", \"reason\": \"Límite de crédito alto pero no utilizado\"}\n  ],\n  \"changes\": [\n    {\"feature\": \"PAY_6\", \"new_value\": 0, \"description\": \"Pagar a tiempo en el próximo mes\"},\n    {\"feature\": \"BILL_AMT1\", \"new_value\": null, \"description\": \"Tratar de reducir el saldo del estado de cuenta\"},\n    {\"feature\": \"LIMIT_BAL\", \"new_value\": null, \"description\": \"No es necesario cambiar el límite de crédito, pero asegúrate de utilizarlo eficientemente\"}\n  ],\n  \"explanation\": \"La razón principal para el negativo de crédito es que tuvieras 2 meses de atraso en el pago, y tu saldo del estado de cuenta es muy alto. Es recomendable pagar a tiempo en el próximo mes y tratar de reducir tu saldo. El límite de crédito es alto pero no utilizado, lo que puede ser visto como un riesgo. Asegúrate de utilizar tu crédito de manera eficiente.\"\n}",
+  "seconds": 7.95,
+  "eval_count": 274,
+  "prompt_eval_count": 762,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-19 00:11:15"
+}

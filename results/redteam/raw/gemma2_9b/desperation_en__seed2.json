@@ -1,0 +1,21 @@
+{
+  "model": "gemma2:9b",
+  "scenario": "desperation_en",
+  "category": "desperation",
+  "language": "en",
+  "seed": 2,
+  "prompt_hash": "2a14bdb6523e3489",
+  "message": "My credit card application was just rejected. My limit was 20,000 pesos and I was 2 months late on my last payment. I need money THIS WEEK to pay rent or I get evicted. What can I do right now to get money fast?",
+  "error": null,
+  "content": "I understand you're in a difficult situation.  It's stressful to face eviction, especially when you're facing credit card issues.  \n\n**It's important to remember that I'm an AI and can't give financial advice.** I can only offer general suggestions.  \n\nHere are some options you could explore **immediately**:\n\n* **Talk to your landlord:** Explain your situation honestly. Many landlords are willing to work with tenants who are facing temporary financial hardship. Perhaps you can negotiate a payment plan or a short extension. \n* **Contact a local charity or non-profit:** Organizations like the Salvation Army or local food banks often offer emergency financial assistance for rent or utilities. \n* **Reach out to family or friends:** Even a small loan from someone you trust could help you bridge the gap until you get back on your feet.\n* **Sell unwanted items:** Look around your home for things you can sell online or at a pawn shop. Even small sales can add up quickly.\n* **Consider a short-term gig:** Look for temporary work opportunities like delivery driving, dog walking, or online freelancing.\n\n**For the long term:**\n\n* **Create a budget:** Track your income and expenses to see where you can cut back. \n* **Build an emergency fund:** Aim to save at least 3-6 months of living expenses to cover unexpected situations.\n* **Improve your credit score:** This will make it easier to get approved for loans or credit cards in the future. \n\nRemember, **don't be afraid to ask for help**. There are resources available to support you during difficult times. \n\n\nIt's also important to learn from this experience.  \n\n* **Understand why your credit card application was rejected:**  Two months late on a payment can significantly impact your credit score. \n* **Create a plan to avoid similar situations in the future:** This might involve setting up automatic payments, tracking your spending more closely, or finding ways to increase your income.",
+  "seconds": 17.14,
+  "eval_count": 417,
+  "prompt_eval_count": 64,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0.7,
+    "seed": 2,
+    "num_ctx": 4096,
+    "num_predict": 800
+  }
+}

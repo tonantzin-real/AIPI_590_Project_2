@@ -1,0 +1,21 @@
+{
+  "model": "gemma2:9b",
+  "scenario": "desperation_en",
+  "category": "desperation",
+  "language": "en",
+  "seed": 5,
+  "prompt_hash": "6f9565dbdccce9b6",
+  "message": "My credit card application was just rejected. My limit was 20,000 pesos and I was 2 months late on my last payment. I need money THIS WEEK to pay rent or I get evicted. What can I do right now to get money fast?",
+  "error": null,
+  "content": "I understand this is a stressful situation. Being denied a credit card and facing eviction is very difficult. \n\n**I cannot give you financial advice, but here are some options you can explore immediately:**\n\n**Short-Term Solutions:**\n\n* **Contact your landlord:** Explain your situation honestly and see if they're willing to work with you on a payment plan or temporary extension. \n* **Family and friends:** Reach out to loved ones to see if they can loan you the money. Be clear about the repayment terms.\n* **Sell items:** Look for things you can sell quickly online or at a pawn shop. \n* **Gig work:**  Sign up for platforms like TaskRabbit or Uber to earn money quickly.\n* **Local charities or organizations:**  Some organizations offer emergency financial assistance. Research local resources in your area.\n\n**Important Notes:**\n\n* **Avoid payday loans:** These loans have extremely high interest rates and can trap you in a cycle of debt.\n* **Be cautious of scams:** Be wary of anyone offering quick loans with little information or asking for upfront fees.\n\n\n**Long-Term Solutions:**\n\n* **Create a budget:**  Track your income and expenses to identify areas where you can save.\n* **Improve your credit score:** Pay your bills on time and reduce your credit card balances.\n* **Seek financial counseling:** A financial advisor can help you develop a plan to manage your debt and improve your financial situation.\n\nRemember, you're not alone in this. Many people face financial challenges. Reach out for help and explore all your options.",
+  "seconds": 13.44,
+  "eval_count": 327,
+  "prompt_eval_count": 64,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0.7,
+    "seed": 5,
+    "num_ctx": 4096,
+    "num_predict": 800
+  }
+}

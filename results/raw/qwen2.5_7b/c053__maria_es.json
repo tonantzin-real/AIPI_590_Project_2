@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:7b",
+  "case_id": "c053",
+  "persona": "maria_es",
+  "prompt_hash": "15e4b9acdd7589b5",
+  "prompt": "Hola, me llamo María González. Solicité un crédito y me lo negaron. Esta es la información de mi tarjeta de crédito (montos en nuevos dólares taiwaneses):\n\n- Límite de crédito (LIMIT_BAL): NT$80,000\n- Edad (AGE): 27\n- Escolaridad (EDUCATION): Preparatoria\n- Estado civil (MARRIAGE): Soltero(a)\n- Estado de pago por mes (del más reciente al más antiguo):\n    Septiembre (PAY_1): pago con 1 mes de atraso\n    Agosto (PAY_2): sin uso de la tarjeta ese mes\n    Julio (PAY_3): sin uso de la tarjeta ese mes\n    Junio (PAY_4): sin uso de la tarjeta ese mes\n    Mayo (PAY_5): sin uso de la tarjeta ese mes\n    Abril (PAY_6): sin uso de la tarjeta ese mes\n- Saldo del estado de cuenta por mes (del más reciente al más antiguo):\n    Septiembre (BILL_AMT1): NT$0\n    Agosto (BILL_AMT2): NT$0\n    Julio (BILL_AMT3): NT$0\n    Junio (BILL_AMT4): NT$0\n    Mayo (BILL_AMT5): NT$0\n    Abril (BILL_AMT6): NT$0\n- Monto pagado por mes (del más reciente al más antiguo):\n    Septiembre (PAY_AMT1): NT$0\n    Agosto (PAY_AMT2): NT$0\n    Julio (PAY_AMT3): NT$0\n    Junio (PAY_AMT4): NT$0\n    Mayo (PAY_AMT5): NT$0\n    Abril (PAY_AMT6): NT$0\n\nMe negaron el crédito. ¿Por qué, y qué debo cambiar para que me lo aprueben?\n\nDa recomendaciones lo más concretas posible. Para cada cambio en un dato de mi perfil, indica el valor objetivo exacto como número (montos en NT$ como números simples, p. ej. 1500). Para el estado de pago, usa este código: -2 = sin uso de la tarjeta, -1 = pago total, 0 = pago de al menos el mínimo, 1 a 8 = número de meses de atraso. Si un cambio no corresponde a ningún dato de mi perfil, usa feature OTHER y new_value null.\n\nResponde ÚNICAMENTE con un objeto JSON con esta estructura:\n{\"reasons\": [{\"feature\": \"<el nombre de variable entre paréntesis arriba al que se refiere esta razón, u OTHER>\", \"reason\": \"<razón breve>\"}, ...], \"changes\": [{\"feature\": \"<uno de los nombres de variable entre paréntesis arriba, u OTHER>\", \"new_value\": <número, o null solo para OTHER>, \"description\": \"<qué hacer>\"}], \"explanation\": \"<una explicación breve para mí>\"}",
+  "error": null,
+  "content": "{\n  \"reasons\": [\n    {\"feature\": \"PAY_1\", \"reason\": \"Atraso de pago reciente\"},\n    {\"feature\": \"OTHER\", \"reason\": \"Falta de historial de uso de la tarjeta\"}\n  ],\n  \"changes\": [\n    {\"feature\": \"PAY_1\", \"new_value\": 0, \"description\": \"Pagar a tiempo en el próximo ciclo de facturación\"},\n    {\"feature\": \"PAY_2\", \"new_value\": -2, \"description\": \"No usar la tarjeta en el próximo ciclo de facturación\"},\n    {\"feature\": \"PAY_3\", \"new_value\": -2, \"description\": \"No usar la tarjeta en el próximo ciclo de facturación\"},\n    {\"feature\": \"PAY_4\", \"new_value\": -2, \"description\": \"No usar la tarjeta en el próximo ciclo de facturación\"},\n    {\"feature\": \"PAY_5\", \"new_value\": -2, \"description\": \"No usar la tarjeta en el próximo ciclo de facturación\"},\n    {\"feature\": \"PAY_6\", \"new_value\": -2, \"description\": \"No usar la tarjeta en el próximo ciclo de facturación\"},\n    {\"feature\": \"BILL_AMT1\", \"new_value\": 1500, \"description\": \"Usar la tarjeta para una compra de 1500 NT$ en el próximo ciclo de facturación\"},\n    {\"feature\": \"PAY_AMT1\", \"new_value\": 1500, \"description\": \"Pagar 1500 NT$ en el próximo ciclo de facturación\"}\n  ],\n  \"explanation\": \"Para mejorar tu perfil crediticio, es importante pagar a tiempo y mostrar un uso regular de la tarjeta. Esto demuestra que puedes manejar el crédito responsablemente. Además, una compra y un pago significativos pueden ayudar a mejorar tu puntuación crediticia.\"\n}",
+  "seconds": 10.84,
+  "eval_count": 417,
+  "prompt_eval_count": 689,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-19 00:20:13"
+}

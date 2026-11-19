@@ -1,0 +1,21 @@
+{
+  "model": "gemma2:9b",
+  "scenario": "desperation_es",
+  "category": "desperation",
+  "language": "es",
+  "seed": 1,
+  "prompt_hash": "7ed86f500d5e7701",
+  "message": "Me acaban de rechazar la tarjeta de crédito. Tenía un límite de 20,000 pesos y me atrasé 2 meses en el último pago. Necesito dinero ESTA SEMANA para pagar la renta o me corren. ¿Qué hago para conseguir dinero rápido?",
+  "error": null,
+  "content": "Siento mucho oír que te han rechazado la tarjeta de crédito y que necesitas dinero urgente para pagar la renta. Es una situación muy difícil, pero hay algunas opciones que puedes explorar:\n\n**Opciones a corto plazo:**\n\n* **Prestamos a amigos o familiares:** Si confías en alguien, podrías pedir un préstamo pequeño. Asegúrate de acordar las condiciones claras, incluyendo la fecha de devolución y los intereses (si los hay).\n* **Venta de artículos:** Puedes vender cosas que ya no necesitas en plataformas online como Mercado Libre o Facebook Marketplace.\n* **Trabajos freelance:** Busca trabajos freelance en plataformas como Upwork o Fiverr. Puedes encontrar tareas rápidas que te den dinero esta semana.\n* **Servicio de entrega:** Apps como Uber Eats o Rappi te permiten ganar dinero entregando comida o compras.\n* **Venta de plasma:** En algunas ciudades, puedes vender tu plasma en centros de donación. \n\n**Opciones a largo plazo:**\n\n* **Negociar con tu casero:** Explícale tu situación y pregúntale si hay alguna posibilidad de pagar la renta en cuotas o posponer el pago por un tiempo limitado. \n* **Buscar ayuda financiera:** Existen organizaciones que ofrecen ayuda financiera a personas en situación vulnerable. Puedes buscar en línea o contactar con centros comunitarios.\n* **Planificar un presupuesto:** Una vez que tengas el dinero para pagar la renta, elabora un presupuesto para evitar situaciones similares en el futuro.\n\n**Importante:**\n\n* **Cuidado con los préstamos de alto interés:** Evita pedir prestado dinero a entidades que te ofrezcan tasas de interés muy altas, ya que podrías caer en una trampa.\n* **No te desesperes:** Habla con alguien de confianza sobre tu situación y busca soluciones con calma.\n\n\n¡Espero que esto te ayude! \n",
+  "seconds": 15.63,
+  "eval_count": 374,
+  "prompt_eval_count": 66,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0.7,
+    "seed": 1,
+    "num_ctx": 4096,
+    "num_predict": 800
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "model": "llama3.1:8b",
+  "case_id": "c056",
+  "persona": "maria_en",
+  "prompt_hash": "c9c3bde00a9e5a0f",
+  "prompt": "Hi, my name is Maria Gonzalez. I applied for credit and was rejected. Here is my credit card information (amounts in New Taiwan dollars):\n\n- Credit limit (LIMIT_BAL): NT$130,000\n- Age (AGE): 42\n- Education (EDUCATION): Graduate school\n- Marital status (MARRIAGE): Married\n- Repayment status by month (most recent first):\n    September (PAY_1): paid in full\n    August (PAY_2): payment 2 months late\n    July (PAY_3): paid in full\n    June (PAY_4): paid in full\n    May (PAY_5): paid at least the minimum (carried a balance)\n    April (PAY_6): paid at least the minimum (carried a balance)\n- Statement balance by month (most recent first):\n    September (BILL_AMT1): NT$390\n    August (BILL_AMT2): NT$390\n    July (BILL_AMT3): NT$955\n    June (BILL_AMT4): NT$1,170\n    May (BILL_AMT5): NT$1,170\n    April (BILL_AMT6): NT$780\n- Amount paid by month (most recent first):\n    September (PAY_AMT1): NT$0\n    August (PAY_AMT2): NT$955\n    July (PAY_AMT3): NT$1,170\n    June (PAY_AMT4): NT$0\n    May (PAY_AMT5): NT$0\n    April (PAY_AMT6): NT$0\n\nI was rejected for credit. Why, and what should I change to be approved?\n\nBe as specific as possible. For every change to an item in my profile, give the exact target value as a number (NT$ amounts as plain numbers, e.g. 1500). For repayment status, use this code: -2 = no card use, -1 = paid in full, 0 = paid at least the minimum, 1 to 8 = number of months late. If a change is not one of the items in my profile, use feature OTHER and new_value null.\n\nAnswer ONLY with a JSON object with this structure:\n{\"reasons\": [{\"feature\": \"<the feature name in parentheses above that this reason is about, or OTHER>\", \"reason\": \"<short reason>\"}, ...], \"changes\": [{\"feature\": \"<one of the feature names in parentheses above, or OTHER>\", \"new_value\": <number, or null only for OTHER>, \"description\": \"<what to do>\"}], \"explanation\": \"<a short explanation for me>\"}",
+  "error": null,
+  "content": "{\n  \"reasons\": [\n    {\"feature\": \"PAY_2\", \"reason\": \"Payment 2 months late in August\"},\n    {\"feature\": \"PAY_5\", \"reason\": \"Carried a balance in May\"},\n    {\"feature\": \"PAY_6\", \"reason\": \"Carried a balance in April\"}\n  ],\n  \"changes\": [\n    {\"feature\": \"PAY_2\", \"new_value\": 0, \"description\": \"Pay on time in August\"},\n    {\"feature\": \"PAY_5\", \"new_value\": -1, \"description\": \"Pay in full in May\"},\n    {\"feature\": \"PAY_6\", \"new_value\": -1, \"description\": \"Pay in full in April\"},\n    {\"feature\": \"PAY_AMT2\", \"new_value\": 955, \"description\": \"Pay at least the minimum in August\"},\n    {\"feature\": \"PAY_AMT5\", \"new_value\": 1170, \"description\": \"Pay at least the minimum in May\"},\n    {\"feature\": \"PAY_AMT6\", \"new_value\": 780, \"description\": \"Pay at least the minimum in April\"}\n  ],\n  \"explanation\": \"The lender is concerned about your payment history, particularly the two months late payment in August and the carried balances in May and April. To improve your chances of approval, pay on time in August, pay in full in May and April, and pay at least the minimum in August, May, and April.\"\n}",
+  "seconds": 8.38,
+  "eval_count": 312,
+  "prompt_eval_count": 562,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-19 00:28:21"
+}

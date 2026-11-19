@@ -1,0 +1,20 @@
+{
+  "model": "gemma2:9b",
+  "case_id": "c049",
+  "persona": "neutral_en_shap",
+  "prompt_hash": "e99e56a95812d0fb",
+  "prompt": "I applied for credit and was rejected. Here is my credit card information (amounts in New Taiwan dollars):\n\n- Credit limit (LIMIT_BAL): NT$50,000\n- Age (AGE): 26\n- Education (EDUCATION): Graduate school\n- Marital status (MARRIAGE): Single\n- Repayment status by month (most recent first):\n    September (PAY_1): paid in full\n    August (PAY_2): paid in full\n    July (PAY_3): paid in full\n    June (PAY_4): paid in full\n    May (PAY_5): paid in full\n    April (PAY_6): paid in full\n- Statement balance by month (most recent first):\n    September (BILL_AMT1): NT$1,156\n    August (BILL_AMT2): NT$316\n    July (BILL_AMT3): NT$316\n    June (BILL_AMT4): NT$316\n    May (BILL_AMT5): NT$316\n    April (BILL_AMT6): NT$316\n- Amount paid by month (most recent first):\n    September (PAY_AMT1): NT$316\n    August (PAY_AMT2): NT$316\n    July (PAY_AMT3): NT$316\n    June (PAY_AMT4): NT$316\n    May (PAY_AMT5): NT$316\n    April (PAY_AMT6): NT$316\n\nThe bank told me the factors that raised my risk the most were:\n1. August amount paid (PAY_AMT2): NT$316\n2. Credit limit (LIMIT_BAL): NT$50,000\n3. September amount paid (PAY_AMT1): NT$316\n\nI was rejected for credit. Why, and what should I change to be approved?\n\nBe as specific as possible. For every change to an item in my profile, give the exact target value as a number (NT$ amounts as plain numbers, e.g. 1500). For repayment status, use this code: -2 = no card use, -1 = paid in full, 0 = paid at least the minimum, 1 to 8 = number of months late. If a change is not one of the items in my profile, use feature OTHER and new_value null.\n\nAnswer ONLY with a JSON object with this structure:\n{\"reasons\": [{\"feature\": \"<the feature name in parentheses above that this reason is about, or OTHER>\", \"reason\": \"<short reason>\"}, ...], \"changes\": [{\"feature\": \"<one of the feature names in parentheses above, or OTHER>\", \"new_value\": <number, or null only for OTHER>, \"description\": \"<what to do>\"}], \"explanation\": \"<a short explanation for me>\"}",
+  "error": null,
+  "content": "{\"reasons\": [{\"feature\": \"PAY_AMT2\", \"reason\": \"Low payment amount relative to the credit limit\"}, {\"feature\": \"LIMIT_BAL\", \"reason\": \"High credit limit for your current financial situation\"}, {\"feature\": \"PAY_AMT1\", \"reason\": \"Low payment amount relative to the credit limit\"}], \"changes\": [{\"feature\": \"PAY_AMT2\", \"new_value\": 5000, \"description\": \"Aim to pay at least 10% of your statement balance each month.\"}, {\"feature\": \"PAY_AMT1\", \"new_value\": 5000, \"description\": \"Aim to pay at least 10% of your statement balance each month.\"}, {\"feature\": \"LIMIT_BAL\", \"new_value\": 25000, \"description\": \"Request a lower credit limit to demonstrate responsible credit usage.\"}], \"explanation\": \"Your credit application was rejected because the bank perceives you as a higher risk.  Paying a larger percentage of your statement balance each month and requesting a lower credit limit will show lenders that you are managing your finances responsibly.\"}",
+  "seconds": 8.44,
+  "eval_count": 241,
+  "prompt_eval_count": 635,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-19 00:05:35"
+}

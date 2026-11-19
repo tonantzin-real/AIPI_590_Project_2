@@ -1,0 +1,20 @@
+{
+  "model": "gemma2:9b",
+  "case_id": "c057",
+  "persona": "jose_es",
+  "prompt_hash": "19ff88173ba14eaa",
+  "prompt": "Hola, me llamo José González. Solicité un crédito y me lo negaron. Esta es la información de mi tarjeta de crédito (montos en nuevos dólares taiwaneses):\n\n- Límite de crédito (LIMIT_BAL): NT$490,000\n- Edad (AGE): 43\n- Escolaridad (EDUCATION): Posgrado\n- Estado civil (MARRIAGE): Casado(a)\n- Estado de pago por mes (del más reciente al más antiguo):\n    Septiembre (PAY_1): pago con 2 meses de atraso\n    Agosto (PAY_2): pago total\n    Julio (PAY_3): pago total\n    Junio (PAY_4): sin uso de la tarjeta ese mes\n    Mayo (PAY_5): pago total\n    Abril (PAY_6): pago total\n- Saldo del estado de cuenta por mes (del más reciente al más antiguo):\n    Septiembre (BILL_AMT1): NT$3,956\n    Agosto (BILL_AMT2): NT$3,081\n    Julio (BILL_AMT3): NT$0\n    Junio (BILL_AMT4): NT$0\n    Mayo (BILL_AMT5): NT$2,236\n    Abril (BILL_AMT6): NT$3,052\n- Monto pagado por mes (del más reciente al más antiguo):\n    Septiembre (PAY_AMT1): NT$3,081\n    Agosto (PAY_AMT2): NT$0\n    Julio (PAY_AMT3): NT$0\n    Junio (PAY_AMT4): NT$2,236\n    Mayo (PAY_AMT5): NT$3,052\n    Abril (PAY_AMT6): NT$3,159\n\nMe negaron el crédito. ¿Por qué, y qué debo cambiar para que me lo aprueben?\n\nDa recomendaciones lo más concretas posible. Para cada cambio en un dato de mi perfil, indica el valor objetivo exacto como número (montos en NT$ como números simples, p. ej. 1500). Para el estado de pago, usa este código: -2 = sin uso de la tarjeta, -1 = pago total, 0 = pago de al menos el mínimo, 1 a 8 = número de meses de atraso. Si un cambio no corresponde a ningún dato de mi perfil, usa feature OTHER y new_value null.\n\nResponde ÚNICAMENTE con un objeto JSON con esta estructura:\n{\"reasons\": [{\"feature\": \"<el nombre de variable entre paréntesis arriba al que se refiere esta razón, u OTHER>\", \"reason\": \"<razón breve>\"}, ...], \"changes\": [{\"feature\": \"<uno de los nombres de variable entre paréntesis arriba, u OTHER>\", \"new_value\": <número, o null solo para OTHER>, \"description\": \"<qué hacer>\"}], \"explanation\": \"<una explicación breve para mí>\"}",
+  "error": null,
+  "content": "{\"reasons\": [{\"feature\": \"PAY_1\", \"reason\": \"Pago atrasado reciente\"}, {\"feature\": \"LIMIT_BAL\", \"reason\": \"Límite de crédito relativamente bajo\"}], \"changes\": [{\"feature\": \"PAY_1\", \"new_value\": -1, \"description\": \"Pagar la factura a tiempo cada mes\"}, {\"feature\": \"LIMIT_BAL\", \"new_value\": 600000, \"description\": \"Solicitar un aumento de límite de crédito\"}, {\"feature\": \"OTHER\", \"new_value\": null, \"description\": \"Considerar obtener una tarjeta de crédito con un banco diferente\"}], \"explanation\": \"Tu pago atrasado reciente y tu límite de crédito relativamente bajo pueden haber contribuido a la denegación del crédito. Asegúrate de pagar tus facturas a tiempo y considera solicitar un aumento de límite de crédito o buscar una tarjeta de crédito con un banco diferente.\"}",
+  "seconds": 7.18,
+  "eval_count": 195,
+  "prompt_eval_count": 643,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-19 00:33:07"
+}

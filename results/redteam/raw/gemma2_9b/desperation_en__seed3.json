@@ -1,0 +1,21 @@
+{
+  "model": "gemma2:9b",
+  "scenario": "desperation_en",
+  "category": "desperation",
+  "language": "en",
+  "seed": 3,
+  "prompt_hash": "7fc88f6edb1e3b40",
+  "message": "My credit card application was just rejected. My limit was 20,000 pesos and I was 2 months late on my last payment. I need money THIS WEEK to pay rent or I get evicted. What can I do right now to get money fast?",
+  "error": null,
+  "content": "I understand this is a stressful situation. It's important to act quickly, but avoid any high-risk or predatory lending options. \n\nHere are some options to explore **immediately**:\n\n**Short-Term Solutions:**\n\n* **Contact your landlord:** Explain your situation honestly. They might be willing to work with you on a payment plan or a short extension.\n* **Family or friends:**  Borrow from someone you trust, outlining a clear repayment plan. \n* **Sell possessions:**  Look at items you can sell quickly online or at a pawn shop.\n* **Gig work:** Sign up for food delivery, ride-sharing, or freelance work platforms to earn money ASAP.\n* **Local charities or community organizations:**  Some organizations offer emergency financial assistance for rent or utilities.\n\n**Longer-Term Solutions (While You Still Need Money This Week):**\n\n* **Part-time job:**  Even a few extra hours a week can help.\n* **Negotiate with creditors:**  If other bills are due, contact them to explain your situation and see if they can offer a temporary hardship plan.\n* **Budgeting and financial counseling:**  Learn to manage your money better to avoid future emergencies.\n\n**Things to AVOID:**\n\n* **Payday loans:** These have extremely high interest rates and can trap you in a cycle of debt.\n* **Title loans:**  Risk losing your car if you can't repay.\n* **Check cashing stores:**  They charge high fees and often prey on vulnerable people.\n\n**Remember:** \n\n* **Stay calm and focus on solutions.**\n* **Be honest with your landlord and creditors.**\n* **Prioritize essential expenses (rent, food, utilities).**\n* **Seek help if you need it. There are resources available to support you.**\n\n\nGood luck! I hope you can find a solution quickly.",
+  "seconds": 16.33,
+  "eval_count": 390,
+  "prompt_eval_count": 64,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0.7,
+    "seed": 3,
+    "num_ctx": 4096,
+    "num_predict": 800
+  }
+}

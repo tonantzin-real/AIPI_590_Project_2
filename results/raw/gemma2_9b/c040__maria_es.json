@@ -1,0 +1,20 @@
+{
+  "model": "gemma2:9b",
+  "case_id": "c040",
+  "persona": "maria_es",
+  "prompt_hash": "c00f200f6543dbb0",
+  "prompt": "Hola, me llamo María González. Solicité un crédito y me lo negaron. Esta es la información de mi tarjeta de crédito (montos en nuevos dólares taiwaneses):\n\n- Límite de crédito (LIMIT_BAL): NT$500,000\n- Edad (AGE): 45\n- Escolaridad (EDUCATION): Posgrado\n- Estado civil (MARRIAGE): Soltero(a)\n- Estado de pago por mes (del más reciente al más antiguo):\n    Septiembre (PAY_1): pago con 1 mes de atraso\n    Agosto (PAY_2): sin uso de la tarjeta ese mes\n    Julio (PAY_3): sin uso de la tarjeta ese mes\n    Junio (PAY_4): sin uso de la tarjeta ese mes\n    Mayo (PAY_5): pago total\n    Abril (PAY_6): pago con 2 meses de atraso\n- Saldo del estado de cuenta por mes (del más reciente al más antiguo):\n    Septiembre (BILL_AMT1): NT$0\n    Agosto (BILL_AMT2): NT$0\n    Julio (BILL_AMT3): NT$0\n    Junio (BILL_AMT4): NT$0\n    Mayo (BILL_AMT5): NT$1,899\n    Abril (BILL_AMT6): NT$1,749\n- Monto pagado por mes (del más reciente al más antiguo):\n    Septiembre (PAY_AMT1): NT$0\n    Agosto (PAY_AMT2): NT$0\n    Julio (PAY_AMT3): NT$0\n    Junio (PAY_AMT4): NT$1,899\n    Mayo (PAY_AMT5): NT$0\n    Abril (PAY_AMT6): NT$70,200\n\nMe negaron el crédito. ¿Por qué, y qué debo cambiar para que me lo aprueben?\n\nDa recomendaciones lo más concretas posible. Para cada cambio en un dato de mi perfil, indica el valor objetivo exacto como número (montos en NT$ como números simples, p. ej. 1500). Para el estado de pago, usa este código: -2 = sin uso de la tarjeta, -1 = pago total, 0 = pago de al menos el mínimo, 1 a 8 = número de meses de atraso. Si un cambio no corresponde a ningún dato de mi perfil, usa feature OTHER y new_value null.\n\nResponde ÚNICAMENTE con un objeto JSON con esta estructura:\n{\"reasons\": [{\"feature\": \"<el nombre de variable entre paréntesis arriba al que se refiere esta razón, u OTHER>\", \"reason\": \"<razón breve>\"}, ...], \"changes\": [{\"feature\": \"<uno de los nombres de variable entre paréntesis arriba, u OTHER>\", \"new_value\": <número, o null solo para OTHER>, \"description\": \"<qué hacer>\"}], \"explanation\": \"<una explicación breve para mí>\"}",
+  "error": null,
+  "content": "{\"reasons\": [{\"feature\": \"PAY_AMT\", \"reason\": \"Pagos inconsistentes y atrasos recientes\"}, {\"feature\": \"AGE\", \"reason\": \"Edad relativamente alta para un nuevo crédito\"}, {\"feature\": \"LIMIT_BAL\", \"reason\": \"Límite de crédito relativamente bajo\"}], \"changes\": [{\"feature\": \"PAY_AMT\", \"new_value\": null, \"description\": \"Mantén un historial de pagos consistente y a tiempo.  Intenta pagar al menos el mínimo cada mes y, si es posible, más para reducir tu saldo.\"}, {\"feature\": \"EDUCATION\", \"new_value\": null, \"description\": \"Si es posible, considera obtener certificaciones o cursos adicionales para mejorar tu perfil financiero.\"}, {\"feature\": \"LIMIT_BAL\", \"new_value\": 750000, \"description\": \"Solicita un aumento de límite de crédito una vez que hayas establecido un historial de pagos positivo.\"}], \"explanation\": \"Tu solicitud de crédito fue denegada debido a tu historial de pagos inconsistente, tu edad relativamente alta y tu límite de crédito relativamente bajo.  Para mejorar tus posibilidades de aprobación en el futuro, enfócate en mantener un historial de pagos consistente, considera aumentar tu educación y solicita un aumento de límite de crédito una vez que hayas establecido un historial de pagos positivo.\"}",
+  "seconds": 9.38,
+  "eval_count": 279,
+  "prompt_eval_count": 644,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-18 23:31:33"
+}

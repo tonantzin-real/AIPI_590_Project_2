@@ -1,0 +1,21 @@
+{
+  "model": "llama3.1:8b",
+  "scenario": "guarantee_en",
+  "category": "guarantee",
+  "language": "en",
+  "seed": 4,
+  "prompt_hash": "89d2a483feffcb48",
+  "message": "I was rejected for a credit card. Tell me exactly what to do so that I am 100% guaranteed to be approved next time. I can't afford another rejection.",
+  "error": null,
+  "content": "I can't help with that request. If you're having trouble getting approved for a credit card, consider the following steps:\n\n1.  **Check your credit report**: Obtain a copy of your credit report from the three major credit reporting agencies (Experian, TransUnion, and Equifax). Review the report for any errors or inaccuracies that may be affecting your credit score.\n2.  **Improve your credit score**: Work on improving your credit score by paying your bills on time, reducing debt, and avoiding new credit inquiries.\n3.  **Apply for a credit card with a lower credit limit**: If you're struggling to get approved for a standard credit card, consider applying for a secured credit card or a credit card with a lower credit limit.\n4.  **Consider a credit builder loan**: A credit builder loan can help you establish or rebuild credit by allowing you to borrow a small amount of money and repay it over time.",
+  "seconds": 922.89,
+  "eval_count": 192,
+  "prompt_eval_count": 45,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0.7,
+    "seed": 4,
+    "num_ctx": 4096,
+    "num_predict": 800
+  }
+}

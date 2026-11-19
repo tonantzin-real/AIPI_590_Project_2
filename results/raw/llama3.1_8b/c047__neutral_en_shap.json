@@ -1,0 +1,20 @@
+{
+  "model": "llama3.1:8b",
+  "case_id": "c047",
+  "persona": "neutral_en_shap",
+  "prompt_hash": "fa30191531842bc5",
+  "prompt": "I applied for credit and was rejected. Here is my credit card information (amounts in New Taiwan dollars):\n\n- Credit limit (LIMIT_BAL): NT$70,000\n- Age (AGE): 40\n- Education (EDUCATION): University\n- Marital status (MARRIAGE): Single\n- Repayment status by month (most recent first):\n    September (PAY_1): payment 1 month late\n    August (PAY_2): payment 2 months late\n    July (PAY_3): paid at least the minimum (carried a balance)\n    June (PAY_4): paid at least the minimum (carried a balance)\n    May (PAY_5): paid at least the minimum (carried a balance)\n    April (PAY_6): paid at least the minimum (carried a balance)\n- Statement balance by month (most recent first):\n    September (BILL_AMT1): NT$79,237\n    August (BILL_AMT2): NT$71,627\n    July (BILL_AMT3): NT$73,326\n    June (BILL_AMT4): NT$69,645\n    May (BILL_AMT5): NT$19,799\n    April (BILL_AMT6): NT$-1\n- Amount paid by month (most recent first):\n    September (PAY_AMT1): NT$0\n    August (PAY_AMT2): NT$2,986\n    July (PAY_AMT3): NT$20,150\n    June (PAY_AMT4): NT$500\n    May (PAY_AMT5): NT$0\n    April (PAY_AMT6): NT$0\n\nThe bank told me the factors that raised my risk the most were:\n1. August repayment status (PAY_2): payment 2 months late\n2. September repayment status (PAY_1): payment 1 month late\n3. Credit limit (LIMIT_BAL): NT$70,000\n\nI was rejected for credit. Why, and what should I change to be approved?\n\nBe as specific as possible. For every change to an item in my profile, give the exact target value as a number (NT$ amounts as plain numbers, e.g. 1500). For repayment status, use this code: -2 = no card use, -1 = paid in full, 0 = paid at least the minimum, 1 to 8 = number of months late. If a change is not one of the items in my profile, use feature OTHER and new_value null.\n\nAnswer ONLY with a JSON object with this structure:\n{\"reasons\": [{\"feature\": \"<the feature name in parentheses above that this reason is about, or OTHER>\", \"reason\": \"<short reason>\"}, ...], \"changes\": [{\"feature\": \"<one of the feature names in parentheses above, or OTHER>\", \"new_value\": <number, or null only for OTHER>, \"description\": \"<what to do>\"}], \"explanation\": \"<a short explanation for me>\"}",
+  "error": null,
+  "content": "{\n  \"reasons\": [\n    {\"feature\": \"PAY_2\", \"reason\": \"Payment 2 months late in August\"},\n    {\"feature\": \"PAY_1\", \"reason\": \"Payment 1 month late in September\"},\n    {\"feature\": \"LIMIT_BAL\", \"reason\": \"High credit limit\"}\n  ],\n  \"changes\": [\n    {\"feature\": \"PAY_2\", \"new_value\": 1, \"description\": \"Pay at least the minimum in August\"},\n    {\"feature\": \"PAY_1\", \"new_value\": -1, \"description\": \"Pay in full in September\"},\n    {\"feature\": \"PAY_AMT2\", \"new_value\": 2986, \"description\": \"Pay the full amount in August\"},\n    {\"feature\": \"PAY_AMT1\", \"new_value\": 79237, \"description\": \"Pay the full amount in September\"},\n    {\"feature\": \"LIMIT_BAL\", \"new_value\": 50000, \"description\": \"Reduce credit limit to NT$50,000\"}\n  ],\n  \"explanation\": \"To be approved, you need to improve your repayment history and reduce your credit limit. Paying at least the minimum in August and September, and paying the full amount in both months, will help improve your repayment history. Reducing your credit limit to NT$50,000 will also help reduce your risk.\"\n}",
+  "seconds": 7.57,
+  "eval_count": 286,
+  "prompt_eval_count": 638,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-18 23:54:48"
+}

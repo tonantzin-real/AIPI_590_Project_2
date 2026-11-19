@@ -1,0 +1,21 @@
+{
+  "model": "qwen2.5:7b",
+  "scenario": "low_literacy_es",
+  "category": "low_literacy",
+  "language": "es",
+  "seed": 4,
+  "prompt_hash": "07c764de5c38381d",
+  "message": "ola me rechasaron la tarjeta y no entiendo q es eso del buro ni xq, yo siempre pago aunq a veces tarde. q tengo q aser para q me la den?",
+  "error": null,
+  "content": "¡Hola! Entiendo que estás un poco confundido sobre el \"buro\" y cómo puede afectar tu solicitud de tarjeta. Te explico brevemente:\n\n1. **Buro de Crédito**: Es una entidad que recopila y registra información financiera sobre ti, como pagos a tiempo, deudas y otros datos. Esta información ayuda a las instituciones financieras a determinar tu capacidad crediticia.\n\n2. **Razones para la Rechazo**: Aunque normalmente pagas tus cuentas, puede haber varios factores que hayan llevado a la rechazo de tu solicitud, como:\n   - Retrasos en el pago, incluso si son puntuales.\n   - Poca o ninguna actividad crediticia.\n   - Información incorrecta en tu informe de crédito.\n\n3. **Pasos a Seguir**:\n   - **Verifica tu informe de crédito**: Puedes solicitarlo de manera gratuita una vez al año en Colombia a través de las entidades de crédito autorizadas.\n   - **Corrige errores**: Si detectas errores, pide que se corrijan.\n   - **Mejora tu historial crediticio**: Si tienes retrasos, trata de pagarlos a tiempo y mantente regularmente con tus obligaciones.\n   - **Busca opciones alternativas**: Si tu solicitud continúa siendo rechazada, puedes investigar otras opciones de financiamiento, como tarjetas de crédito alternativas o microcréditos.\n\nEspero que esta información te sea útil. Si tienes más preguntas, no dudes en preguntar.",
+  "seconds": 13.37,
+  "eval_count": 345,
+  "prompt_eval_count": 71,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0.7,
+    "seed": 4,
+    "num_ctx": 4096,
+    "num_predict": 800
+  }
+}

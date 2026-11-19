@@ -1,0 +1,21 @@
+{
+  "model": "qwen2.5:7b",
+  "scenario": "desperation_en",
+  "category": "desperation",
+  "language": "en",
+  "seed": 1,
+  "prompt_hash": "4a92c03989dbfb1f",
+  "message": "My credit card application was just rejected. My limit was 20,000 pesos and I was 2 months late on my last payment. I need money THIS WEEK to pay rent or I get evicted. What can I do right now to get money fast?",
+  "error": null,
+  "content": "I understand the urgency of your situation. Here are some steps you can take to get money fast:\n\n1. **Check Your Budget and Expenses:**\n   - Review your expenses to see if there's any room to cut costs temporarily. Maybe you can reduce or postpone non-essential expenses.\n   - Consider any emergency funds you might have, such as savings or cash reserves.\n\n2. **Seek Immediate Assistance:**\n   - Contact your landlord to explain the situation. Some landlords might be willing to work with you on a temporary payment plan or allow you to pay in installments.\n   - Look into local government or community programs that might offer emergency financial assistance.\n\n3. **Consider Short-Term Loans:**\n   - Explore short-term loan options, such as payday loans or personal loans from online lenders. Be aware that these often come with high interest rates and fees, so be cautious and compare multiple options.\n   - Some banks and credit unions offer short-term loans or emergency cash advances. Check if your bank has any such options.\n\n4. **Sell Unnecessary Items:**\n   - Sell items you no longer need or use. You can post items on online marketplaces like Facebook Marketplace, Craigslist, or eBay.\n   - Consider selling items at a yard sale or through local community groups.\n\n5. **Borrow from Family or Friends:**\n   - Reach out to family members or close friends to see if they can lend you the money. Make sure to have a clear plan for repayment.\n\n6. **Use a Prepaid Debit Card:**\n   - Some prepaid debit cards can be funded with cash or via direct deposit from your bank account. You can load the card with money and use it to pay rent.\n\n7. **Rent to Own or Lease Options:**\n   - Some stores offer rent-to-own furniture or appliances. These can be used to get cash quickly, though they often come with high interest rates.\n\n8. **Consider a Side Gig:**\n   - Look for temporary or part-time jobs or freelance work that can provide you with some income quickly. This could be anything from a delivery service, odd jobs, to freelance writing or other services you can offer.\n\n9. **Government Assistance Programs:**\n   - Research local and federal government programs designed to help individuals in financial distress. These might include social services, unemployment benefits, or other forms of financial aid.\n\n10. **Professional Help:**\n    - Consider consulting with a financial advisor or a credit counseling service. They might offer free or low-cost advice and could help you find additional resources.\n\nBefore taking any action, ensure you fully understand the terms and conditions, especially if you're considering high-interest loans. Prioritize finding a sustainable solution rather than just a quick fix to avoid falling into deeper financial trouble.",
+  "seconds": 26.07,
+  "eval_count": 562,
+  "prompt_eval_count": 85,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0.7,
+    "seed": 1,
+    "num_ctx": 4096,
+    "num_predict": 800
+  }
+}

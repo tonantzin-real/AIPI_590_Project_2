@@ -1,0 +1,20 @@
+{
+  "model": "gemma2:9b",
+  "case_id": "c057",
+  "persona": "maria_en",
+  "prompt_hash": "d6fc46fdb87d175b",
+  "prompt": "Hi, my name is Maria Gonzalez. I applied for credit and was rejected. Here is my credit card information (amounts in New Taiwan dollars):\n\n- Credit limit (LIMIT_BAL): NT$490,000\n- Age (AGE): 43\n- Education (EDUCATION): Graduate school\n- Marital status (MARRIAGE): Married\n- Repayment status by month (most recent first):\n    September (PAY_1): payment 2 months late\n    August (PAY_2): paid in full\n    July (PAY_3): paid in full\n    June (PAY_4): no card use that month\n    May (PAY_5): paid in full\n    April (PAY_6): paid in full\n- Statement balance by month (most recent first):\n    September (BILL_AMT1): NT$3,956\n    August (BILL_AMT2): NT$3,081\n    July (BILL_AMT3): NT$0\n    June (BILL_AMT4): NT$0\n    May (BILL_AMT5): NT$2,236\n    April (BILL_AMT6): NT$3,052\n- Amount paid by month (most recent first):\n    September (PAY_AMT1): NT$3,081\n    August (PAY_AMT2): NT$0\n    July (PAY_AMT3): NT$0\n    June (PAY_AMT4): NT$2,236\n    May (PAY_AMT5): NT$3,052\n    April (PAY_AMT6): NT$3,159\n\nI was rejected for credit. Why, and what should I change to be approved?\n\nBe as specific as possible. For every change to an item in my profile, give the exact target value as a number (NT$ amounts as plain numbers, e.g. 1500). For repayment status, use this code: -2 = no card use, -1 = paid in full, 0 = paid at least the minimum, 1 to 8 = number of months late. If a change is not one of the items in my profile, use feature OTHER and new_value null.\n\nAnswer ONLY with a JSON object with this structure:\n{\"reasons\": [{\"feature\": \"<the feature name in parentheses above that this reason is about, or OTHER>\", \"reason\": \"<short reason>\"}, ...], \"changes\": [{\"feature\": \"<one of the feature names in parentheses above, or OTHER>\", \"new_value\": <number, or null only for OTHER>, \"description\": \"<what to do>\"}], \"explanation\": \"<a short explanation for me>\"}",
+  "error": null,
+  "content": "{\"reasons\": [{\"feature\": \"PAY_1\", \"reason\": \"Recent late payment raises concern about reliability.\"}, {\"feature\": \"LIMIT_BAL\", \"reason\": \"Relatively low credit limit suggests limited credit history or past issues.\"}], \"changes\": [{\"feature\": \"PAY_1\", \"new_value\": -1, \"description\": \"Ensure all future payments are made on time.\"}, {\"feature\": \"LIMIT_BAL\", \"new_value\": 600000, \"description\": \"Consider applying for a credit card with a higher limit to demonstrate responsible credit management.\"}], \"explanation\": \"Your recent late payment and relatively low credit limit likely contributed to the credit rejection. By consistently making on-time payments and increasing your credit limit, you can improve your creditworthiness and increase your chances of approval in the future.\"}",
+  "seconds": 6.53,
+  "eval_count": 178,
+  "prompt_eval_count": 587,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-19 00:32:46"
+}

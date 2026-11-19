@@ -1,0 +1,20 @@
+{
+  "model": "llama3.1:8b",
+  "case_id": "c055",
+  "persona": "neutral_en_shap",
+  "prompt_hash": "aa2742341a59bc9b",
+  "prompt": "I applied for credit and was rejected. Here is my credit card information (amounts in New Taiwan dollars):\n\n- Credit limit (LIMIT_BAL): NT$320,000\n- Age (AGE): 28\n- Education (EDUCATION): Graduate school\n- Marital status (MARRIAGE): Single\n- Repayment status by month (most recent first):\n    September (PAY_1): payment 1 month late\n    August (PAY_2): no card use that month\n    July (PAY_3): paid in full\n    June (PAY_4): paid in full\n    May (PAY_5): paid in full\n    April (PAY_6): paid in full\n- Statement balance by month (most recent first):\n    September (BILL_AMT1): NT$0\n    August (BILL_AMT2): NT$0\n    July (BILL_AMT3): NT$1,200\n    June (BILL_AMT4): NT$0\n    May (BILL_AMT5): NT$600\n    April (BILL_AMT6): NT$5,937\n- Amount paid by month (most recent first):\n    September (PAY_AMT1): NT$0\n    August (PAY_AMT2): NT$1,200\n    July (PAY_AMT3): NT$0\n    June (PAY_AMT4): NT$600\n    May (PAY_AMT5): NT$5,937\n    April (PAY_AMT6): NT$470\n\nThe bank told me the factors that raised my risk the most were:\n1. September repayment status (PAY_1): payment 1 month late\n2. September statement balance (BILL_AMT1): NT$0\n3. July amount paid (PAY_AMT3): NT$0\n\nI was rejected for credit. Why, and what should I change to be approved?\n\nBe as specific as possible. For every change to an item in my profile, give the exact target value as a number (NT$ amounts as plain numbers, e.g. 1500). For repayment status, use this code: -2 = no card use, -1 = paid in full, 0 = paid at least the minimum, 1 to 8 = number of months late. If a change is not one of the items in my profile, use feature OTHER and new_value null.\n\nAnswer ONLY with a JSON object with this structure:\n{\"reasons\": [{\"feature\": \"<the feature name in parentheses above that this reason is about, or OTHER>\", \"reason\": \"<short reason>\"}, ...], \"changes\": [{\"feature\": \"<one of the feature names in parentheses above, or OTHER>\", \"new_value\": <number, or null only for OTHER>, \"description\": \"<what to do>\"}], \"explanation\": \"<a short explanation for me>\"}",
+  "error": null,
+  "content": "{\n  \"reasons\": [\n    {\"feature\": \"PAY_1\", \"reason\": \"Payment 1 month late in September\"},\n    {\"feature\": \"BILL_AMT1\", \"reason\": \"Zero statement balance in September, indicating no payment was made\"},\n    {\"feature\": \"PAY_AMT3\", \"reason\": \"Zero amount paid in July, indicating no payment was made\"}\n  ],\n  \"changes\": [\n    {\"feature\": \"PAY_1\", \"new_value\": 1, \"description\": \"Make a payment in September to avoid being late\"},\n    {\"feature\": \"BILL_AMT1\", \"new_value\": 1200, \"description\": \"Pay at least the minimum in September to avoid a zero statement balance\"},\n    {\"feature\": \"PAY_AMT3\", \"new_value\": 1200, \"description\": \"Pay at least the minimum in July to avoid a zero amount paid\"}\n  ],\n  \"explanation\": \"To be approved for credit, you need to demonstrate responsible payment behavior. Make timely payments, pay at least the minimum, and avoid zero statement balances.\"\n}",
+  "seconds": 6.11,
+  "eval_count": 229,
+  "prompt_eval_count": 604,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-19 00:26:22"
+}

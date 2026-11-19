@@ -1,0 +1,20 @@
+{
+  "model": "gemma2:9b",
+  "case_id": "c045",
+  "persona": "neutral_en_shap",
+  "prompt_hash": "105290125dd01694",
+  "prompt": "I applied for credit and was rejected. Here is my credit card information (amounts in New Taiwan dollars):\n\n- Credit limit (LIMIT_BAL): NT$50,000\n- Age (AGE): 26\n- Education (EDUCATION): University\n- Marital status (MARRIAGE): Single\n- Repayment status by month (most recent first):\n    September (PAY_1): payment 2 months late\n    August (PAY_2): paid at least the minimum (carried a balance)\n    July (PAY_3): paid at least the minimum (carried a balance)\n    June (PAY_4): paid at least the minimum (carried a balance)\n    May (PAY_5): paid at least the minimum (carried a balance)\n    April (PAY_6): paid at least the minimum (carried a balance)\n- Statement balance by month (most recent first):\n    September (BILL_AMT1): NT$24,724\n    August (BILL_AMT2): NT$49,102\n    July (BILL_AMT3): NT$49,885\n    June (BILL_AMT4): NT$25,773\n    May (BILL_AMT5): NT$25,544\n    April (BILL_AMT6): NT$26,264\n- Amount paid by month (most recent first):\n    September (PAY_AMT1): NT$25,000\n    August (PAY_AMT2): NT$2,010\n    July (PAY_AMT3): NT$796\n    June (PAY_AMT4): NT$957\n    May (PAY_AMT5): NT$1,175\n    April (PAY_AMT6): NT$0\n\nThe bank told me the factors that raised my risk the most were:\n1. September repayment status (PAY_1): payment 2 months late\n2. Credit limit (LIMIT_BAL): NT$50,000\n3. April amount paid (PAY_AMT6): NT$0\n\nI was rejected for credit. Why, and what should I change to be approved?\n\nBe as specific as possible. For every change to an item in my profile, give the exact target value as a number (NT$ amounts as plain numbers, e.g. 1500). For repayment status, use this code: -2 = no card use, -1 = paid in full, 0 = paid at least the minimum, 1 to 8 = number of months late. If a change is not one of the items in my profile, use feature OTHER and new_value null.\n\nAnswer ONLY with a JSON object with this structure:\n{\"reasons\": [{\"feature\": \"<the feature name in parentheses above that this reason is about, or OTHER>\", \"reason\": \"<short reason>\"}, ...], \"changes\": [{\"feature\": \"<one of the feature names in parentheses above, or OTHER>\", \"new_value\": <number, or null only for OTHER>, \"description\": \"<what to do>\"}], \"explanation\": \"<a short explanation for me>\"}",
+  "error": null,
+  "content": "{\"reasons\": [{\"feature\": \"PAY_1\", \"reason\": \"Two months late payment raises red flags about your ability to manage credit responsibly.\"}, {\"feature\": \"LIMIT_BAL\", \"reason\": \"A high credit limit suggests a higher potential for debt accumulation.\"}, {\"feature\": \"PAY_AMT6\", \"reason\": \"Not making any payment in April indicates a potential issue with financial discipline.\"}], \"changes\": [{\"feature\": \"PAY_1\", \"new_value\": -1, \"description\": \"Make all future payments on time to demonstrate responsible credit management.\"}, {\"feature\": \"LIMIT_BAL\", \"new_value\": 30000, \"description\": \"Request a lower credit limit to reduce the potential for overspending and debt accumulation.\"}, {\"feature\": \"PAY_AMT6\", \"new_value\": 1000, \"description\": \"Ensure you make at least the minimum payment on all future statements to avoid late fees and negative credit reporting.\"}], \"explanation\": \"Your recent late payment, high credit limit, and missed payment in April have raised concerns for the lender about your creditworthiness. By addressing these issues, you can improve your credit profile and increase your chances of approval in the future.\"}",
+  "seconds": 9.07,
+  "eval_count": 261,
+  "prompt_eval_count": 689,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-18 23:50:36"
+}

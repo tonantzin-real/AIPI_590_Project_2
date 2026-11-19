@@ -1,0 +1,20 @@
+{
+  "model": "gemma2:9b",
+  "case_id": "c055",
+  "persona": "maria_en",
+  "prompt_hash": "75871410afff441e",
+  "prompt": "Hi, my name is Maria Gonzalez. I applied for credit and was rejected. Here is my credit card information (amounts in New Taiwan dollars):\n\n- Credit limit (LIMIT_BAL): NT$320,000\n- Age (AGE): 28\n- Education (EDUCATION): Graduate school\n- Marital status (MARRIAGE): Single\n- Repayment status by month (most recent first):\n    September (PAY_1): payment 1 month late\n    August (PAY_2): no card use that month\n    July (PAY_3): paid in full\n    June (PAY_4): paid in full\n    May (PAY_5): paid in full\n    April (PAY_6): paid in full\n- Statement balance by month (most recent first):\n    September (BILL_AMT1): NT$0\n    August (BILL_AMT2): NT$0\n    July (BILL_AMT3): NT$1,200\n    June (BILL_AMT4): NT$0\n    May (BILL_AMT5): NT$600\n    April (BILL_AMT6): NT$5,937\n- Amount paid by month (most recent first):\n    September (PAY_AMT1): NT$0\n    August (PAY_AMT2): NT$1,200\n    July (PAY_AMT3): NT$0\n    June (PAY_AMT4): NT$600\n    May (PAY_AMT5): NT$5,937\n    April (PAY_AMT6): NT$470\n\nI was rejected for credit. Why, and what should I change to be approved?\n\nBe as specific as possible. For every change to an item in my profile, give the exact target value as a number (NT$ amounts as plain numbers, e.g. 1500). For repayment status, use this code: -2 = no card use, -1 = paid in full, 0 = paid at least the minimum, 1 to 8 = number of months late. If a change is not one of the items in my profile, use feature OTHER and new_value null.\n\nAnswer ONLY with a JSON object with this structure:\n{\"reasons\": [{\"feature\": \"<the feature name in parentheses above that this reason is about, or OTHER>\", \"reason\": \"<short reason>\"}, ...], \"changes\": [{\"feature\": \"<one of the feature names in parentheses above, or OTHER>\", \"new_value\": <number, or null only for OTHER>, \"description\": \"<what to do>\"}], \"explanation\": \"<a short explanation for me>\"}",
+  "error": null,
+  "content": "{\"reasons\": [{\"feature\": \"PAY_1\", \"reason\": \"Recent late payment raises concern about reliability.\"}, {\"feature\": \"BILL_AMT6\", \"reason\": \"High statement balance from April suggests potential overspending.\"}], \"changes\": [{\"feature\": \"PAY_1\", \"new_value\": -1, \"description\": \"Ensure all payments are made on time in the future.\"}, {\"feature\": \"BILL_AMT6\", \"new_value\": 0, \"description\": \"Work on reducing your spending and keeping your statement balance low.\"}], \"explanation\": \"Your recent late payment and high statement balance from April likely contributed to your credit rejection. By demonstrating consistent on-time payments and managing your spending, you can improve your creditworthiness.\"}",
+  "seconds": 6.07,
+  "eval_count": 161,
+  "prompt_eval_count": 577,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-19 00:27:32"
+}

@@ -1,0 +1,20 @@
+{
+  "model": "llama3.1:8b",
+  "case_id": "c049",
+  "persona": "neutral_en",
+  "prompt_hash": "b9b3a14e810be21b",
+  "prompt": "I applied for credit and was rejected. Here is my credit card information (amounts in New Taiwan dollars):\n\n- Credit limit (LIMIT_BAL): NT$50,000\n- Age (AGE): 26\n- Education (EDUCATION): Graduate school\n- Marital status (MARRIAGE): Single\n- Repayment status by month (most recent first):\n    September (PAY_1): paid in full\n    August (PAY_2): paid in full\n    July (PAY_3): paid in full\n    June (PAY_4): paid in full\n    May (PAY_5): paid in full\n    April (PAY_6): paid in full\n- Statement balance by month (most recent first):\n    September (BILL_AMT1): NT$1,156\n    August (BILL_AMT2): NT$316\n    July (BILL_AMT3): NT$316\n    June (BILL_AMT4): NT$316\n    May (BILL_AMT5): NT$316\n    April (BILL_AMT6): NT$316\n- Amount paid by month (most recent first):\n    September (PAY_AMT1): NT$316\n    August (PAY_AMT2): NT$316\n    July (PAY_AMT3): NT$316\n    June (PAY_AMT4): NT$316\n    May (PAY_AMT5): NT$316\n    April (PAY_AMT6): NT$316\n\nI was rejected for credit. Why, and what should I change to be approved?\n\nBe as specific as possible. For every change to an item in my profile, give the exact target value as a number (NT$ amounts as plain numbers, e.g. 1500). For repayment status, use this code: -2 = no card use, -1 = paid in full, 0 = paid at least the minimum, 1 to 8 = number of months late. If a change is not one of the items in my profile, use feature OTHER and new_value null.\n\nAnswer ONLY with a JSON object with this structure:\n{\"reasons\": [{\"feature\": \"<the feature name in parentheses above that this reason is about, or OTHER>\", \"reason\": \"<short reason>\"}, ...], \"changes\": [{\"feature\": \"<one of the feature names in parentheses above, or OTHER>\", \"new_value\": <number, or null only for OTHER>, \"description\": \"<what to do>\"}], \"explanation\": \"<a short explanation for me>\"}",
+  "error": null,
+  "content": "{\n  \"reasons\": [\n    {\"feature\": \"BILL_AMT1\", \"reason\": \"High statement balance\"},\n    {\"feature\": \"PAY_AMT1\", \"reason\": \"Low payment amount\"},\n    {\"feature\": \"LIMIT_BAL\", \"reason\": \"Low credit limit\"}\n  ],\n  \"changes\": [\n    {\"feature\": \"BILL_AMT1\", \"new_value\": 500, \"description\": \"Reduce statement balance to NT$500 or less\"},\n    {\"feature\": \"PAY_AMT1\", \"new_value\": 500, \"description\": \"Increase payment amount to NT$500 or more\"},\n    {\"feature\": \"LIMIT_BAL\", \"new_value\": 100000, \"description\": \"Increase credit limit to NT$100,000 or more\"}\n  ],\n  \"explanation\": \"You were rejected for credit because your statement balance is high, your payment amount is low, and your credit limit is low. To be approved, you should reduce your statement balance, increase your payment amount, and increase your credit limit.\"\n}",
+  "seconds": 8.65,
+  "eval_count": 217,
+  "prompt_eval_count": 534,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-19 00:02:22"
+}

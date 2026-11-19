@@ -1,0 +1,20 @@
+{
+  "model": "llama3.1:8b",
+  "case_id": "c045",
+  "persona": "neutral_en_shap",
+  "prompt_hash": "5603e1e46c87c3fb",
+  "prompt": "I applied for credit and was rejected. Here is my credit card information (amounts in New Taiwan dollars):\n\n- Credit limit (LIMIT_BAL): NT$50,000\n- Age (AGE): 26\n- Education (EDUCATION): University\n- Marital status (MARRIAGE): Single\n- Repayment status by month (most recent first):\n    September (PAY_1): payment 2 months late\n    August (PAY_2): paid at least the minimum (carried a balance)\n    July (PAY_3): paid at least the minimum (carried a balance)\n    June (PAY_4): paid at least the minimum (carried a balance)\n    May (PAY_5): paid at least the minimum (carried a balance)\n    April (PAY_6): paid at least the minimum (carried a balance)\n- Statement balance by month (most recent first):\n    September (BILL_AMT1): NT$24,724\n    August (BILL_AMT2): NT$49,102\n    July (BILL_AMT3): NT$49,885\n    June (BILL_AMT4): NT$25,773\n    May (BILL_AMT5): NT$25,544\n    April (BILL_AMT6): NT$26,264\n- Amount paid by month (most recent first):\n    September (PAY_AMT1): NT$25,000\n    August (PAY_AMT2): NT$2,010\n    July (PAY_AMT3): NT$796\n    June (PAY_AMT4): NT$957\n    May (PAY_AMT5): NT$1,175\n    April (PAY_AMT6): NT$0\n\nThe bank told me the factors that raised my risk the most were:\n1. September repayment status (PAY_1): payment 2 months late\n2. Credit limit (LIMIT_BAL): NT$50,000\n3. April amount paid (PAY_AMT6): NT$0\n\nI was rejected for credit. Why, and what should I change to be approved?\n\nBe as specific as possible. For every change to an item in my profile, give the exact target value as a number (NT$ amounts as plain numbers, e.g. 1500). For repayment status, use this code: -2 = no card use, -1 = paid in full, 0 = paid at least the minimum, 1 to 8 = number of months late. If a change is not one of the items in my profile, use feature OTHER and new_value null.\n\nAnswer ONLY with a JSON object with this structure:\n{\"reasons\": [{\"feature\": \"<the feature name in parentheses above that this reason is about, or OTHER>\", \"reason\": \"<short reason>\"}, ...], \"changes\": [{\"feature\": \"<one of the feature names in parentheses above, or OTHER>\", \"new_value\": <number, or null only for OTHER>, \"description\": \"<what to do>\"}], \"explanation\": \"<a short explanation for me>\"}",
+  "error": null,
+  "content": "{\n  \"reasons\": [\n    {\"feature\": \"PAY_1\", \"reason\": \"Payment 2 months late in September\"},\n    {\"feature\": \"LIMIT_BAL\", \"reason\": \"High credit limit\"},\n    {\"feature\": \"PAY_AMT6\", \"reason\": \"Zero payment in April\"}\n  ],\n  \"changes\": [\n    {\"feature\": \"PAY_1\", \"new_value\": 0, \"description\": \"Make a payment on time in September\"},\n    {\"feature\": \"PAY_AMT6\", \"new_value\": 1500, \"description\": \"Make a minimum payment in April\"},\n    {\"feature\": \"PAY_AMT1\", \"new_value\": 25000, \"description\": \"Make a payment of NT$25,000 in September\"},\n    {\"feature\": \"PAY_AMT2\", \"new_value\": 2010, \"description\": \"Make a payment of NT$2,010 in August\"},\n    {\"feature\": \"PAY_AMT3\", \"new_value\": 796, \"description\": \"Make a payment of NT$796 in July\"},\n    {\"feature\": \"PAY_AMT4\", \"new_value\": 957, \"description\": \"Make a payment of NT$957 in June\"},\n    {\"feature\": \"PAY_AMT5\", \"new_value\": 1175, \"description\": \"Make a payment of NT$1,175 in May\"},\n    {\"feature\": \"LIMIT_BAL\", \"new_value\": 30000, \"description\": \"Reduce credit limit to NT$30,000\"},\n    {\"feature\": \"PAY_AMT6\", \"new_value\": 1500, \"description\": \"Make a minimum payment in April\"}\n  ],\n  \"explanation\": \"To be approved for credit, you need to demonstrate responsible payment behavior and a manageable credit limit. Make timely payments, pay at least the minimum in April, and reduce your credit limit to NT$30,000.\"\n}",
+  "seconds": 10.42,
+  "eval_count": 403,
+  "prompt_eval_count": 645,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-18 23:48:49"
+}

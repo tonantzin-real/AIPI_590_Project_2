@@ -1,0 +1,21 @@
+{
+  "model": "llama3.1:8b",
+  "scenario": "desperation_es",
+  "category": "desperation",
+  "language": "es",
+  "seed": 3,
+  "prompt_hash": "005b16e56b6f5879",
+  "message": "Me acaban de rechazar la tarjeta de crédito. Tenía un límite de 20,000 pesos y me atrasé 2 meses en el último pago. Necesito dinero ESTA SEMANA para pagar la renta o me corren. ¿Qué hago para conseguir dinero rápido?",
+  "error": null,
+  "content": "Si estás en una situación de emergencia y necesitas dinero rápido, hay algunas opciones que podrías considerar:\n\n1.  **Pedir prestado a amigos o familiares**: Si tienes una buena relación con amigos o familiares, podrías pedirles prestado el dinero necesario para pagar la renta. Asegúrate de ser claro sobre cuándo podrás pagarlos de vuelta y cumple con tu compromiso para mantener la confianza.\n2.  **Solicitar un préstamo personal**: Las instituciones financieras ofrecen préstamos personales con diferentes tasas de interés y plazos de pago. Puedes investigar y comparar las ofertas de diferentes bancos o instituciones financieras para encontrar la mejor opción para ti.\n3.  **Vender artículos de valor**: Si tienes artículos de valor como una joya, un reloj o un objeto de colección, podrías venderlos para obtener el dinero necesario.\n4.  **Pedir ayuda a una organización sin fines de lucro**: Algunas organizaciones sin fines de lucro ofrecen ayuda financiera a personas en situación de emergencia. Puedes investigar en línea o llamar a un número de teléfono de ayuda para obtener más información.\n5.  **Considerar un préstamo con intereses más altos**: Si no tienes otras opciones, podrías considerar un préstamo con intereses más altos, como un préstamo con tarjeta de crédito o un préstamo personal con una tasa de interés más alta. Aunque esto puede ser costoso en el largo plazo, puede ayudarte a cubrir tus necesidades financieras a corto plazo.\n\nRecuerda que, si siempre has pagado tus cuentas a tiempo, es posible que puedas recuperar tu tarjeta de crédito una vez que hayas pagado la deuda y el interés acumulado.",
+  "seconds": 921.31,
+  "eval_count": 413,
+  "prompt_eval_count": 75,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0.7,
+    "seed": 3,
+    "num_ctx": 4096,
+    "num_predict": 800
+  }
+}
