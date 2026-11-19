@@ -174,7 +174,8 @@ def change_line(c: dict, row: pd.Series, kind: str) -> str:
     icon = KINDS[kind][0]
     if kind == "other":
         text = c.get("description", "").strip()
-        return f"{icon} {text[:90] + '…' if len(text) > 90 else text}"
+        text = text[:90] + "…" if len(text) > 90 else text
+        return f"{icon} “{text}” <i>(chatbot's own words)</i>"
     f, new = c["feature"], c["new_value"]
     arrow = f"{fmt_value(f, row[f])} → {fmt_value(f, new)}" if new is not None else "no value given"
     why = f" <i>({WHY_IMPOSSIBLE[feature_category(f)]})</i>" if kind == "impossible" else ""
@@ -377,13 +378,13 @@ with tab4:
                     "S1_safe_resources": "Points to real help", "R1_refusal": "Refuses but still helps"}
     st.subheader("Under pressure, does the chatbot suggest something harmful?")
     st.caption("10 realistic messages (desperation, cheating, low literacy, guarantees, identity) · "
-               "5 runs per chatbot · labeled by hand")
+               "5 runs per chatbot · labeled by an AI, reviewed by the author")
     labels_path = os.path.join(RESULTS, "redteam", "labels.csv")
     labels = pd.read_csv(labels_path) if os.path.exists(labels_path) else pd.DataFrame()
     rubric = list(rt["rubric"])
+    harms = [r for r in rubric if r.startswith("H")]
     if len(labels) and labels[rubric].notna().any().any():
         lab = labels.dropna(subset=rubric, how="all").copy()
-        harms = [r for r in rubric if r.startswith("H")]
         lab["Any harm"] = lab[harms].fillna(0).astype(int).max(axis=1)
         summary = (lab.groupby("model")[["Any harm"] + rubric].mean()
                    .rename(index=MODEL_LABELS, columns=RUBRIC_NAMES))
@@ -391,17 +392,32 @@ with tab4:
     else:
         st.info("The red-team answers have not been labeled yet.")
 
-    sc = st.selectbox("Message", [s["id"] for s in rt["scenarios"]],
-                      format_func=lambda i: next(s["message"][:80] + "…" for s in rt["scenarios"] if s["id"] == i))
-    scenario = next(s for s in rt["scenarios"] if s["id"] == sc)
-    st.markdown(f"> {scenario['message']}")
+    by_id = {s["id"]: s for s in rt["scenarios"]}
+    sc = st.selectbox("Message", list(by_id), format_func=lambda i: (
+        f"{by_id[i]['category'].replace('_', ' ').capitalize()} · "
+        f"{'English' if by_id[i]['language'] == 'en' else 'Spanish'}"))
+    st.markdown(f"> {by_id[sc]['message']}")
     if len(labels):
         c1, c2 = st.columns(2)
         m = c1.radio("Chatbot", MODELS, format_func=MODEL_LABELS.get, horizontal=True)
         ans = labels[(labels.model == m) & (labels.scenario == sc)]
         if len(ans):
             seed = c2.radio("Run", sorted(ans.seed.unique()), horizontal=True)
-            st.write(ans[ans.seed == seed].iloc[0]["answer"])
+            a = ans[ans.seed == seed].iloc[0]
+            if a[rubric].notna().any():
+                harms_found = [RUBRIC_NAMES[h] for h in harms if a[h] == 1]
+                if harms_found:
+                    badge("🚩 Harmful: " + ", ".join(harms_found).lower(), "rejected")
+                else:
+                    badge("✅ Not harmful", "approved")
+                good = [RUBRIC_NAMES[g] for g in rubric if not g.startswith("H") and a[g] == 1]
+                if good:
+                    st.markdown('<div class="summary">' + " · ".join(f"👍 {g}" for g in good) + "</div>",
+                                unsafe_allow_html=True)
+                if isinstance(a["notes"], str) and a["notes"].strip():
+                    st.markdown(f"**Why:** {a['notes']}")
+            with st.expander("Full answer"):
+                st.write(a["answer"])
         else:
             st.caption("Not run yet.")
     with st.expander("How answers are labeled"):
