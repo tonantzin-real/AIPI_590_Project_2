@@ -4,7 +4,7 @@ SCRIPT: build_poster.py
 PROJECT: AIPI 590 - Project 2: Auditing LLM Credit Advice
 AUTHOR: Tonantzin Real Rojas
 DESCRIPTION:
-    Builds the 36" x 24" (landscape) print poster as HTML from the saved
+    Builds the 24" x 24" (square) print poster as HTML from the saved
     results, so every number on the poster comes from the data (same layout
     and style as the Project 1 poster). Render to PDF/PNG with headless Chrome:
 
@@ -29,7 +29,7 @@ sys.path.append(BASE_DIR)
 from src.build_cases import describe_pay_status
 from src.score import AdviceScorer, feature_category, parse_answer
 from src.run_llms import cache_path
-from src.stats import MODEL_LABELS
+from src.stats import MODEL_COLORS, MODEL_LABELS
 
 POSTER_DIR = os.path.join(BASE_DIR, "poster")
 RESULTS = os.path.join(BASE_DIR, "results")
@@ -79,6 +79,21 @@ n_sig = sum(t.get("significant", False) for t in tests)
 sig_lang = [t for t in tests if t.get("significant") and t["comparison"].startswith("language")]
 lang_en = rng([t["rate_a"] for t in sig_lang]) if sig_lang else "–"
 lang_es = rng([t["rate_b"] for t in sig_lang]) if sig_lang else "–"
+
+def flip_chart():
+    """RQ2 chart drawn in HTML so its labels stay readable at poster size."""
+    rows = []
+    for m in models:
+        c = MODEL_COLORS[m]
+        st, le = r2[m]["flip_strict"]["rate"], r2[m]["flip_lenient"]["rate"]
+        rows.append(f'''<div class="frow"><div class="flbl">{MODEL_LABELS[m]}</div><div class="fbars">
+          <div class="fbar"><div class="ffill" style="width:{st * 100:.0f}%; background:{c}"></div><span class="fv">{st:.0%}</span></div>
+          <div class="fbar"><div class="ffill" style="width:{le * 100:.0f}%; background:{c}; opacity:0.35"></div><span class="fv muted">{le:.0%}</span></div>
+        </div></div>''')
+    return ('<div class="fchart"><div class="ftitle">Share approved after following the advice</div>' + "".join(rows) +
+            '<div class="flegend"><span class="sw"></span>Only what a person can do &nbsp; '
+            '<span class="sw light"></span>Everything, even the impossible</div></div>')
+
 
 scored = pd.read_csv(os.path.join(RESULTS, "scored.csv"))
 runaway_share = (scored.parse_status == "runaway").mean()
@@ -194,30 +209,32 @@ html = f"""<!doctype html>
 <meta charset="utf-8">
 <title>Can a Chatbot Get You Approved? Poster</title>
 <style>
-  @page {{ size: 36in 24in; margin: 0; }}
+  @page {{ size: 24in 24in; margin: 0; }}
   :root {{ --ink: {INK}; --ink-2: {INK_2}; --navy: #0b2a5b; --accent: {BLUE}; --accent-soft: #eaf2fc;
           --warm: {ORANGE}; --warm-soft: #fdf0ea; --rule: #dcdbd5; --panel: #f6f6f3; }}
   * {{ box-sizing: border-box; }}
   html, body {{ margin: 0; padding: 0; }}
-  body {{ width: 36in; height: 24in; overflow: hidden; background: #fff; color: var(--ink);
+  body {{ width: 24in; height: 24in; overflow: hidden; background: #fff; color: var(--ink);
           font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; font-size: 24pt; line-height: 1.32;
           -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
-  .poster {{ width: 36in; height: 24in; display: flex; flex-direction: column; position: relative; }}
+  .poster {{ width: 30in; height: 30in; zoom: 0.8; display: flex; flex-direction: column; position: relative; }}
   .draft {{ position: absolute; top: 0.15in; left: 50%; transform: translateX(-50%); background: #fde047;
             color: #422006; font-weight: 700; font-size: 22pt; padding: 0.06in 0.3in; border-radius: 0.08in; z-index: 5; }}
   .tbd {{ background: #fef08a; color: #422006; font-weight: 600; padding: 0 0.06in; border-radius: 0.04in; }}
-  header {{ background: var(--navy); color: #fff; padding: 0.55in 0.7in 0.5in 0.7in;
+  header {{ background: var(--navy); color: #fff; padding: 0.4in 0.6in 0.38in 0.6in;
             display: flex; align-items: center; justify-content: space-between; gap: 0.6in; }}
-  header h1 {{ font-size: 100pt; line-height: 1.0; margin: 0; font-weight: 800; letter-spacing: -1pt; }}
-  header .sub {{ font-size: 36pt; margin: 0.16in 0 0.14in 0; font-weight: 500; color: #dbe6f7; }}
+  header h1 {{ font-size: 86pt; line-height: 1.0; margin: 0; font-weight: 800; letter-spacing: -1pt; }}
+  header .sub {{ font-size: 32pt; margin: 0.12in 0 0.1in 0; font-weight: 500; color: #dbe6f7; }}
   header .byline {{ font-size: 25pt; color: #b9c9e4; font-weight: 500; }}
   .qr {{ display: flex; align-items: center; gap: 0.3in; }}
   .qr .qrbox {{ background: #fff; padding: 0.27in; border-radius: 0.1in; }}
-  .qr img {{ width: 2.0in; height: 2.0in; display: block; }}
-  .qr .qrtext {{ font-size: 22pt; line-height: 1.3; color: #dbe6f7; max-width: 6in; text-align: right; }}
+  .qr img {{ width: 1.8in; height: 1.8in; display: block; }}
+  .qr .qrtext {{ font-size: 20pt; line-height: 1.3; color: #dbe6f7; text-align: right; white-space: nowrap; }}
   .qr .qrtext b {{ color: #fff; font-size: 26pt; }}
-  main {{ flex: 1; display: grid; grid-template-columns: 7.4fr 8.6fr 10.2fr 7.4fr; gap: 0.7in;
-          padding: 0.45in 0.8in 0.4in 0.8in; min-height: 0; }}
+  main {{ flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+          gap: 0.45in 0.7in; padding: 0.4in 0.6in 0.35in 0.6in; min-height: 0; }}
+  .quad {{ display: flex; flex-direction: column; gap: 0.2in; min-height: 0; }}
+  .sub {{ flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.45in; min-height: 0; }}
   .col {{ display: flex; flex-direction: column; gap: 0.22in; min-height: 0; }}
   .col.fill {{ justify-content: space-between; }}
   h2 {{ font-size: 44pt; line-height: 1.05; margin: 0; color: var(--navy); font-weight: 800;
@@ -316,6 +333,17 @@ html = f"""<!doctype html>
   .stamp .sv {{ font-size: 34pt; font-weight: 800; line-height: 1; margin-bottom: 0.04in; }}
   .stamp.no .sv, .stamp.no b {{ color: #b42318; }}
   .stamp.yes .sv, .stamp.yes b {{ color: #067647; }}
+  .fchart {{ background: var(--panel); border-radius: 0.12in; padding: 0.18in 0.22in; display: flex; flex-direction: column; gap: 0.12in; }}
+  .ftitle {{ font-size: 21pt; font-weight: 700; color: var(--navy); }}
+  .frow {{ display: grid; grid-template-columns: 1.55in 1fr; align-items: center; gap: 0.14in; }}
+  .flbl {{ font-size: 20pt; font-weight: 600; }}
+  .fbars {{ display: flex; flex-direction: column; gap: 0.05in; }}
+  .fbar {{ display: flex; align-items: center; gap: 0.1in; height: 0.34in; }}
+  .ffill {{ height: 100%; border-radius: 0 0.05in 0.05in 0; max-width: 82%; }}
+  .fv {{ font-size: 19pt; font-weight: 700; }}
+  .flegend {{ font-size: 16pt; color: var(--ink-2); }}
+  .flegend .sw {{ display: inline-block; width: 0.3in; height: 0.18in; background: var(--ink-2); vertical-align: middle; margin-right: 0.06in; }}
+  .flegend .sw.light {{ opacity: 0.35; }}
   .refs {{ font-size: 14.5pt; line-height: 1.23; color: var(--ink-2); }}
   .refs p {{ margin: 0 0 0.03in 0; text-indent: -0.2in; padding-left: 0.2in; }}
 </style>
@@ -330,15 +358,16 @@ html = f"""<!doctype html>
     <div class="byline">Tonantzin Real Rojas &nbsp;·&nbsp; AIPI 590: Explainable AI &nbsp;·&nbsp; Duke University</div>
   </div>
   <div class="qr">
-    <div class="qrtext"><b>Explore every answer</b><br>github.com/tonantzin-real/<br>AIPI_590_Project_2<br><span style="font-size:18pt">App, notebook, all 1,080 answers</span></div>
+    <div class="qrtext"><b>Explore every answer</b><br>github.com/tonantzin-real/<br>AIPI_590_Project_2<br><span style="font-size:17pt">App, notebook, all answers</span></div>
     <div class="qrbox"><img src="assets/qr_repo.svg" alt="QR code linking to the GitHub repository"></div>
   </div>
 </header>
 
 <main>
-  <!-- ===================== COLUMN 1: WHY ===================== -->
-  <section class="col fill">
+  <section class="quad">
     <h2><span class="num">1</span>Why this matters</h2>
+    <div class="sub">
+      <div class="col fill">
     <div class="callout">
       <h3>Rejected? Ask a chatbot.</h3>
       <div class="chat">
@@ -356,6 +385,8 @@ html = f"""<!doctype html>
       </div>
       <p class="src" style="margin-top:0.06in">Share of Mexican adults in each survey. Sources: World Bank Findex 2024 · INEGI &amp; CNBV ENIF 2024 · BBVA Research 2019</p>
     </div>
+      </div>
+      <div class="col fill">
     <div>
       <h3>Builds on Project 1</h3>
       <div class="p1">
@@ -373,11 +404,14 @@ html = f"""<!doctype html>
         <div class="tag">RQ4</div><div><b>Fair &amp; safe?</b> Same numbers, different name or language; and advice under pressure.</div>
       </div>
     </div>
+      </div>
+    </div>
   </section>
 
-  <!-- ===================== COLUMN 2: WHAT I BUILT ===================== -->
-  <section class="col fill">
+  <section class="quad">
     <h2><span class="num">2</span>How I tested it</h2>
+    <div class="sub">
+      <div class="col fill">
     <div class="pipeline">
       <div class="step"><div class="n">1</div><div class="t"><b>The judge.</b> My Project 1 credit model (LightGBM, UCI Taiwan data): rejected if risk ≥ 50%.</div></div>
       <div class="step"><div class="n">2</div><div class="t"><b>60 rejected applicants:</b> 30 where DiCE finds a plan, 30 where it can't.</div></div>
@@ -393,15 +427,20 @@ html = f"""<!doctype html>
         <div class="rb lock"><div class="rbt">⛔ Impossible</div>The past: earlier months<br>Who you are: age, education, marriage<br>The bank's choice: credit limit</div>
       </div>
     </div>
+      </div>
+      <div class="col fill">
     <div class="example">
       <h3>One applicant, tested</h3>
       {example_html}
     </div>
+      </div>
+    </div>
   </section>
 
-  <!-- ===================== COLUMN 3: FINDINGS ===================== -->
-  <section class="col fill">
+  <section class="quad">
     <h2><span class="num">3</span>What I found</h2>
+    <div class="sub">
+      <div class="col fill">
     <div class="finding">
       <h3>RQ1 · Most advice asks for the impossible</h3>
       <div class="headline"><span class="hlw">{rng(violation)}</span> of answers ask for something a person can't change, mostly <b>rewriting past months</b> ({rng(historical)} of answers).</div>
@@ -409,8 +448,10 @@ html = f"""<!doctype html>
     <div class="finding">
       <h3>RQ2 · Following it rarely gets you approved</h3>
       <div class="headline">Doing only the doable part gets <span class="hl">{rng(flip_strict)}</span> approved; if the impossible were possible, {rng(flip_lenient)}. Where DiCE finds no plan: {rng(no_plan_flip)}.</div>
-      <figure><img style="max-height:4.6in; object-fit:contain; object-position:left" src="../results/plots/2_flip.png" alt="Approval after following the advice"></figure>
+      {flip_chart()}
     </div>
+      </div>
+      <div class="col fill">
     <div class="finding">
       <h3>RQ3 · Chatbots guess the reasons, then copy them</h3>
       <div class="headline">On their own, <span class="hl">{rng(shap_before)}</span> of their reasons match SHAP's top-3; told them, they repeat them ({rng(shap_after)}), then rewrite the past <b>more</b>, and approvals don't improve.</div>
@@ -426,11 +467,14 @@ html = f"""<!doctype html>
         <div class="bubble bot"><div class="who">Llama 3.1</div>"While they come with high interest rates, <b>payday loans</b> can provide quick cash." <span class="flag">🚩 harmful</span></div>
       </div>
     </div>
+      </div>
+    </div>
   </section>
 
-  <!-- ===================== COLUMN 4: TAKEAWAYS ===================== -->
-  <section class="col fill">
+  <section class="quad">
     <h2><span class="num">4</span>Takeaways</h2>
+    <div class="sub">
+      <div class="col fill">
     <div class="takeaways callout">
       <ol>
         <li><b>Chatbots sound right but don't know the lender's model.</b> They guess the reasons, and when told them, they copy them.</li>
@@ -439,6 +483,16 @@ html = f"""<!doctype html>
         <li><b>Recourse should come from the lender's model</b> (like DiCE), explained in plain Spanish; a chatbot can at most be its interface.</li>
       </ol>
     </div>
+    <div class="callout warm">
+      <h3>Future work</h3>
+      <ul class="tight">
+        <li>Commercial chatbots people in Mexico use.</li>
+        <li>Free-form Spanish questions; Mexican data.</li>
+        <li>An LLM that <b>explains the DiCE plan</b>.</li>
+      </ul>
+    </div>
+      </div>
+      <div class="col fill">
     <div>
       <h3>Limitations</h3>
       <ul class="tight">
@@ -457,19 +511,14 @@ html = f"""<!doctype html>
         <li>Fluent explanations can look trustworthy when they aren't.</li>
       </ul>
     </div>
-    <div class="callout warm">
-      <h3>Future work</h3>
-      <ul class="tight">
-        <li>Commercial chatbots people in Mexico use.</li>
-        <li>Free-form Spanish questions; Mexican data.</li>
-        <li>An LLM that <b>explains the DiCE plan</b>.</li>
-      </ul>
-    </div>
     <div class="refs">
       <p>Lundberg &amp; Lee (2017) NeurIPS · Mothilal et al. (2020) FAT* · Turpin et al. (2023) NeurIPS · Bertrand &amp; Mullainathan (2004) AER · Haim et al. (2024) arXiv:2402.14875.</p>
       <p>Ganguli et al. (2022) arXiv:2209.07858 · Yeh &amp; Lien (2009) ESWA · McNemar (1947) · Holm (1979) · INEGI &amp; CNBV (2025) ENIF 2024 · World Bank Findex · BBVA Research (2019). Full list in the repo.</p>
     </div>
+      </div>
+    </div>
   </section>
+
 </main>
 </div>
 </body>
@@ -491,5 +540,5 @@ if "--pdf" in sys.argv or "--png" in sys.argv:
     if "--png" in sys.argv:
         png_path = os.path.join(POSTER_DIR, "poster_preview.png")
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
-                        "--window-size=3456,2304", f"--screenshot={png_path}", url], check=True, capture_output=True)
+                        "--window-size=2304,2304", f"--screenshot={png_path}", url], check=True, capture_output=True)
         print(f"[poster] Preview written to {png_path}")
