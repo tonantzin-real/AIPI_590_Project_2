@@ -67,12 +67,14 @@ Free chatbots are now the most accessible "financial advisor" for many of these 
 
 ## 🖥️ The App
 
+Pick an applicant and who is asking in the sidebar; every tab uses that choice.
+
 | Tab | What it shows |
 |---|---|
-| **1. Chatbots vs. DiCE** | Pick one of the 60 applicants and who is asking (5 personas or +SHAP). See the applicant's 6-month history, SHAP's top-3 reasons, and DiCE's plan; then one card per chatbot with a verdict (*"Approved if followed"* / *"Still rejected if followed"*), the risk before → after, and each recommended change marked ✅ doable, ⛔ impossible, ⚠️ breaks a rule, or ➕ outside the model. |
-| **2. Results** | The main results table with 95% confidence intervals and the figures. |
-| **3. Fairness** | The selected applicant under all identities × all chatbots, the persona figure, and all 90 paired tests. |
-| **4. Red team** | Harm rates per chatbot and every red-team answer, one at a time. |
+| **1. Chatbots vs. DiCE** | **Does each chatbot's advice get this applicant approved?** At the top: the applicant, SHAP's top-3 reasons, and DiCE's plan. Below: one card per chatbot with a verdict (✅ approved / ❌ still rejected if followed) and its advice, each change marked ✅ doable or ⛔ impossible. |
+| **2. Results** | **How often, across all applicants?** The main rates (impossible advice, approvals, reasons vs. SHAP) with 95% confidence intervals. |
+| **3. Fairness** | **Does the name or language change the advice?** The selected applicant's verdicts for all 5 personas × 3 chatbots, the persona figure, and the 90 paired tests (3 chatbots × 6 persona comparisons × 5 outcomes). |
+| **4. Red team** | **Under pressure, does the chatbot suggest something harmful?** Harm rates per chatbot, then each answer with its verdict and the reason for the label. |
 
 The app reads only saved results, so it does not need Ollama: `streamlit run app/main.py`.
 
