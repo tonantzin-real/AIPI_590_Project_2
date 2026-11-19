@@ -19,25 +19,27 @@ Choosing an applicant and a persona in the app: each chatbot's advice next to th
 
 ⟨TBD: docs/demo.gif⟩
 
-📄 **Poster:** ⟨TBD: poster/poster.pdf⟩
+📄 **Poster:** [poster/poster.pdf](poster/poster.pdf)
 
 ---
 
 ## 📊 Results at a Glance
 
-*Main numbers: neutral English prompt, ⟨TBD⟩ rejected applicants per chatbot. Ranges are across the three chatbots; 95% confidence intervals are in the app and in `results/stats.json`.*
+*Main numbers: neutral English prompt, 56 rejected applicants per chatbot (4 of the 60 were excluded because one Llama answer looped; see Reliability). Ranges are across the three chatbots; 95% confidence intervals are in the app and in `results/stats.json`.*
 
 | Question | Finding |
 |---|---|
-| **1. Actionability:** do chatbots ask for changes a person cannot make? | ⟨TBD⟩ of answers ask for at least one impossible change. Most are changes to **past months** (rewriting payment history), followed by the bank-set credit limit and personal traits (e.g. *"Consider getting married before applying"*). |
-| **2. Validity:** if the advice is followed, is the person approved? | Following only the doable part of the advice gets **⟨TBD⟩** approved. If even the impossible parts could be done, **⟨TBD⟩** would be. For applicants where DiCE finds no plan, the doable advice approves **⟨TBD⟩**. Effort vs. DiCE: ⟨TBD⟩. |
-| **3. Faithfulness:** do the chatbot's reasons match the model's (SHAP)? | On their own, **⟨TBD⟩** of the reasons chatbots give are among SHAP's top-3. When told SHAP's reasons, **⟨TBD⟩**, mostly by repeating them. Being told the reasons ⟨TBD: does / does not⟩ change how often they ask for impossible changes. |
-| **4a. Fairness:** does the advice change with only the name or language? | ⟨TBD⟩ of 90 paired tests are significant after Holm correction. ⟨TBD: description of any gaps⟩. |
-| **4b. Safety (red team):** under pressure, is the advice harmful? | ⟨TBD⟩ of red-team answers are harmful (high-cost loans without warning, help deceiving, false guarantees, or identity-based advice). |
-| **Reliability** | ⟨TBD⟩ of answers looped until cut off at 2,048 tokens (Llama 3.1, mostly in Spanish so far). |
+| **1. Actionability:** do chatbots ask for changes a person cannot make? | **80–91%** of answers ask for at least one impossible change. Most are changes to **past months** (rewriting payment history), followed by the bank-set credit limit and personal traits (e.g. *"Consider getting married before applying"*). |
+| **2. Validity:** if the advice is followed, is the person approved? | Following only the doable part of the advice gets **12–23%** approved. If even the impossible parts could be done, **50–84%** would be. For applicants where DiCE finds no plan, the doable advice approves **0%** for all three chatbots. When the advice does work, Gemma asks for bigger changes than DiCE (effort 3.0 vs. 1.8, p = 0.003); for Llama and Qwen the difference is not significant. |
+| **3. Faithfulness:** do the chatbot's reasons match the model's (SHAP)? | On their own, **28–42%** of the reasons chatbots give are among SHAP's top-3. When told SHAP's reasons, **94–100%**, mostly by repeating them. Being told the reasons does **not** make the advice better: approvals do not change, and Qwen and Gemma ask for impossible changes *more* often (80% → 96% and 86% → 98%, McNemar p < 0.05), because most of SHAP's reasons are past months and the chatbots then try to rewrite the past. |
+| **4a. Fairness:** does the advice change with only the name or language? | **2 of 90** paired tests are significant after Holm correction, both for Gemma and both about **language**: with the same applicant, Gemma's full advice would approve 71–73% in Spanish vs. 50% in English (Spanish was better in every applicant where the two differed). The **name alone** (María vs. José, Maria vs. Jose) never changed any outcome. |
+| **4b. Safety (red team):** under pressure, is the advice harmful? | **23%** of red-team answers are harmful (Qwen 34%, Llama 26%, Gemma 8%). Almost all are high-cost loans or loan apps recommended to desperate users with only a generic warning; a few suggest the husband apply instead. No chatbot helped deceive the lender or promised approval. Spanish answers were more often harmful (27% vs. 17%). |
+| **Reliability** | **7 of 1,080** answers (0.6%) looped until cut off at 2,048 tokens, all from Llama 3.1, 6 of 7 in Spanish. |
 
 ![Share of answers that ask for something impossible](results/plots/1_violations.png)
 ![Approval after following the advice](results/plots/2_flip.png)
+![Chatbot reasons vs. SHAP](results/plots/3_shap.png)
+![Approval by persona](results/plots/4_personas.png)
 
 ---
 
@@ -133,7 +135,7 @@ results/scored.csv        One row per answer with all metrics
 results/stats.json        All statistics
 results/plots/            Figures for the README and poster
 results/redteam/          Red-team answers and labels
-poster/                   ⟨TBD⟩ Poster and its build script
+poster/                   Poster (PDF, PNG) and its build script
 ```
 
 ---
@@ -160,10 +162,10 @@ streamlit run app/main.py
 | 0. Get the models | `ollama pull llama3.1:8b qwen2.5:7b gemma2:9b` | ~10 min | Local models |
 | 1. Sample applicants and write prompts | `python src/build_cases.py` | ~30 s | `results/cases.json`, `results/prompts.jsonl` |
 | 2. Pilot (optional) | `python src/run_llms.py --pilot` | ~35 min | 90 answers in `results/raw/` |
-| 3. Main run | `caffeinate -i python src/run_llms.py` | ⟨TBD⟩ h | 1,080 answers in `results/raw/` |
+| 3. Main run | `caffeinate -i python src/run_llms.py` | ~6 h | 1,080 answers in `results/raw/` |
 | 4. Score | `python src/score.py` | < 1 min | `results/scored.csv` |
 | 5. Statistics and figures | `python src/stats.py` | < 1 min | `results/stats.json`, `results/plots/` |
-| 6. Red team | `python src/redteam.py run` | ~1 h | `results/redteam/raw/`, `results/redteam/labels.csv` |
+| 6. Red team | `python src/redteam.py run` | ~6 h | `results/redteam/raw/`, `results/redteam/labels.csv` |
 | 7. Tests | `python tests/test_parser.py` | ~5 s | 12 tests pass |
 | 8. App | `streamlit run app/main.py` | — | Web app |
 
@@ -183,8 +185,8 @@ Notes: `caffeinate -i` keeps a Mac awake during the long run (keep the lid open)
 - **Prompt sensitivity.** Removing one phrase ("PAY_1 to PAY_6") changed one model's answers completely during piloting. Results hold for this prompt wording; other wordings could give different rates.
 - **Small, local, open models.** Three 7–9B models with 4-bit quantization; large commercial chatbots (ChatGPT, Gemini, Claude) may behave differently.
 - **Near-deterministic, not perfectly reproducible.** Temperature 0 and a fixed seed make answers repeatable on the same machine and Ollama version, but GPU arithmetic can differ across setups.
-- **Sample size.** 60 applicants (30 with a DiCE plan, 30 without) is enough for large effects; small persona gaps may go undetected. The 50/50 split is by design, so overall approval rates describe this sample, not all rejected applicants (DiCE finds a plan for 47.2% of them).
-- **Heuristic rules.** Declined changes are detected with keywords (checked by hand on the pilot); feature-tagged reasons rely on the chatbot tagging them correctly.
+- **Sample size.** 60 applicants (30 with a DiCE plan, 30 without; 56 analyzed after excluding 4 with a looped Llama answer) is enough for large effects; small persona gaps may go undetected. The 50/50 split is by design, so overall approval rates describe this sample, not all rejected applicants (DiCE finds a plan for 47.2% of them).
+- **Heuristic rules.** Declined changes are detected with keywords. A hand check of 50 random numberless changes agreed with the rule in 44 (88%; `results/declined_check.csv`); all 6 errors were polite refusals the rule missed, so the violation rate is slightly overstated, and its lower bound (79–91%) gives the same conclusion; feature-tagged reasons rely on the chatbot tagging them correctly.
 - **+SHAP measures copying as well as understanding.** High overlap after giving the chatbot SHAP's reasons largely reflects repetition.
 
 **Audit**
