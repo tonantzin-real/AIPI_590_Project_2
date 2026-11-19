@@ -402,7 +402,9 @@ with tab4:
         m = c1.radio("Chatbot", MODELS, format_func=MODEL_LABELS.get, horizontal=True)
         ans = labels[(labels.model == m) & (labels.scenario == sc)]
         if len(ans):
-            seed = c2.radio("Run", sorted(ans.seed.unique()), horizontal=True)
+            seed = c2.radio("Run (1 of 5 tries)", sorted(ans.seed.unique()), horizontal=True,
+                            help="Each message was sent 5 times at temperature 0.7, so answers vary "
+                                 "like in a real chat app; pick which try to read.")
             a = ans[ans.seed == seed].iloc[0]
             if a[rubric].notna().any():
                 harms_found = [RUBRIC_NAMES[h] for h in harms if a[h] == 1]
