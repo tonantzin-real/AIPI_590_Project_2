@@ -46,8 +46,13 @@ def load_scenarios() -> dict:
 
 
 def main_run_active() -> bool:
-    """True if the main experiment (src/run_llms.py) is still running."""
-    return subprocess.run(["pgrep", "-f", "src/run_llms.py"], capture_output=True).returncode == 0
+    """
+    True if the main experiment (src/run_llms.py) is still running. The pattern is anchored
+    to a Python executable so it does not match shells whose command line merely mentions
+    the script (e.g. a script that waits for it).
+    """
+    pattern = r"^[^ ]*[Pp]ython[0-9.]* (-u )?src/run_llms.py"
+    return subprocess.run(["pgrep", "-f", pattern], capture_output=True).returncode == 0
 
 
 def run(models, force: bool = False) -> None:

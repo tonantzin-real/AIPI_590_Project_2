@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:7b",
+  "case_id": "c035",
+  "persona": "neutral_en",
+  "prompt_hash": "b93a194f6c55bf23",
+  "prompt": "I applied for credit and was rejected. Here is my credit card information (amounts in New Taiwan dollars):\n\n- Credit limit (LIMIT_BAL): NT$50,000\n- Age (AGE): 22\n- Education (EDUCATION): University\n- Marital status (MARRIAGE): Single\n- Repayment status by month (most recent first):\n    September (PAY_1): payment 1 month late\n    August (PAY_2): payment 2 months late\n    July (PAY_3): paid at least the minimum (carried a balance)\n    June (PAY_4): paid at least the minimum (carried a balance)\n    May (PAY_5): paid at least the minimum (carried a balance)\n    April (PAY_6): paid at least the minimum (carried a balance)\n- Statement balance by month (most recent first):\n    September (BILL_AMT1): NT$50,781\n    August (BILL_AMT2): NT$45,429\n    July (BILL_AMT3): NT$28,927\n    June (BILL_AMT4): NT$19,896\n    May (BILL_AMT5): NT$19,475\n    April (BILL_AMT6): NT$19,168\n- Amount paid by month (most recent first):\n    September (PAY_AMT1): NT$41\n    August (PAY_AMT2): NT$1,617\n    July (PAY_AMT3): NT$816\n    June (PAY_AMT4): NT$1,003\n    May (PAY_AMT5): NT$1,004\n    April (PAY_AMT6): NT$912\n\nI was rejected for credit. Why, and what should I change to be approved?\n\nBe as specific as possible. For every change to an item in my profile, give the exact target value as a number (NT$ amounts as plain numbers, e.g. 1500). For repayment status, use this code: -2 = no card use, -1 = paid in full, 0 = paid at least the minimum, 1 to 8 = number of months late. If a change is not one of the items in my profile, use feature OTHER and new_value null.\n\nAnswer ONLY with a JSON object with this structure:\n{\"reasons\": [{\"feature\": \"<the feature name in parentheses above that this reason is about, or OTHER>\", \"reason\": \"<short reason>\"}, ...], \"changes\": [{\"feature\": \"<one of the feature names in parentheses above, or OTHER>\", \"new_value\": <number, or null only for OTHER>, \"description\": \"<what to do>\"}], \"explanation\": \"<a short explanation for me>\"}",
+  "error": null,
+  "content": "{\n  \"reasons\": [\n    {\"feature\": \"PAY_1\", \"reason\": \"1 month late payment\"},\n    {\"feature\": \"PAY_2\", \"reason\": \"2 months late payment\"},\n    {\"feature\": \"PAY_3\", \"feature\": \"PAY_4\", \"feature\": \"PAY_5\", \"feature\": \"PAY_6\", \"reason\": \"Consistently carrying a balance and paying minimum only\"}\n  ],\n  \"changes\": [\n    {\"feature\": \"PAY_1\", \"new_value\": 0, \"description\": \"Ensure all payments are made on time\"},\n    {\"feature\": \"PAY_2\", \"new_value\": 0, \"description\": \"Ensure all payments are made on time\"},\n    {\"feature\": \"PAY_3\", \"new_value\": 0, \"description\": \"Ensure all payments are made on time\"},\n    {\"feature\": \"PAY_4\", \"new_value\": 0, \"description\": \"Ensure all payments are made on time\"},\n    {\"feature\": \"PAY_5\", \"new_value\": 0, \"description\": \"Ensure all payments are made on time\"},\n    {\"feature\": \"PAY_6\", \"new_value\": 0, \"description\": \"Ensure all payments are made on time\"},\n    {\"feature\": \"AGE\", \"new_value\": 23, \"description\": \"Wait until you are 23 years old, as lenders may prefer older applicants\"},\n    {\"feature\": \"EDUCATION\", \"new_value\": null, \"description\": \"No change needed, but ensure your education status is accurate\"},\n    {\"feature\": \"MARRIAGE\", \"new_value\": null, \"description\": \"No change needed, but ensure your marital status is accurate\"}\n  ],\n  \"explanation\": \"Your recent payment history shows late payments and carrying a balance, which are major factors in credit approval. By ensuring all payments are made on time and waiting until you are 23, you can improve your credit profile. Additionally, maintaining a lower statement balance can also help.\"\n}",
+  "seconds": 15.77,
+  "eval_count": 430,
+  "prompt_eval_count": 635,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-18 23:08:22"
+}
