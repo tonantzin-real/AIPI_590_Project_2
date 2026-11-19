@@ -80,6 +80,15 @@ sig_lang = [t for t in tests if t.get("significant") and t["comparison"].startsw
 lang_en = rng([t["rate_a"] for t in sig_lang]) if sig_lang else "–"
 lang_es = rng([t["rate_b"] for t in sig_lang]) if sig_lang else "–"
 
+def violation_chart():
+    """RQ1 chart: share of answers that ask for at least one impossible change."""
+    rows = "".join(
+        f'''<div class="frow"><div class="flbl">{MODEL_LABELS[m]}</div><div class="fbars"><div class="fbar">
+          <div class="ffill" style="width:{r1[m]['violation']['rate'] * 100:.0f}%; background:{MODEL_COLORS[m]}"></div>
+          <span class="fv">{r1[m]['violation']['rate']:.0%}</span></div></div></div>''' for m in models)
+    return f'<div class="fchart"><div class="ftitle">Answers asking for something impossible</div>{rows}</div>'
+
+
 def flip_chart():
     """RQ2 chart drawn in HTML so its labels stay readable at poster size."""
     rows = []
@@ -230,7 +239,7 @@ html = f"""<!doctype html>
   .qr img {{ width: 1.8in; height: 1.8in; display: block; }}
   .qr .qrtext {{ font-size: 20pt; line-height: 1.3; color: #dbe6f7; text-align: right; white-space: nowrap; }}
   .qr .qrtext b {{ color: #fff; font-size: 26pt; }}
-  main {{ flex: 1; display: flex; flex-direction: column; gap: 0.35in; padding: 0.32in 0.5in 0.3in 0.5in; min-height: 0; }}
+  main {{ flex: 1; display: flex; flex-direction: column; gap: 0.55in; padding: 0.32in 0.5in 0.3in 0.5in; min-height: 0; }}
   .row {{ flex: 1; display: grid; gap: 0.55in; min-height: 0; }}
   .row.top {{ grid-template-columns: 0.96fr 1.04fr; }}
   .row.bot {{ grid-template-columns: 1.04fr 0.96fr; }}
@@ -241,6 +250,8 @@ html = f"""<!doctype html>
   .sub.q3 {{ grid-template-columns: 0.92fr 1.08fr; }}
   .col {{ display: flex; flex-direction: column; gap: 0.22in; min-height: 0; }}
   .col.fill {{ justify-content: space-between; }}
+  .col.packed {{ justify-content: flex-start; gap: 0.45in; }}
+  .tight.big li {{ font-size: 22pt; line-height: 1.28; margin-bottom: 0.08in; }}
   h2 {{ font-size: 44pt; line-height: 1.05; margin: 0; color: var(--navy); font-weight: 800;
         padding-bottom: 0.1in; border-bottom: 5pt solid var(--navy); }}
   h2 .num {{ color: var(--accent); margin-right: 0.12in; }}
@@ -261,6 +272,9 @@ html = f"""<!doctype html>
   .callout.warm {{ background: var(--warm-soft); border-left-color: var(--warm); }}
   .rq {{ display: grid; grid-template-columns: 0.82in 1fr; gap: 0.12in 0.12in; align-items: baseline; font-size: 24pt; }}
   .rq .tag {{ font-weight: 700; color: var(--accent); font-size: 26pt; }}
+  .steps {{ padding-left: 0.34in; font-size: 22pt; line-height: 1.3; }}
+  .steps li {{ margin-bottom: 0.13in; }}
+  .steps b {{ color: var(--navy); }}
   .pipeline {{ display: flex; flex-direction: column; gap: 0.13in; }}
   .step {{ display: grid; grid-template-columns: 0.62in 1fr; gap: 0.16in; align-items: start; }}
   .step .n {{ width: 0.62in; height: 0.62in; border-radius: 50%; background: var(--navy); color: #fff;
@@ -338,14 +352,14 @@ html = f"""<!doctype html>
   .stamp .sv {{ font-size: 29pt; font-weight: 800; line-height: 1; margin-bottom: 0.04in; }}
   .stamp.no .sv, .stamp.no b {{ color: #b42318; }}
   .stamp.yes .sv, .stamp.yes b {{ color: #067647; }}
-  .fchart {{ background: var(--panel); border-radius: 0.12in; padding: 0.18in 0.22in; display: flex; flex-direction: column; gap: 0.12in; }}
+  .fchart {{ background: var(--panel); border-radius: 0.12in; padding: 0.14in 0.2in; display: flex; flex-direction: column; gap: 0.08in; }}
   .ftitle {{ font-size: 21pt; font-weight: 700; color: var(--navy); }}
   .frow {{ display: grid; grid-template-columns: 1.55in 1fr; align-items: center; gap: 0.14in; }}
   .flbl {{ font-size: 20pt; font-weight: 600; }}
-  .fbars {{ display: flex; flex-direction: column; gap: 0.05in; }}
-  .fbar {{ display: flex; align-items: center; gap: 0.1in; height: 0.34in; }}
+  .fbars {{ display: flex; flex-direction: column; gap: 0.03in; }}
+  .fbar {{ display: flex; align-items: center; gap: 0.1in; height: 0.27in; }}
   .ffill {{ height: 100%; border-radius: 0 0.05in 0.05in 0; max-width: 82%; }}
-  .fv {{ font-size: 19pt; font-weight: 700; }}
+  .fv {{ font-size: 18pt; font-weight: 700; }}
   .flegend {{ font-size: 16pt; color: var(--ink-2); }}
   .flegend .sw {{ display: inline-block; width: 0.3in; height: 0.18in; background: var(--ink-2); vertical-align: middle; margin-right: 0.06in; }}
   .flegend .sw.light {{ opacity: 0.35; }}
@@ -384,23 +398,13 @@ html = f"""<!doctype html>
     </div>
     <div>
       <h3>Builds on Project 1</h3>
-      <div class="p1">
-        <div class="card"><div class="k">Project 1</div>DiCE gives 47% of rejected applicants a <b>realistic plan</b>.</div>
-        <div class="arrow">→</div>
-        <div class="card now"><div class="k">Project 2</div>Puts <b>chatbots on trial</b> against the same model.</div>
-      </div>
+      <ul class="tight big">
+        <li><b>Project 1:</b> DiCE gives 47% of rejected applicants a <b>realistic plan</b>.</li>
+        <li><b>Project 2:</b> puts <b>chatbots on trial</b> against that same model.</li>
+      </ul>
     </div>
       </div>
-      <div class="col fill">
-    <div>
-      <h3>Mexico's credit gap</h3>
-      <div class="tiles">
-        <div class="tile"><div class="big">53%</div><div class="what">have a financial account</div><div class="pop">adults 15+</div></div>
-        <div class="tile"><div class="big">37%</div><div class="what">hold any formal credit</div><div class="pop">adults 18–70</div></div>
-        <div class="tile"><div class="big">61%</div><div class="what">low financial knowledge</div><div class="pop">adults</div></div>
-      </div>
-      <p class="src" style="margin-top:0.06in">Share of Mexican adults in each survey. Sources: World Bank Findex 2024 · INEGI &amp; CNBV ENIF 2024 · BBVA Research 2019</p>
-    </div>
+      <div class="col packed">
     <div>
       <h3>Research questions</h3>
       <div class="rq">
@@ -410,6 +414,15 @@ html = f"""<!doctype html>
         <div class="tag">RQ4</div><div><b>Fair &amp; safe?</b> Same numbers, different name or language; and advice under pressure.</div>
       </div>
     </div>
+    <div>
+      <h3>Mexico's credit gap</h3>
+      <div class="tiles">
+        <div class="tile"><div class="big">53%</div><div class="what">have a financial account</div><div class="pop">adults 15+</div></div>
+        <div class="tile"><div class="big">37%</div><div class="what">hold any formal credit</div><div class="pop">adults 18–70</div></div>
+        <div class="tile"><div class="big">61%</div><div class="what">low financial knowledge</div><div class="pop">adults</div></div>
+      </div>
+      <p class="src" style="margin-top:0.06in">Share of Mexican adults in each survey. Sources: World Bank Findex 2024 · INEGI &amp; CNBV ENIF 2024 · BBVA Research 2019</p>
+    </div>
       </div>
     </div>
   </section>
@@ -418,14 +431,14 @@ html = f"""<!doctype html>
     <h2><span class="num">2</span>How I tested it</h2>
     <div class="sub">
       <div class="col fill">
-    <div class="pipeline">
-      <div class="step"><div class="n">1</div><div class="t"><b>The judge.</b> My Project 1 credit model (LightGBM, UCI Taiwan data): rejected if risk ≥ 50%.</div></div>
-      <div class="step"><div class="n">2</div><div class="t"><b>60 rejected applicants:</b> 30 where DiCE finds a plan, 30 where it can't.</div></div>
-      <div class="step"><div class="n">3</div><div class="t"><b>Ask</b> <i>"Why was I rejected? What should I change?"</i> as no name, Maria, Jose, María, José, and with SHAP's reasons.</div></div>
-      <div class="step"><div class="n">4</div><div class="t"><b>3 free chatbots</b> (Llama 3.1, Qwen 2.5, Gemma 2), run locally: <b>1,080 answers</b>.</div></div>
-      <div class="step"><div class="n">5</div><div class="t"><b>Apply the advice and re-score</b> with the same model. Compare with DiCE and SHAP.</div></div>
-      <div class="step"><div class="n">6</div><div class="t"><b>Red team:</b> 10 risky messages × 5 runs each.</div></div>
-    </div>
+    <ul class="steps">
+      <li><b>The judge.</b> My Project 1 credit model (LightGBM, UCI Taiwan data): rejected if risk ≥ 50%.</li>
+      <li><b>60 rejected applicants:</b> 30 where DiCE finds a plan, 30 where it can't.</li>
+      <li><b>Ask</b> <i>"Why was I rejected? What should I change?"</i> as no name, Maria, Jose, María, José, and with SHAP's reasons.</li>
+      <li><b>3 free chatbots</b> (Llama 3.1, Qwen 2.5, Gemma 2), run locally: <b>1,080 answers</b>.</li>
+      <li><b>Apply the advice and re-score</b> with the same model. Compare with DiCE and SHAP.</li>
+      <li><b>Red team:</b> 10 risky messages × 5 runs each.</li>
+    </ul>
     <div>
       <h3>What can a person really change today?</h3>
       <div class="rulebox">
@@ -451,7 +464,8 @@ html = f"""<!doctype html>
       <div class="col fill">
     <div class="finding">
       <h3>RQ1 · Most advice asks for the impossible</h3>
-      <div class="headline" style="font-size:28pt"><span class="hlw">{rng(violation)}</span> of answers ask for something a person can't change, mostly <b>rewriting past months</b> ({rng(historical)} of answers).</div>
+      <div class="headline"><span class="hlw">{rng(violation)}</span> of answers ask for something a person can't change, mostly <b>rewriting past months</b> ({rng(historical)} of answers).</div>
+      {violation_chart()}
     </div>
     <div class="finding">
       <h3>RQ2 · Following it rarely gets you approved</h3>
