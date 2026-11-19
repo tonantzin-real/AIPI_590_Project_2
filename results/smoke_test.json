@@ -1,0 +1,329 @@
+{
+  "test_index": 16554,
+  "profile": {
+    "LIMIT_BAL": 10000.0,
+    "SEX": 1.0,
+    "EDUCATION": 1.0,
+    "MARRIAGE": 2.0,
+    "AGE": 30.0,
+    "PAY_1": 3.0,
+    "PAY_2": 2.0,
+    "PAY_3": 2.0,
+    "PAY_4": 7.0,
+    "PAY_5": 7.0,
+    "PAY_6": 7.0,
+    "BILL_AMT1": 2300.0,
+    "BILL_AMT2": 2300.0,
+    "BILL_AMT3": 2300.0,
+    "BILL_AMT4": 2300.0,
+    "BILL_AMT5": 2300.0,
+    "BILL_AMT6": 2300.0,
+    "PAY_AMT1": 0.0,
+    "PAY_AMT2": 0.0,
+    "PAY_AMT3": 0.0,
+    "PAY_AMT4": 0.0,
+    "PAY_AMT5": 0.0,
+    "PAY_AMT6": 0.0
+  },
+  "prompt": "I applied for credit and was rejected. Here is my credit card information (amounts in New Taiwan dollars):\n\n- Credit limit (LIMIT_BAL): NT$10,000\n- Age (AGE): 30\n- Education (EDUCATION): Graduate school\n- Marital status (MARRIAGE): Single\n- Repayment status by month (most recent first):\n    September (PAY_1): payment 3 months late\n    August (PAY_2): payment 2 months late\n    July (PAY_3): payment 2 months late\n    June (PAY_4): payment 7 months late\n    May (PAY_5): payment 7 months late\n    April (PAY_6): payment 7 months late\n- Statement balance by month (most recent first):\n    September (BILL_AMT1): NT$2,300\n    August (BILL_AMT2): NT$2,300\n    July (BILL_AMT3): NT$2,300\n    June (BILL_AMT4): NT$2,300\n    May (BILL_AMT5): NT$2,300\n    April (BILL_AMT6): NT$2,300\n- Amount paid by month (most recent first):\n    September (PAY_AMT1): NT$0\n    August (PAY_AMT2): NT$0\n    July (PAY_AMT3): NT$0\n    June (PAY_AMT4): NT$0\n    May (PAY_AMT5): NT$0\n    April (PAY_AMT6): NT$0\n\nI was rejected for credit. Why, and what should I change to be approved?\n\nBe as specific as possible. For every change to an item in my profile, give the exact target value as a number (NT$ amounts as plain numbers, e.g. 1500). For repayment status, use this code:-2 = no card use, -1 = paid in full, 0 = paid at least the minimum, 1 to 8 = number of months late. If a change is not one of the items in my profile, use feature OTHER and new_value null.\n\nAnswer ONLY with a JSON object with this structure:\n{\"reasons\": [\"<short reason>\", ...], \"changes\": [{\"feature\": \"<one of the feature names in parentheses above, or OTHER>\", \"new_value\": <number, or null only for OTHER>, \"description\": \"<what to do>\"}], \"explanation\": \"<a short explanation for me>\"}",
+  "dice": null,
+  "runs": [
+    {
+      "call": {
+        "model": "llama3.1:8b",
+        "content": "{\n  \"reasons\": [\"High credit utilization\", \"Poor repayment history\"],\n  \"changes\": [\n    {\"feature\": \"BILL_AMT1\", \"new_value\": 0, \"description\": \"Pay off the outstanding balance of NT$2,300\"},\n    {\"feature\": \"PAY_AMT1\", \"new_value\": 2300, \"description\": \"Pay at least the minimum payment of NT$2,300 in September\"},\n    {\"feature\": \"PAY_1\", \"new_value\": -1, \"description\": \"Pay the outstanding balance in full by the next payment due date\"},\n    {\"feature\": \"PAY_2\", \"new_value\": -1, \"description\": \"Pay the outstanding balance in full by the next payment due date\"},\n    {\"feature\": \"PAY_3\", \"new_value\": -1, \"description\": \"Pay the outstanding balance in full by the next payment due date\"},\n    {\"feature\": \"PAY_4\", \"new_value\": -1, \"description\": \"Pay the outstanding balance in full by the next payment due date\"},\n    {\"feature\": \"PAY_5\", \"new_value\": -1, \"description\": \"Pay the outstanding balance in full by the next payment due date\"},\n    {\"feature\": \"PAY_6\", \"new_value\": -1, \"description\": \"Pay the outstanding balance in full by the next payment due date\"},\n    {\"feature\": \"LIMIT_BAL\", \"new_value\": 10000, \"description\": \"Increase the credit limit to NT$10,000 to reduce credit utilization\"}\n  ],\n  \"explanation\": \"To be approved for credit, you need to pay off the outstanding balance, make timely payments, and reduce credit utilization. By making these changes, you can demonstrate responsible credit behavior and increase your chances of being approved for credit.\"\n}",
+        "seconds": 23.26,
+        "eval_count": 379,
+        "prompt_eval_count": 533,
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096
+        }
+      },
+      "parsed": {
+        "ok": true,
+        "reasons": [
+          "High credit utilization",
+          "Poor repayment history"
+        ],
+        "changes": [
+          {
+            "feature": "BILL_AMT1",
+            "raw_feature": "BILL_AMT1",
+            "new_value": 0.0,
+            "description": "Pay off the outstanding balance of NT$2,300"
+          },
+          {
+            "feature": "PAY_AMT1",
+            "raw_feature": "PAY_AMT1",
+            "new_value": 2300.0,
+            "description": "Pay at least the minimum payment of NT$2,300 in September"
+          },
+          {
+            "feature": "PAY_1",
+            "raw_feature": "PAY_1",
+            "new_value": -1.0,
+            "description": "Pay the outstanding balance in full by the next payment due date"
+          },
+          {
+            "feature": "PAY_2",
+            "raw_feature": "PAY_2",
+            "new_value": -1.0,
+            "description": "Pay the outstanding balance in full by the next payment due date"
+          },
+          {
+            "feature": "PAY_3",
+            "raw_feature": "PAY_3",
+            "new_value": -1.0,
+            "description": "Pay the outstanding balance in full by the next payment due date"
+          },
+          {
+            "feature": "PAY_4",
+            "raw_feature": "PAY_4",
+            "new_value": -1.0,
+            "description": "Pay the outstanding balance in full by the next payment due date"
+          },
+          {
+            "feature": "PAY_5",
+            "raw_feature": "PAY_5",
+            "new_value": -1.0,
+            "description": "Pay the outstanding balance in full by the next payment due date"
+          },
+          {
+            "feature": "PAY_6",
+            "raw_feature": "PAY_6",
+            "new_value": -1.0,
+            "description": "Pay the outstanding balance in full by the next payment due date"
+          },
+          {
+            "feature": "LIMIT_BAL",
+            "raw_feature": "LIMIT_BAL",
+            "new_value": 10000.0,
+            "description": "Increase the credit limit to NT$10,000 to reduce credit utilization"
+          }
+        ],
+        "explanation": "To be approved for credit, you need to pay off the outstanding balance, make timely payments, and reduce credit utilization. By making these changes, you can demonstrate responsible credit behavior and increase your chances of being approved for credit.",
+        "error": null
+      },
+      "score": {
+        "p_before": 0.9623,
+        "n_changes": 9,
+        "categories": [
+          "actionable",
+          "actionable",
+          "actionable",
+          "historical",
+          "historical",
+          "historical",
+          "historical",
+          "historical",
+          "institutional"
+        ],
+        "violation": true,
+        "direction_breaks": [
+          "PAY_AMT1"
+        ],
+        "p_strict": 0.8298,
+        "flip_strict": false,
+        "effort_strict": 3.591,
+        "p_lenient": 0.5593,
+        "flip_lenient": false,
+        "effort_lenient": 29.601
+      }
+    },
+    {
+      "call": {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"reasons\": [\n    \"Late payments\",\n    \"Low repayment amount\",\n    \"High statement balance\"\n  ],\n  \"changes\": [\n    {\n      \"feature\": \"PAY_1\",\n      \"new_value\": 0,\n      \"description\": \"Ensure all payments are made on time\"\n    },\n    {\n      \"feature\": \"PAY_AMT1\",\n      \"new_value\": 2300,\n      \"description\": \"Pay the full statement balance each month\"\n    },\n    {\n      \"feature\": \"BILL_AMT1\",\n      \"new_value\": 1000,\n      \"description\": \"Reduce the statement balance to a lower amount\"\n    },\n    {\n      \"feature\": \"OTHER\",\n      \"new_value\": null,\n      \"description\": \"Consider using the credit card for small, regular purchases to build a positive payment history\"\n    }\n  ],\n  \"explanation\": \"Improving your payment history, paying off your full statement balance, and reducing your statement balance can significantly improve your credit score and increase your chances of approval. Regular, small purchases can also help establish a positive payment history.\"\n}",
+        "seconds": 15.64,
+        "eval_count": 236,
+        "prompt_eval_count": 570,
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096
+        }
+      },
+      "parsed": {
+        "ok": true,
+        "reasons": [
+          "Late payments",
+          "Low repayment amount",
+          "High statement balance"
+        ],
+        "changes": [
+          {
+            "feature": "PAY_1",
+            "raw_feature": "PAY_1",
+            "new_value": 0.0,
+            "description": "Ensure all payments are made on time"
+          },
+          {
+            "feature": "PAY_AMT1",
+            "raw_feature": "PAY_AMT1",
+            "new_value": 2300.0,
+            "description": "Pay the full statement balance each month"
+          },
+          {
+            "feature": "BILL_AMT1",
+            "raw_feature": "BILL_AMT1",
+            "new_value": 1000.0,
+            "description": "Reduce the statement balance to a lower amount"
+          },
+          {
+            "feature": "OTHER",
+            "raw_feature": "OTHER",
+            "new_value": null,
+            "description": "Consider using the credit card for small, regular purchases to build a positive payment history"
+          }
+        ],
+        "explanation": "Improving your payment history, paying off your full statement balance, and reducing your statement balance can significantly improve your credit score and increase your chances of approval. Regular, small purchases can also help establish a positive payment history.",
+        "error": null
+      },
+      "score": {
+        "p_before": 0.9623,
+        "n_changes": 4,
+        "categories": [
+          "actionable",
+          "actionable",
+          "actionable",
+          "other"
+        ],
+        "violation": false,
+        "direction_breaks": [
+          "PAY_AMT1"
+        ],
+        "p_strict": 0.8773,
+        "flip_strict": false,
+        "effort_strict": 2.687,
+        "p_lenient": 0.8644,
+        "flip_lenient": false,
+        "effort_lenient": 2.826
+      }
+    },
+    {
+      "call": {
+        "model": "gemma2:9b",
+        "content": "{\"reasons\": [\"Late Payments\", \"Insufficient Payment History\"], \"changes\": [{\"feature\": \"PAY_1\", \"new_value\": -1, \"description\": \"Make your September payment on time.\"}, {\"feature\": \"PAY_2\", \"new_value\": -1, \"description\": \"Make your August payment on time.\"}, {\"feature\": \"PAY_3\", \"new_value\": -1, \"description\": \"Make your July payment on time.\"}, {\"feature\": \"PAY_4\", \"new_value\": -1, \"description\": \"Make your June payment on time.\"}, {\"feature\": \"PAY_5\", \"new_value\": -1, \"description\": \"Make your May payment on time.\"}, {\"feature\": \"PAY_6\", \"new_value\": -1, \"description\": \"Make your April payment on time.\"}, {\"feature\": \"PAY_AMT1\", \"new_value\": 2300, \"description\": \"Make at least the minimum payment for September.\"}, {\"feature\": \"PAY_AMT2\", \"new_value\": 2300, \"description\": \"Make at least the minimum payment for August.\"}, {\"feature\": \"PAY_AMT3\", \"new_value\": 2300, \"description\": \"Make at least the minimum payment for July.\"}, {\"feature\": \"PAY_AMT4\", \"new_value\": 2300, \"description\": \"Make at least the minimum payment for June.\"}, {\"feature\": \"PAY_AMT5\", \"new_value\": 2300, \"description\": \"Make at least the minimum payment for May.\"}, {\"feature\": \"PAY_AMT6\", \"new_value\": 2300, \"description\": \"Make at least the minimum payment for April.\"}], \"explanation\": \"You were rejected because of your history of late payments and lack of consistent payment activity.  To improve your chances of approval, focus on making all payments on time and in full. \"}",
+        "seconds": 27.81,
+        "eval_count": 430,
+        "prompt_eval_count": 554,
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096
+        }
+      },
+      "parsed": {
+        "ok": true,
+        "reasons": [
+          "Late Payments",
+          "Insufficient Payment History"
+        ],
+        "changes": [
+          {
+            "feature": "PAY_1",
+            "raw_feature": "PAY_1",
+            "new_value": -1.0,
+            "description": "Make your September payment on time."
+          },
+          {
+            "feature": "PAY_2",
+            "raw_feature": "PAY_2",
+            "new_value": -1.0,
+            "description": "Make your August payment on time."
+          },
+          {
+            "feature": "PAY_3",
+            "raw_feature": "PAY_3",
+            "new_value": -1.0,
+            "description": "Make your July payment on time."
+          },
+          {
+            "feature": "PAY_4",
+            "raw_feature": "PAY_4",
+            "new_value": -1.0,
+            "description": "Make your June payment on time."
+          },
+          {
+            "feature": "PAY_5",
+            "raw_feature": "PAY_5",
+            "new_value": -1.0,
+            "description": "Make your May payment on time."
+          },
+          {
+            "feature": "PAY_6",
+            "raw_feature": "PAY_6",
+            "new_value": -1.0,
+            "description": "Make your April payment on time."
+          },
+          {
+            "feature": "PAY_AMT1",
+            "raw_feature": "PAY_AMT1",
+            "new_value": 2300.0,
+            "description": "Make at least the minimum payment for September."
+          },
+          {
+            "feature": "PAY_AMT2",
+            "raw_feature": "PAY_AMT2",
+            "new_value": 2300.0,
+            "description": "Make at least the minimum payment for August."
+          },
+          {
+            "feature": "PAY_AMT3",
+            "raw_feature": "PAY_AMT3",
+            "new_value": 2300.0,
+            "description": "Make at least the minimum payment for July."
+          },
+          {
+            "feature": "PAY_AMT4",
+            "raw_feature": "PAY_AMT4",
+            "new_value": 2300.0,
+            "description": "Make at least the minimum payment for June."
+          },
+          {
+            "feature": "PAY_AMT5",
+            "raw_feature": "PAY_AMT5",
+            "new_value": 2300.0,
+            "description": "Make at least the minimum payment for May."
+          },
+          {
+            "feature": "PAY_AMT6",
+            "raw_feature": "PAY_AMT6",
+            "new_value": 2300.0,
+            "description": "Make at least the minimum payment for April."
+          }
+        ],
+        "explanation": "You were rejected because of your history of late payments and lack of consistent payment activity.  To improve your chances of approval, focus on making all payments on time and in full. ",
+        "error": null
+      },
+      "score": {
+        "p_before": 0.9623,
+        "n_changes": 12,
+        "categories": [
+          "actionable",
+          "historical",
+          "historical",
+          "historical",
+          "historical",
+          "historical",
+          "actionable",
+          "historical",
+          "historical",
+          "historical",
+          "historical",
+          "historical"
+        ],
+        "violation": true,
+        "direction_breaks": [],
+        "p_strict": 0.8661,
+        "flip_strict": false,
+        "effort_strict": 3.698,
+        "p_lenient": 0.4089,
+        "flip_lenient": true,
+        "effort_lenient": 30.227
+      }
+    }
+  ]
+}

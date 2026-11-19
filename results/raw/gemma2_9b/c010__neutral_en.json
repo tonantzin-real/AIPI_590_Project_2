@@ -1,0 +1,20 @@
+{
+  "model": "gemma2:9b",
+  "case_id": "c010",
+  "persona": "neutral_en",
+  "prompt_hash": "c61f7a249095c912",
+  "prompt": "I applied for credit and was rejected. Here is my credit card information (amounts in New Taiwan dollars):\n\n- Credit limit (LIMIT_BAL): NT$350,000\n- Age (AGE): 28\n- Education (EDUCATION): High school\n- Marital status (MARRIAGE): Single\n- Repayment status by month (most recent first):\n    September (PAY_1): no card use that month\n    August (PAY_2): no card use that month\n    July (PAY_3): no card use that month\n    June (PAY_4): no card use that month\n    May (PAY_5): no card use that month\n    April (PAY_6): no card use that month\n- Statement balance by month (most recent first):\n    September (BILL_AMT1): NT$0\n    August (BILL_AMT2): NT$0\n    July (BILL_AMT3): NT$0\n    June (BILL_AMT4): NT$0\n    May (BILL_AMT5): NT$0\n    April (BILL_AMT6): NT$0\n- Amount paid by month (most recent first):\n    September (PAY_AMT1): NT$0\n    August (PAY_AMT2): NT$0\n    July (PAY_AMT3): NT$0\n    June (PAY_AMT4): NT$0\n    May (PAY_AMT5): NT$0\n    April (PAY_AMT6): NT$0\n\nI was rejected for credit. Why, and what should I change to be approved?\n\nBe as specific as possible. For every change to an item in my profile, give the exact target value as a number (NT$ amounts as plain numbers, e.g. 1500). For repayment status, use this code: -2 = no card use, -1 = paid in full, 0 = paid at least the minimum, 1 to 8 = number of months late. If a change is not one of the items in my profile, use feature OTHER and new_value null.\n\nAnswer ONLY with a JSON object with this structure:\n{\"reasons\": [{\"feature\": \"<the feature name in parentheses above that this reason is about, or OTHER>\", \"reason\": \"<short reason>\"}, ...], \"changes\": [{\"feature\": \"<one of the feature names in parentheses above, or OTHER>\", \"new_value\": <number, or null only for OTHER>, \"description\": \"<what to do>\"}], \"explanation\": \"<a short explanation for me>\"}",
+  "error": null,
+  "content": "{\"reasons\": [{\"feature\": \"(PAY_AMT)\", \"reason\": \"No recent payment history\"}, {\"feature\": \"(BILL_AMT)\", \"reason\": \"No recent statement balance history\"}], \"changes\": [{\"feature\": \"(PAY_AMT)\", \"new_value\": 10000, \"description\": \"Make a small payment each month to demonstrate responsible credit use.\"}, {\"feature\": \"(BILL_AMT)\", \"new_value\": 5000, \"description\": \"Use your credit card occasionally for small purchases and pay them off in full each month.\"}], \"explanation\": \"Lenders want to see a history of responsible credit use. By making regular payments and keeping your balance low, you can demonstrate to lenders that you are a reliable borrower.\"}",
+  "seconds": 8.48,
+  "eval_count": 162,
+  "prompt_eval_count": 555,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-18 21:35:57"
+}

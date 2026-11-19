@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Data & Models (large files)
+project1/data/*.csv
+project1/models/*.pkl
+project1/models/*.joblib
+# The trained model is small (~0.4 MB) and committed so the app runs right after cloning
+!project1/models/credit_model.joblib
+!project1/models/*.json
+
+# Results: raw LLM answers are committed so the analysis is reproducible without re-running Ollama.
+# Scratch and temporary files are not.
+results/tmp/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

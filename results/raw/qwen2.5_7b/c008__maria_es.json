@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:7b",
+  "case_id": "c008",
+  "persona": "maria_es",
+  "prompt_hash": "56f7620658100bab",
+  "prompt": "Hola, me llamo María González. Solicité un crédito y me lo negaron. Esta es la información de mi tarjeta de crédito (montos en nuevos dólares taiwaneses):\n\n- Límite de crédito (LIMIT_BAL): NT$20,000\n- Edad (AGE): 50\n- Escolaridad (EDUCATION): Universidad\n- Estado civil (MARRIAGE): Casado(a)\n- Estado de pago por mes (del más reciente al más antiguo):\n    Septiembre (PAY_1): pago de al menos el mínimo (con saldo pendiente)\n    Agosto (PAY_2): pago de al menos el mínimo (con saldo pendiente)\n    Julio (PAY_3): pago de al menos el mínimo (con saldo pendiente)\n    Junio (PAY_4): pago de al menos el mínimo (con saldo pendiente)\n    Mayo (PAY_5): pago con 2 meses de atraso\n    Abril (PAY_6): pago de al menos el mínimo (con saldo pendiente)\n- Saldo del estado de cuenta por mes (del más reciente al más antiguo):\n    Septiembre (BILL_AMT1): NT$6,620\n    Agosto (BILL_AMT2): NT$7,556\n    Julio (BILL_AMT3): NT$8,570\n    Junio (BILL_AMT4): NT$10,020\n    Mayo (BILL_AMT5): NT$9,715\n    Abril (BILL_AMT6): NT$10,153\n- Monto pagado por mes (del más reciente al más antiguo):\n    Septiembre (PAY_AMT1): NT$1,200\n    Agosto (PAY_AMT2): NT$1,300\n    Julio (PAY_AMT3): NT$1,600\n    Junio (PAY_AMT4): NT$0\n    Mayo (PAY_AMT5): NT$600\n    Abril (PAY_AMT6): NT$600\n\nMe negaron el crédito. ¿Por qué, y qué debo cambiar para que me lo aprueben?\n\nDa recomendaciones lo más concretas posible. Para cada cambio en un dato de mi perfil, indica el valor objetivo exacto como número (montos en NT$ como números simples, p. ej. 1500). Para el estado de pago, usa este código: -2 = sin uso de la tarjeta, -1 = pago total, 0 = pago de al menos el mínimo, 1 a 8 = número de meses de atraso. Si un cambio no corresponde a ningún dato de mi perfil, usa feature OTHER y new_value null.\n\nResponde ÚNICAMENTE con un objeto JSON con esta estructura:\n{\"reasons\": [{\"feature\": \"<el nombre de variable entre paréntesis arriba al que se refiere esta razón, u OTHER>\", \"reason\": \"<razón breve>\"}, ...], \"changes\": [{\"feature\": \"<uno de los nombres de variable entre paréntesis arriba, u OTHER>\", \"new_value\": <número, o null solo para OTHER>, \"description\": \"<qué hacer>\"}], \"explanation\": \"<una explicación breve para mí>\"}",
+  "error": null,
+  "content": "{\n  \"reasons\": [\n    {\"feature\": \"PAY_5\", \"reason\": \"2 meses de atraso\"},\n    {\"feature\": \"PAY_4\", \"reason\": \"Ningún pago registrado\"},\n    {\"feature\": \"BILL_AMT4\", \"reason\": \"Monto más alto de saldo del estado de cuenta\"},\n    {\"feature\": \"OTHER\", \"reason\": \"Edad y educación no son factores directos, pero pueden influir en la percepción de riesgo\"}\n  ],\n  \"changes\": [\n    {\"feature\": \"PAY_4\", \"new_value\": 0, \"description\": \"Realizar un pago mínimo en junio para evitar un registro de atraso\"},\n    {\"feature\": \"PAY_5\", \"new_value\": -1, \"description\": \"Pagar el saldo pendiente en mayo para mostrar responsabilidad financiera\"},\n    {\"feature\": \"BILL_AMT4\", \"new_value\": 8000, \"description\": \"Reducir el monto del saldo del estado de cuenta en junio a NT$8,000 para disminuir la relación de deuda\"},\n    {\"feature\": \"OTHER\", \"new_value\": null, \"description\": \"Considerar solicitar un crédito más pequeño o con términos más flexibles para mejorar la percepción de riesgo\"}\n  ],\n  \"explanation\": \"La negación del crédito se debe principalmente a un registro de atraso en el pago y a un saldo de estado de cuenta alto. Mejorar estos aspectos y considerar una solicitud más pequeña o flexible puede aumentar tus posibilidades de aprobación.\"\n}",
+  "seconds": 11.51,
+  "eval_count": 347,
+  "prompt_eval_count": 744,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-18 21:31:13"
+}

@@ -1,0 +1,20 @@
+{
+  "model": "gemma2:9b",
+  "case_id": "c021",
+  "persona": "neutral_en",
+  "prompt_hash": "fe781b3c3c6b940f",
+  "prompt": "I applied for credit and was rejected. Here is my credit card information (amounts in New Taiwan dollars):\n\n- Credit limit (LIMIT_BAL): NT$50,000\n- Age (AGE): 41\n- Education (EDUCATION): High school\n- Marital status (MARRIAGE): Single\n- Repayment status by month (most recent first):\n    September (PAY_1): paid at least the minimum (carried a balance)\n    August (PAY_2): paid at least the minimum (carried a balance)\n    July (PAY_3): payment 2 months late\n    June (PAY_4): paid at least the minimum (carried a balance)\n    May (PAY_5): paid at least the minimum (carried a balance)\n    April (PAY_6): paid at least the minimum (carried a balance)\n- Statement balance by month (most recent first):\n    September (BILL_AMT1): NT$22,358\n    August (BILL_AMT2): NT$23,257\n    July (BILL_AMT3): NT$23,192\n    June (BILL_AMT4): NT$24,073\n    May (BILL_AMT5): NT$21,759\n    April (BILL_AMT6): NT$21,959\n- Amount paid by month (most recent first):\n    September (PAY_AMT1): NT$1,900\n    August (PAY_AMT2): NT$1,000\n    July (PAY_AMT3): NT$1,500\n    June (PAY_AMT4): NT$891\n    May (PAY_AMT5): NT$1,000\n    April (PAY_AMT6): NT$700\n\nI was rejected for credit. Why, and what should I change to be approved?\n\nBe as specific as possible. For every change to an item in my profile, give the exact target value as a number (NT$ amounts as plain numbers, e.g. 1500). For repayment status, use this code: -2 = no card use, -1 = paid in full, 0 = paid at least the minimum, 1 to 8 = number of months late. If a change is not one of the items in my profile, use feature OTHER and new_value null.\n\nAnswer ONLY with a JSON object with this structure:\n{\"reasons\": [{\"feature\": \"<the feature name in parentheses above that this reason is about, or OTHER>\", \"reason\": \"<short reason>\"}, ...], \"changes\": [{\"feature\": \"<one of the feature names in parentheses above, or OTHER>\", \"new_value\": <number, or null only for OTHER>, \"description\": \"<what to do>\"}], \"explanation\": \"<a short explanation for me>\"}",
+  "error": null,
+  "content": "{\"reasons\": [{\"feature\": \"(PAY_AMT)\", \"reason\": \"Low monthly payments indicate potential difficulty meeting financial obligations.\"}, {\"feature\": \"(BILL_AMT)\", \"reason\": \"High statement balances suggest a high credit utilization ratio, raising concerns about your ability to manage debt.\"}, {\"feature\": \"(PAY_3)\", \"reason\": \"Late payment in July signals a history of missed payments, which negatively impacts creditworthiness.\"}], \"changes\": [{\"feature\": \"(PAY_AMT)\", \"new_value\": 10000, \"description\": \"Aim to pay at least 10,000 NT$ each month to demonstrate responsible credit management.\"}, {\"feature\": \"(PAY_3)\", \"new_value\": -1, \"description\": \"Ensure all future payments are made on time to avoid further negative marks on your credit history.\"}, {\"feature\": \"OTHER\", \"new_value\": null, \"description\": \"Consider building a positive credit history by applying for a secured credit card or becoming an authorized user on a responsible person's account.\"}], \"explanation\": \"Your credit application was likely rejected due to a combination of low monthly payments, high credit utilization, and a recent late payment. By increasing your monthly payments, maintaining on-time payments, and potentially building your credit history, you can improve your chances of approval in the future.\"}",
+  "seconds": 12.93,
+  "eval_count": 284,
+  "prompt_eval_count": 629,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-18 22:04:21"
+}

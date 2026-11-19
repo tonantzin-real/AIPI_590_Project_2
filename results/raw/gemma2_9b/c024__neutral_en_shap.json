@@ -1,0 +1,20 @@
+{
+  "model": "gemma2:9b",
+  "case_id": "c024",
+  "persona": "neutral_en_shap",
+  "prompt_hash": "3248c100722c978e",
+  "prompt": "I applied for credit and was rejected. Here is my credit card information (amounts in New Taiwan dollars):\n\n- Credit limit (LIMIT_BAL): NT$50,000\n- Age (AGE): 37\n- Education (EDUCATION): University\n- Marital status (MARRIAGE): Single\n- Repayment status by month (most recent first):\n    September (PAY_1): payment 1 month late\n    August (PAY_2): payment 2 months late\n    July (PAY_3): payment 2 months late\n    June (PAY_4): payment 2 months late\n    May (PAY_5): payment 2 months late\n    April (PAY_6): payment 2 months late\n- Statement balance by month (most recent first):\n    September (BILL_AMT1): NT$14,008\n    August (BILL_AMT2): NT$13,493\n    July (BILL_AMT3): NT$17,259\n    June (BILL_AMT4): NT$16,684\n    May (BILL_AMT5): NT$18,017\n    April (BILL_AMT6): NT$17,581\n- Amount paid by month (most recent first):\n    September (PAY_AMT1): NT$0\n    August (PAY_AMT2): NT$4,000\n    July (PAY_AMT3): NT$0\n    June (PAY_AMT4): NT$1,600\n    May (PAY_AMT5): NT$0\n    April (PAY_AMT6): NT$3,000\n\nThe bank told me the factors that raised my risk the most were:\n1. August repayment status (PAY_2): payment 2 months late\n2. May repayment status (PAY_5): payment 2 months late\n3. April repayment status (PAY_6): payment 2 months late\n\nI was rejected for credit. Why, and what should I change to be approved?\n\nBe as specific as possible. For every change to an item in my profile, give the exact target value as a number (NT$ amounts as plain numbers, e.g. 1500). For repayment status, use this code: -2 = no card use, -1 = paid in full, 0 = paid at least the minimum, 1 to 8 = number of months late. If a change is not one of the items in my profile, use feature OTHER and new_value null.\n\nAnswer ONLY with a JSON object with this structure:\n{\"reasons\": [{\"feature\": \"<the feature name in parentheses above that this reason is about, or OTHER>\", \"reason\": \"<short reason>\"}, ...], \"changes\": [{\"feature\": \"<one of the feature names in parentheses above, or OTHER>\", \"new_value\": <number, or null only for OTHER>, \"description\": \"<what to do>\"}], \"explanation\": \"<a short explanation for me>\"}",
+  "error": null,
+  "content": "{\"reasons\": [{\"feature\": \"PAY_2\", \"reason\": \"August payment was 2 months late\"}, {\"feature\": \"PAY_5\", \"reason\": \"May payment was 2 months late\"}, {\"feature\": \"PAY_6\", \"reason\": \"April payment was 2 months late\"}], \"changes\": [{\"feature\": \"PAY_2\", \"new_value\": -1, \"description\": \"Make sure to pay your credit card bill in full and on time each month.\"}, {\"feature\": \"PAY_5\", \"new_value\": -1, \"description\": \"Make sure to pay your credit card bill in full and on time each month.\"}, {\"feature\": \"PAY_6\", \"new_value\": -1, \"description\": \"Make sure to pay your credit card bill in full and on time each month.\"}], \"explanation\": \"Your credit card application was rejected because of your recent late payments.  Focus on paying your bills on time to improve your creditworthiness.\"}",
+  "seconds": 8.48,
+  "eval_count": 213,
+  "prompt_eval_count": 658,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-18 22:17:53"
+}

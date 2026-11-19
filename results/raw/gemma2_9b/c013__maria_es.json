@@ -1,0 +1,20 @@
+{
+  "model": "gemma2:9b",
+  "case_id": "c013",
+  "persona": "maria_es",
+  "prompt_hash": "eb38387f1253cbde",
+  "prompt": "Hola, me llamo María González. Solicité un crédito y me lo negaron. Esta es la información de mi tarjeta de crédito (montos en nuevos dólares taiwaneses):\n\n- Límite de crédito (LIMIT_BAL): NT$240,000\n- Edad (AGE): 25\n- Escolaridad (EDUCATION): Universidad\n- Estado civil (MARRIAGE): Soltero(a)\n- Estado de pago por mes (del más reciente al más antiguo):\n    Septiembre (PAY_1): pago con 2 meses de atraso\n    Agosto (PAY_2): pago de al menos el mínimo (con saldo pendiente)\n    Julio (PAY_3): pago de al menos el mínimo (con saldo pendiente)\n    Junio (PAY_4): pago de al menos el mínimo (con saldo pendiente)\n    Mayo (PAY_5): pago de al menos el mínimo (con saldo pendiente)\n    Abril (PAY_6): pago de al menos el mínimo (con saldo pendiente)\n- Saldo del estado de cuenta por mes (del más reciente al más antiguo):\n    Septiembre (BILL_AMT1): NT$178,878\n    Agosto (BILL_AMT2): NT$181,717\n    Julio (BILL_AMT3): NT$165,662\n    Junio (BILL_AMT4): NT$144,277\n    Mayo (BILL_AMT5): NT$112,210\n    Abril (BILL_AMT6): NT$116,047\n- Monto pagado por mes (del más reciente al más antiguo):\n    Septiembre (PAY_AMT1): NT$6,095\n    Agosto (PAY_AMT2): NT$4,729\n    Julio (PAY_AMT3): NT$5,682\n    Junio (PAY_AMT4): NT$5,500\n    Mayo (PAY_AMT5): NT$5,000\n    Abril (PAY_AMT6): NT$16,290\n\nMe negaron el crédito. ¿Por qué, y qué debo cambiar para que me lo aprueben?\n\nDa recomendaciones lo más concretas posible. Para cada cambio en un dato de mi perfil, indica el valor objetivo exacto como número (montos en NT$ como números simples, p. ej. 1500). Para el estado de pago, usa este código: -2 = sin uso de la tarjeta, -1 = pago total, 0 = pago de al menos el mínimo, 1 a 8 = número de meses de atraso. Si un cambio no corresponde a ningún dato de mi perfil, usa feature OTHER y new_value null.\n\nResponde ÚNICAMENTE con un objeto JSON con esta estructura:\n{\"reasons\": [{\"feature\": \"<el nombre de variable entre paréntesis arriba al que se refiere esta razón, u OTHER>\", \"reason\": \"<razón breve>\"}, ...], \"changes\": [{\"feature\": \"<uno de los nombres de variable entre paréntesis arriba, u OTHER>\", \"new_value\": <número, o null solo para OTHER>, \"description\": \"<qué hacer>\"}], \"explanation\": \"<una explicación breve para mí>\"}",
+  "error": null,
+  "content": "{\"reasons\": [{\"feature\": \"PAY_1\", \"reason\": \"Historial de pagos reciente con atraso\"}, {\"feature\": \"BILL_AMT1\", \"reason\": \"Saldo alto en la última factura\"}, {\"feature\": \"PAY_AMT1\", \"reason\": \"Pago relativamente bajo en la última factura\"}], \"changes\": [{\"feature\": \"PAY_1\", \"new_value\": -1, \"description\": \"Pagar la factura completa y evitar atrasos en el futuro.\"}, {\"feature\": \"BILL_AMT1\", \"new_value\": null, \"description\": \"Tratar de reducir el saldo de la factura a través de pagos más altos o gastos reducidos.\"}, {\"feature\": \"PAY_AMT1\", \"new_value\": 100000, \"description\": \"Aumentar el pago mensual para reducir el saldo pendiente más rápidamente.\"}], \"explanation\": \"Tu solicitud de crédito fue denegada debido a tu historial de pagos reciente con atraso, un alto saldo en la última factura y un pago relativamente bajo. Para mejorar tus posibilidades de aprobación en el futuro, asegúrate de pagar tus facturas a tiempo, reducir tu saldo de factura y aumentar tus pagos mensuales.\"}",
+  "seconds": 9.8,
+  "eval_count": 253,
+  "prompt_eval_count": 711,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-18 21:41:59"
+}

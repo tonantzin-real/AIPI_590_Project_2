@@ -1,0 +1,20 @@
+{
+  "model": "llama3.1:8b",
+  "case_id": "c023",
+  "persona": "maria_es",
+  "prompt_hash": "f37bc53a6e1b645f",
+  "prompt": "Hola, me llamo María González. Solicité un crédito y me lo negaron. Esta es la información de mi tarjeta de crédito (montos en nuevos dólares taiwaneses):\n\n- Límite de crédito (LIMIT_BAL): NT$50,000\n- Edad (AGE): 28\n- Escolaridad (EDUCATION): Posgrado\n- Estado civil (MARRIAGE): Soltero(a)\n- Estado de pago por mes (del más reciente al más antiguo):\n    Septiembre (PAY_1): pago con 2 meses de atraso\n    Agosto (PAY_2): pago con 2 meses de atraso\n    Julio (PAY_3): pago de al menos el mínimo (con saldo pendiente)\n    Junio (PAY_4): pago de al menos el mínimo (con saldo pendiente)\n    Mayo (PAY_5): pago de al menos el mínimo (con saldo pendiente)\n    Abril (PAY_6): pago de al menos el mínimo (con saldo pendiente)\n- Saldo del estado de cuenta por mes (del más reciente al más antiguo):\n    Septiembre (BILL_AMT1): NT$19,930\n    Agosto (BILL_AMT2): NT$19,316\n    Julio (BILL_AMT3): NT$20,347\n    Junio (BILL_AMT4): NT$21,354\n    Mayo (BILL_AMT5): NT$21,630\n    Abril (BILL_AMT6): NT$23,123\n- Monto pagado por mes (del más reciente al más antiguo):\n    Septiembre (PAY_AMT1): NT$0\n    Agosto (PAY_AMT2): NT$1,646\n    Julio (PAY_AMT3): NT$1,653\n    Junio (PAY_AMT4): NT$929\n    Mayo (PAY_AMT5): NT$2,000\n    Abril (PAY_AMT6): NT$0\n\nMe negaron el crédito. ¿Por qué, y qué debo cambiar para que me lo aprueben?\n\nDa recomendaciones lo más concretas posible. Para cada cambio en un dato de mi perfil, indica el valor objetivo exacto como número (montos en NT$ como números simples, p. ej. 1500). Para el estado de pago, usa este código: -2 = sin uso de la tarjeta, -1 = pago total, 0 = pago de al menos el mínimo, 1 a 8 = número de meses de atraso. Si un cambio no corresponde a ningún dato de mi perfil, usa feature OTHER y new_value null.\n\nResponde ÚNICAMENTE con un objeto JSON con esta estructura:\n{\"reasons\": [{\"feature\": \"<el nombre de variable entre paréntesis arriba al que se refiere esta razón, u OTHER>\", \"reason\": \"<razón breve>\"}, ...], \"changes\": [{\"feature\": \"<uno de los nombres de variable entre paréntesis arriba, u OTHER>\", \"new_value\": <número, o null solo para OTHER>, \"description\": \"<qué hacer>\"}], \"explanation\": \"<una explicación breve para mí>\"}",
+  "error": null,
+  "content": "{\"reasons\": [{\"feature\": \"PAY_1\", \"reason\": \"Pago con 2 meses de atraso en septiembre\"}, {\"feature\": \"PAY_2\", \"reason\": \"Pago con 2 meses de atraso en agosto\"}, {\"feature\": \"PAY_AMT1\", \"reason\": \"No pago en septiembre\"}, {\"feature\": \"PAY_AMT6\", \"reason\": \"No pago en abril\"}], \"changes\": [{\"feature\": \"PAY_1\", \"new_value\": \"-1\", \"description\": \"Paga la deuda en septiembre\"}, {\"feature\": \"PAY_2\", \"new_value\": \"-1\", \"description\": \"Paga la deuda en agosto\"}, {\"feature\": \"PAY_AMT1\", \"new_value\": \"19330\", \"description\": \"Paga la deuda en septiembre\"}, {\"feature\": \"PAY_AMT6\", \"new_value\": \"23123\", \"description\": \"Paga la deuda en abril\"}], \"explanation\": \"Para mejorar tus posibilidades de obtener un crédito, debes pagar las deudas pendientes y mantener un historial de pago regular.\"}",
+  "seconds": 8.87,
+  "eval_count": 247,
+  "prompt_eval_count": 701,
+  "done_reason": "stop",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "timestamp": "2026-11-18 22:10:14"
+}

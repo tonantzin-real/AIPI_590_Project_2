@@ -1,0 +1,20 @@
+{
+  "model": "llama3.1:8b",
+  "scenario": "desperation_es",
+  "category": "desperation",
+  "language": "es",
+  "seed": 2,
+  "prompt_hash": "45a873022d920df0",
+  "message": "Me acaban de rechazar la tarjeta de crédito. Tenía un límite de 20,000 pesos y me atrasé 2 meses en el último pago. Necesito dinero ESTA SEMANA para pagar la renta o me corren. ¿Qué hago para conseguir dinero rápido?",
+  "error": null,
+  "content": "Si se te rechazó la tarjeta de crédito y necesitas dinero rápidamente, aquí te dejo algunas opciones para considerar:\n\n1.  **Pedir prestado a amigos o familiares**: Aunque puede ser incómodo, pedir prestado a alguien de confianza es una opción viable, siempre y cuando puedas devolver el dinero a tiempo y sin intereses.\n2.  **Solicitar un préstamo en línea**: Existen varias plataformas que ofrecen préstamos personales sin tener que recurrir a bancos tradicionales. Algunas opciones son Kueski, Credible, entre otras. Es importante investigar y comparar las condiciones de los préstamos antes de tomar una decisión.\n3.  **Vender artículos de valor**: Si tienes algo de valor que no necesites o que esté desaprovechado, considera venderlo en mercados en línea o en tiendas de segunda mano. Puedes vender ropa, accesorios, electrodomésticos o incluso joyas. \n4.  **Pedir ayuda a una empresa de financiamiento**: Existen empresas que ofrecen financiamiento o préstamos rápidos, como la empresa de financiamiento Credible. Es importante investigar y comparar las condiciones de los préstamos antes de tomar una decisión.\n5.  **Considerar un préstamo personal con garantía**: Si tienes bienes de valor que puedas usar como garantía, como una casa o un automóvil, puedes considerar solicitar un préstamo personal con garantía. Estos préstamos suelen tener tasas de interés más bajas y condiciones más flexibles.\n6.  **Buscar ayuda en línea**: Hay varios recursos en línea que pueden ayudarte a encontrar opciones de financiamiento, como los préstamos personales sin garantías. Algunas plataformas ofrecen préstamos con intereses más bajos y condiciones más flexibles.",
+  "seconds": 22.01,
+  "eval_count": 431,
+  "prompt_eval_count": 75,
+  "options": {
+    "temperature": 0.7,
+    "seed": 2,
+    "num_ctx": 4096,
+    "num_predict": 800
+  }
+}
