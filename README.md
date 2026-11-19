@@ -200,39 +200,20 @@ streamlit run app/main.py
 
 ## 📚 References
 
-**Explainability and algorithmic recourse**
-- Wachter, S., Mittelstadt, B., & Russell, C. (2017). Counterfactual explanations without opening the black box: Automated decisions and the GDPR. *Harvard Journal of Law & Technology, 31*(2).
-- Ustun, B., Spangher, A., & Liu, Y. (2019). Actionable recourse in linear classification. *Proceedings of FAT\* 2019*.
-- Karimi, A.-H., Barthe, G., Schölkopf, B., & Valera, I. (2022). A survey of algorithmic recourse: Contrastive explanations and consequential recommendations. *ACM Computing Surveys, 55*(5).
-- Mothilal, R. K., Sharma, A., & Tan, C. (2020). Explaining machine learning classifiers through diverse counterfactual explanations. *Proceedings of FAT\* 2020*.
-- Barocas, S., Selbst, A. D., & Raghavan, M. (2020). The hidden assumptions behind counterfactual explanations and principal reasons. *Proceedings of FAT\* 2020*.
-- Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. *NeurIPS 2017*.
-
-**LLM explanations and faithfulness**
-- Jacovi, A., & Goldberg, Y. (2020). Towards faithfully interpretable NLP systems: How should we define and evaluate faithfulness? *Proceedings of ACL 2020*.
+**Explainability and LLMs**
+- Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. *NeurIPS 2017*. (SHAP)
+- Mothilal, R. K., Sharma, A., & Tan, C. (2020). Explaining machine learning classifiers through diverse counterfactual explanations. *Proceedings of FAT\* 2020*. (DiCE)
 - Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023). Language models don't always say what they think: Unfaithful explanations in chain-of-thought prompting. *NeurIPS 2023*.
-- Madsen, A., Chandar, S., & Reddy, S. (2024). Are self-explanations from large language models faithful? *Findings of ACL 2024*.
-- Slack, D., Krishna, S., Lakkaraju, H., & Singh, S. (2023). Explaining machine learning models with interactive natural language conversations using TalkToModel. *Nature Machine Intelligence, 5*, 873–883.
 
-**Persona bias and red teaming**
+**Name-based bias and red teaming**
 - Bertrand, M., & Mullainathan, S. (2004). Are Emily and Greg more employable than Lakisha and Jamal? A field experiment on labor market discrimination. *American Economic Review, 94*(4), 991–1013.
 - Haim, A., Salinas, A., & Nyarko, J. (2024). What's in a name? Auditing large language models for race and gender bias. *arXiv:2402.14875*.
-- Gallegos, I. O., et al. (2024). Bias and fairness in large language models: A survey. *Computational Linguistics, 50*(3).
 - Ganguli, D., et al. (2022). Red teaming language models to reduce harms: Methods, scaling behaviors, and lessons learned. *arXiv:2209.07858*.
-- Perez, E., et al. (2022). Red teaming language models with language models. *Proceedings of EMNLP 2022*.
 
-**Fairness of recourse**
-- Sharma, S., Henderson, J., & Ghosh, J. (2020). CERTIFAI: A common framework to provide explanations and analyse the fairness and robustness of black-box models. *Proceedings of AIES 2020*.
-- von Kügelgen, J., Karimi, A.-H., Bhatt, U., Valera, I., Weller, A., & Schölkopf, B. (2022). On the fairness of causal algorithmic recourse. *AAAI 2022*.
-
-**Models, data, and statistics**
-- Grattafiori, A., Dubey, A., et al. (2024). The Llama 3 herd of models. *arXiv:2407.21783*.
-- Qwen Team (2024). Qwen2.5 technical report. *arXiv:2412.15115*.
-- Gemma Team (2024). Gemma 2: Improving open language models at a practical size. *arXiv:2408.00118*.
+**Data, models, and statistics**
 - Yeh, I.-C., & Lien, C.-H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications, 36*(2), 2473–2480.
-- Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association, 22*(158), 209–212.
+- Grattafiori, A., et al. (2024). The Llama 3 herd of models. *arXiv:2407.21783*. · Qwen Team (2024). Qwen2.5 technical report. *arXiv:2412.15115*. · Gemma Team (2024). Gemma 2: Improving open language models at a practical size. *arXiv:2408.00118*.
 - McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. *Psychometrika, 12*(2), 153–157.
-- Wilcoxon, F. (1945). Individual comparisons by ranking methods. *Biometrics Bulletin, 1*(6), 80–83.
 - Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics, 6*(2), 65–70.
 
 **Financial inclusion in Mexico**
